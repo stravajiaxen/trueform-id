@@ -78,6 +78,17 @@ The new pass keeps the prior profile traces and 52 surface anchors. The three lo
 
 In the front and commanding views, four seven-point lip rows track the two inner margins and the two outer lip borders. Seam is mean inner height, opening is signed separation, and thickness measures each inner-to-outer span. Curvature is the average corner height minus center height in image coordinates. These describe projected mesh landmarks and can differ from the apparent dark line in a shaded render. Each measurement in results.json contains the name, target, previous and fitted coordinates. Scalar values occupy the first coordinate.
 
+## Manual contour study
+
+Build the [contour pack](assets/contour/README.md) first. The study starts from the previous fitted file. The preparation script installs missing targets, refuses conflicting files and saves a new base. The [manual preset](Blender/Contour%20Study/manual.json) records the ten new controls and the previous controls changed by hand. The optimizer is not run. The rendering script checks the combined preset for new intersections and reversed normals at the control mesh level. The measurements file records projected points at render subdivision level in the 501 × 585 reference grid.
+
+```powershell
+blender --factory-startup -b "Blender/Chin Fit/Zoth chin.blend" --python-exit-code 1 -P "Blender/Contour Study/test_pack.py"
+blender -b "Blender/Chin Fit/Zoth chin.blend" --python-exit-code 1 -P "Blender/Contour Study/prepare.py"
+blender --factory-startup -b "Blender/Contour Study/Contour base.blend" --python-exit-code 1 -P "Blender/Contour Study/study.py"
+python "Blender/Contour Study/compare.py"
+```
+
 ## Brow experiment
 
 The [brow pack](assets/brow/README.md) is independent of the mandible pack. The character study starts from the previous mandible result and changes only the five brow controls. The sweep renders each slider at 0%, 50% and 100% while keeping the others at Zoth's settings. Run these commands from the repository root after installing the pack and building the earlier studies.

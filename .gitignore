@@ -56,3 +56,9 @@ assets/lower_face/*
 !assets/lower_face/*.md
 !Blender/Chin Fit/targets.json
 !Blender/Chin Fit/results.json
+!assets/contour/
+assets/contour/*
+!assets/contour/*.py
+!assets/contour/*.md
+!Blender/Contour Study/manual.json
+!Blender/Contour Study/measurements.json
