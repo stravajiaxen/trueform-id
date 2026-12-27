@@ -16,7 +16,9 @@ sub = obj.modifiers["Review subdivision"]
 level = sub.levels
 sub.levels = sub.render_levels
 assert all(m.show_viewport == m.show_render for m in obj.modifiers)
-with (out/"points.csv").open(encoding="utf-8-sig") as stream:
+profile_path = out/"profile.json"
+baseline = root/"Surface Fit" if profile_path.exists() else out
+with (baseline/"points.csv").open(encoding="utf-8-sig") as stream:
     rows = list(csv.DictReader(stream))
 views = [r["view"] for r in rows]
 cams = {v:scene.objects[v] for v in set(views)}
@@ -128,13 +130,27 @@ for step in range(60):
             break
     if max(abs(prev-delta))<1e-7:
         break
+contours = {}
+if profile_path.exists():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from profile_contours import Profile, optimize
+    profile = Profile(cams["side"],scene,obj,profile_path)
+    prior = json.loads((baseline/"results.json").read_text())
+    initial = np.array([prior["sliders"][k.name][1] for k in keys])
+    assert np.max(abs(initial-start-delta)) < .001
+    delta,contours = optimize(profile,evaluate,initial,start,matrix,before-goal,weight)
+    print({k:v["mae"] for k,v in contours.items()},flush=True)
 gaps = []
 after = measure(start+delta,True)
+print("Visibility",[(r["feature"],g) for r,g in zip(rows,gaps) if g>.05])
 assert max(gaps) < .05, "Fitted anchors occluded. Check the manual picks."
 agreement = float(abs(after-before-matrix@delta).max())
 assert agreement < .02, agreement
 summary = dict(level=sub.render_levels,anchor_error_px=reprojection,prediction_error_px=agreement,
                pilot_audit=audit,sliders={},errors={},points=[])
+if contours:
+    summary["contours"] = contours
+    summary["previous_errors"] = prior["errors"]
 for k,x,d,col in zip(keys,start,delta,columns):
     summary["sliders"][k.name] = [float(x),float(x+d),float(np.linalg.norm(col,axis=1).max())]
 for group in ["all",*dict.fromkeys(views)]:
@@ -147,8 +163,8 @@ for r,xy,z,g,(face,ids,bary) in zip(rows,before,after,gaps,anchors):
 print(summary["errors"],agreement,max(gaps))
 sub.levels = level
 scene.camera = cams["commanding"]
-scene["Study"] = "Surface Fit"
+scene["Study"] = out.name
 scene.render.filepath = "//commanding.png"
-dest = out/"Zoth fitted.blend"
+dest = out/("Zoth silhouette.blend" if contours else "Zoth fitted.blend")
 assert dest != Path(bpy.data.filepath).resolve()
 bpy.ops.wm.save_as_mainfile(filepath=str(dest))

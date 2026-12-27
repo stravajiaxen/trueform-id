@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import bpy
 
-folder = Path(__file__).resolve().parent
+folder = Path(bpy.data.filepath).resolve().parent
 scene = bpy.context.scene
 result = json.loads((folder/"results.json").read_text())
 keys = scene.objects["Zoth MPFB"].data.shape_keys.key_blocks

@@ -46,3 +46,5 @@ assets/muzzle/*
 !Blender/Muzzle Study/pilot.json
 !Blender/Surface Fit/points.csv
 !Blender/Surface Fit/results.json
+!Blender/Silhouette Fit/profile.json
+!Blender/Silhouette Fit/results.json

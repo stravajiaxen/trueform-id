@@ -29,6 +29,21 @@ The fitter ray casts onto the masked mesh at render subdivision level 2 and trac
 
 [Results](Blender/Surface%20Fit/results.json) record unweighted mean Euclidean errors on those same observations in manual and fitted order. Slider triples are manual value, fitted value and maximum point motion in pixels per unit. The pilot audit reports the closest surface projection shift and absolute ray depth difference from the original cage vertices. The seven-point pilot scores use different labels and are not directly comparable.
 
+## Profile contour fit
+
+Run after Surface Fit, keeping its results and renders. The optional profile.json activates the contour objective in the same optimizer. Start from the manual file so the original anchor rays still hit the same surfaces. The solver checks the previous fit, then starts there. Camera poses, the 52 landmark observations and all non-MakeOrc keys remain fixed.
+
+```powershell
+blender --factory-startup -b "Blender/Muzzle Study/Zoth muzzle.blend" --python-exit-code 1 -P tools/fit_surface.py -- "Blender/Silhouette Fit"
+blender --factory-startup -b "Blender/Silhouette Fit/Zoth silhouette.blend" --python-exit-code 1 -P "Blender/Surface Fit/render.py"
+python "Blender/Silhouette Fit/check.py"
+python "Blender/Silhouette Fit/compare.py"
+```
+
+In profile.json the brow, nose and muzzle lists are [row, rightmost x] in 501 × 585 reference pixels. The jaw list is [x, y] along the estimated beard/neck transition. It is an internal feature with uncertain anatomy. The solver resamples these traces at 52 horizontal scanlines and 21 jaw spokes. Jaw distances are radial from (284,276), using a weighted peak of receding depth over a local interval. Nose, jaw, brow and muzzle samples have weights 1.7, 0.8, 0.25 and 0.35 respectively. The optimizer recomputes the visible contours and their finite differences on each iteration, accepting only steps that decrease the joint robust loss.
+
+In results.json contour errors compare the landmark-only and joint fits. The errors and sliders fields retain the manual file as the first entry. previous_errors contains the landmark-only comparison. The check script requires NumPy and Pillow and compares the projected nose to both rendered alpha channels.
+
 ## Brow experiment
 
 The [brow pack](assets/brow/README.md) is independent of the mandible pack. The character study starts from the previous mandible result and changes only the five brow controls. The sweep renders each slider at 0%, 50% and 100% while keeping the others at Zoth's settings. Run these commands from the repository root after installing the pack and building the earlier studies.
