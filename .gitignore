@@ -62,3 +62,6 @@ assets/contour/*
 !assets/contour/*.md
 !Blender/Contour Study/manual.json
 !Blender/Contour Study/measurements.json
+!Blender/Tusk Study/results.json
+!Blender/Tusk Study/tusks.json
+!Blender/Tusk Study/tips.json

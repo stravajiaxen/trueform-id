@@ -89,6 +89,21 @@ blender --factory-startup -b "Blender/Contour Study/Contour base.blend" --python
 python "Blender/Contour Study/compare.py"
 ```
 
+## Tusk study
+
+Start with the saved manual contour model. The joint fit uses all 39 MakeOrc controls and 27 native parameters. The previous landmark and silhouette definitions remain fixed. The solver checks the lip and muzzle changes for new skin collisions, reversed normals and a hidden front upper lip before accepting the update. The score pairs in results.json are manual and fitted, prior to adding teeth. One lower-bridge anchor in profile remains occluded.
+
+```powershell
+blender --factory-startup -b "Blender/Contour Study/Zoth refined.blend" --python-exit-code 1 -P tools/fit_features.py -- "Blender/Tusk Study"
+blender --factory-startup -b "Blender/Tusk Study/Zoth fitted.blend" --python-exit-code 1 -P "Blender/Tusk Study/verify.py"
+blender --factory-startup -b "Blender/Tusk Study/Zoth fitted.blend" --python-exit-code 1 -P "Blender/Surface Fit/render.py"
+blender --factory-startup -b "Blender/Tusk Study/Zoth fitted.blend" --python-exit-code 1 -P "Blender/Tusk Study/tusks.py"
+blender --factory-startup -b "Blender/Tusk Study/Zoth with tusks.blend" --python-exit-code 1 -P "Blender/Tusk Study/check_tusks.py"
+python "Blender/Tusk Study/compare.py"
+```
+
+The two teeth are separate, subdivided objects parented to the MPFB mesh for this static study. They intentionally enter the skin at the roots. The Zoth tusk support shape key adjusts the surrounding lip pad. For the untusked version open Zoth fitted.blend. Each of the eleven rings in tusks.json specifies lateral distance, anterior depth, height, lateral radius and second radius in head-local Blender units. The tips file uses the original reference grid. The tusks were positioned by eye and are outside the face optimizer.
+
 ## Brow experiment
 
 The [brow pack](assets/brow/README.md) is independent of the mandible pack. The character study starts from the previous mandible result and changes only the five brow controls. The sweep renders each slider at 0%, 50% and 100% while keeping the others at Zoth's settings. Run these commands from the repository root after installing the pack and building the earlier studies.

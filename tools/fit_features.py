@@ -12,15 +12,17 @@ out = Path(sys.argv[-1]).resolve()
 root = out.parent
 prior = root/"Native Fit"
 base = json.loads((prior/"results.json").read_text())
-targets = json.loads((out/"targets.json").read_text())
+refined = "Jaw_chin_breadth" in bpy.context.scene.objects["Zoth MPFB"].data.shape_keys.key_blocks
+inputs = root/"Chin Fit" if refined else out
+targets = json.loads((inputs/"targets.json").read_text())
 scene = bpy.context.scene
 obj = scene.objects["Zoth MPFB"]
 sub = obj.modifiers["Review subdivision"]
 level = sub.levels
 sub.levels = sub.render_levels
 keys = [k for k in obj.data.shape_keys.key_blocks if k.name.startswith(
-    ("Mandible_", "Masseter_", "Brow_", "Muzzle_", "Nose_", "Chin_", "Helix_", "Lip_"))]
-assert len(keys)==29
+    ("Mandible_", "Masseter_", "Brow_", "Muzzle_", "Nose_", "Chin_", "Helix_", "Lip_", "Ear_", "Jaw_"))]
+assert len(keys)==(39 if refined else 29)
 blocks = obj.data.shape_keys.key_blocks
 keys.append(Group([blocks[s+"-ear-trans-up"] for s in ("l","r")]))
 paired = len(keys)
@@ -82,7 +84,8 @@ def measure(t):
 
 
 before,goal,weight,labels = measure(start)
-assert abs(before[:len(rows)]-np.array([r["fit"] for r in rows])).max()<.02
+if not refined:
+    assert abs(before[:len(rows)]-np.array([r["fit"] for r in rows])).max()<.02
 columns = []
 for i,x in enumerate(start):
     test = start.copy()
@@ -91,9 +94,47 @@ for i,x in enumerate(start):
 matrix = np.stack(columns,axis=-1)
 delta,contours = optimize(profile,evaluate,start,start,matrix,before-goal,weight,paired,iterations=3)
 fit = start+delta
+assert abs(measure(fit)[0]-before-matrix@delta).max()<.02
+if refined:
+    from profile_contours import interpolate
+    sys.path.insert(0,str(root.parent/"assets"))
+    from check_targets import crossings,normals
+    def mix(t):
+        evaluate(t)
+        temp = obj.shape_key_add(name="Inspect",from_mix=True)
+        points = np.array([v.co[:] for v in temp.data])
+        obj.shape_key_remove(temp)
+        return points
+    obj.data.calc_loop_triangles()
+    faces=np.array([tri.vertices[:] for tri in obj.data.loop_triangles if max(tri.vertices)<13380])
+    a=mix(start)
+    old=crossings(a,faces)
+    lip=np.array([k.name.startswith(("Lip_","mouth-","Muzzle_")) for k in keys])
+    for factor in [1.,.85,.7,.55,.4,.25,.1,0.]:
+        t=fit.copy()
+        t[lip]=interpolate(start,fit,factor,paired)[lip]
+        b=mix(t)
+        if crossings(b,faces)-old or ((normals(a,faces)*normals(b,faces)).sum(axis=1)<0).any():
+            continue
+        # Check that the front upper lip is not hidden by the opposing lip.
+        r=next(r for r in rows if r["view"]=="front" and r["feature"]=="Upper lip seam")
+        surf=evaluate(t)
+        pt=Vector(np.array(r["barycentric"])@np.array([surf.data.vertices[i].co for i in r["triangle"]]))
+        direction=(obj.matrix_world.inverted()@scene.objects["front"].matrix_world).to_3x3()@Vector((0,0,-1))
+        hit=surf.ray_cast(pt-direction*3,direction)[1]
+        if (obj.matrix_world.to_3x3()@(hit-pt)).length<.00005:
+            fit=t
+            break
+    else:
+        raise ValueError("No valid mouth configuration")
+    print("Oral step",factor)
+    contours=profile.report(profile.sample(evaluate(start)),profile.sample(evaluate(fit)))
 after = measure(fit)[0]
-assert abs(after-before-matrix@delta).max()<.02
+
 summary = dict(contours=contours,previous_errors=base["errors"],errors={},sliders={},measurements=[])
+if refined:
+    del summary["previous_errors"]
+    summary["oral_step"]=factor
 for view in ["all","commanding","front","side"]:
     mask = np.array([view in ("all",r["view"]) for r in rows])
     summary["errors"][view] = [float(np.linalg.norm((p-goal)[:len(rows)][mask],axis=1).mean()) for p in (before,after)]
@@ -111,4 +152,4 @@ sub.levels = level
 scene.camera = scene.objects["commanding"]
 scene["Study"] = out.name
 scene.render.filepath = "//commanding.png"
-bpy.ops.wm.save_as_mainfile(filepath=str(out/"Zoth chin.blend"))
+bpy.ops.wm.save_as_mainfile(filepath=str(out/("Zoth fitted.blend" if refined else "Zoth chin.blend")))
