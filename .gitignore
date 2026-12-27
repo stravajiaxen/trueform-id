@@ -48,3 +48,5 @@ assets/muzzle/*
 !Blender/Surface Fit/results.json
 !Blender/Silhouette Fit/profile.json
 !Blender/Silhouette Fit/results.json
+!Blender/Native Fit/native.json
+!Blender/Native Fit/results.json

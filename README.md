@@ -44,6 +44,21 @@ In profile.json the brow, nose and muzzle lists are [row, rightmost x] in 501 ×
 
 In results.json contour errors compare the landmark-only and joint fits. The errors and sliders fields retain the manual file as the first entry. previous_errors contains the landmark-only comparison. The check script requires NumPy and Pillow and compares the projected nose to both rendered alpha channels.
 
+## Joint native MPFB fit
+
+Run this after the profile comparison. The first command uses the enabled MPFB extension to load missing native shape keys into a separate copy of the manual model. The fit reconstructs the original surface anchors, verifies the previous profile fit and starts the joint search from those weights. The same profile traces, cameras, landmark weights, regularization and 18 MakeOrc controls are used.
+
+```powershell
+blender -b "Blender/Muzzle Study/Zoth muzzle.blend" --python-exit-code 1 -P tools/native_controls.py -- "Blender/Native Fit"
+blender --factory-startup -b "Blender/Native Fit/Native base.blend" --python-exit-code 1 -P tools/fit_surface.py -- "Blender/Native Fit"
+blender --factory-startup -b "Blender/Native Fit/Zoth native.blend" --python-exit-code 1 -P "Blender/Native Fit/verify.py"
+blender --factory-startup -b "Blender/Native Fit/Zoth native.blend" --python-exit-code 1 -P "Blender/Surface Fit/render.py"
+python "Blender/Silhouette Fit/check.py" --native
+python "Blender/Silhouette Fit/compare.py" --native
+```
+
+Each entry in [native.json](Blender/Native%20Fit/native.json) lists the negative then positive native target suffix. Each iteration solves for both directions independently, selecting only one sign per control. Left and right eye push controls are linked. The saved results include signed starting and fitted values in native_signed. The fraction records any shortening of the update needed to keep every landmark visible. The mesh check compares nonadjacent triangle intersections and normal reversals on the skin control mesh with the previous profile fit. It does not test animated poses. The forehead and chin have limited direct landmark coverage, so inspect those shapes visually.
+
 ## Brow experiment
 
 The [brow pack](assets/brow/README.md) is independent of the mandible pack. The character study starts from the previous mandible result and changes only the five brow controls. The sweep renders each slider at 0%, 50% and 100% while keeping the others at Zoth's settings. Run these commands from the repository root after installing the pack and building the earlier studies.

@@ -81,7 +81,17 @@ class Profile:
         return data
 
 
-def optimize(profile, evaluate, initial, start, matrix, residual, weight):
+def interpolate(a,b,f,paired):
+    values = a+f*(b-a)
+    if paired is not None:
+        pairs = values[paired:].reshape(-1,2)
+        signed = pairs[:,1]-pairs[:,0]
+        pairs[:,0] = np.maximum(-signed,0)
+        pairs[:,1] = np.maximum(signed,0)
+    return values
+
+
+def optimize(profile, evaluate, initial, start, matrix, residual, weight, paired=None):
     previous = profile.sample(evaluate(initial))
     def loss(d, contour):
         error = np.linalg.norm(residual+matrix@d,axis=1)
@@ -108,11 +118,22 @@ def optimize(profile, evaluate, initial, start, matrix, residual, weight):
         b = np.r_[-residual.ravel(),profile.target-contour+J@d]*w
         proposal = d.copy()
         for _ in range(80):
-            for i,col in enumerate(A.T):
+            for i,col in enumerate(A.T[:paired]):
                 grad = col@(A@proposal-b)+130*proposal[i]
                 proposal[i] = np.clip(proposal[i]-grad/(col@col+130),-start[i],1-start[i])
+            if paired is not None:
+                # Solve each native pair on its two allowed axes, retaining the better fit.
+                for i in range(paired,len(start),2):
+                    pair = slice(i,i+2)
+                    P = A[:,pair]
+                    x = start[pair]
+                    r = A@proposal-b-P@(proposal[pair]+x)
+                    vals = np.clip((130*x-P.T@r)/((P*P).sum(axis=0)+130),0,1)
+                    choices = np.diag(vals)
+                    scores = ((choices@P.T+r)**2).sum(axis=1)+130*((choices-x)**2).sum(axis=1)
+                    proposal[pair] = choices[scores.argmin()]-x
         for factor in (1.,.5,.25,.125):
-            trial = d+factor*(proposal-d)
+            trial = interpolate(start+d,start+proposal,factor,paired)-start
             sample = profile.sample(evaluate(start+trial))
             if loss(trial,sample)<loss(d,contour):
                 d,contour = trial,sample

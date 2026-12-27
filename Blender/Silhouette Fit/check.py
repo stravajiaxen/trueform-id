@@ -3,9 +3,13 @@ import json
 import numpy as np
 from PIL import Image
 
-folder = Path(__file__).resolve().parent
+import sys
+study = Path(__file__).resolve().parent
+native = "--native" in sys.argv
+folder = study.parent/"Native Fit" if native else study
+previous = study if native else study.parent/"Surface Fit"
 data = json.loads((folder/"results.json").read_text())
-trace = json.loads((folder/"profile.json").read_text())
+trace = json.loads((study/"profile.json").read_text())
 x,y = np.array(trace["jaw"]).T
 jaw = np.array(data["contours"]["jaw"]["target"])
 # Compare to the nearest segment, including the almost-horizontal lower edge.
@@ -16,7 +20,7 @@ u = np.clip((offsets*edges).sum(axis=2)/(edges*edges).sum(axis=1),0,1)
 distance = np.linalg.norm(offsets-u[:,:,None]*edges,axis=2).min(axis=1)
 print("maximum radial resampling deviation from jaw polyline",max(distance))
 assert max(distance)<1
-for path,key in [(folder.parent/"Surface Fit","previous"),(folder,"fitted")]:
+for path,key in [(previous,"previous"),(folder,"fitted")]:
     alpha = np.array(Image.open(path/"side.png").getchannel("A"))
     assert alpha.shape == (1170,1002)
     diff = []

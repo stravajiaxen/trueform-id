@@ -16,7 +16,9 @@ sub = obj.modifiers["Review subdivision"]
 level = sub.levels
 sub.levels = sub.render_levels
 assert all(m.show_viewport == m.show_render for m in obj.modifiers)
-profile_path = out/"profile.json"
+native = (out/"native.json").exists()
+prior_folder = root/("Silhouette Fit" if native else "Surface Fit")
+profile_path = (prior_folder if native else out)/"profile.json"
 baseline = root/"Surface Fit" if profile_path.exists() else out
 with (baseline/"points.csv").open(encoding="utf-8-sig") as stream:
     rows = list(csv.DictReader(stream))
@@ -135,13 +137,45 @@ if profile_path.exists():
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from profile_contours import Profile, optimize
     profile = Profile(cams["side"],scene,obj,profile_path)
-    prior = json.loads((baseline/"results.json").read_text())
+    prior = json.loads((prior_folder/"results.json").read_text())
     initial = np.array([prior["sliders"][k.name][1] for k in keys])
-    assert np.max(abs(initial-start-delta)) < .001
-    delta,contours = optimize(profile,evaluate,initial,start,matrix,before-goal,weight)
+    if native:
+        from native_controls import controls
+        extra = controls(obj,out)
+        keys.extend(extra)
+        start = np.r_[start,[k.value for k in extra]]
+        initial = np.r_[initial,start[18:]]
+        assert abs(measure(initial)-np.array([r["fit"] for r in prior["points"]])).max()<.02
+        for i in range(18,len(keys)):
+            test = start.copy()
+            test[i] = float(start[i]<.5)
+            columns.append((measure(test)-before)/(test[i]-start[i]))
+        matrix = np.stack(columns,axis=-1)
+    else:
+        assert np.max(abs(initial-start-delta)) < .001
+    delta,contours = optimize(profile,evaluate,initial,start,matrix,before-goal,weight,paired=18 if native else None)
     print({k:v["mae"] for k,v in contours.items()},flush=True)
 gaps = []
-after = measure(start+delta,True)
+if native:
+    # Backtrack along signed slider values if a lip or nose anchor becomes hidden.
+    from profile_contours import interpolate
+    candidate = start+delta
+    for fraction in (1., .9, .8, .7, .6, .5, .4, .3, .2, .1):
+        fitted = interpolate(initial,candidate,fraction,18)
+        gaps.clear()
+        try:
+            after = measure(fitted,True)
+        except ValueError:
+            continue
+        if max(gaps)<.05:
+            break
+    else:
+        raise ValueError("No visible update")
+    print("Accepted fraction",fraction)
+    delta = fitted-start
+    contours = profile.report(profile.sample(evaluate(initial)),profile.sample(evaluate(fitted)))
+else:
+    after = measure(start+delta,True)
 print("Visibility",[(r["feature"],g) for r,g in zip(rows,gaps) if g>.05])
 assert max(gaps) < .05, "Fitted anchors occluded. Check the manual picks."
 agreement = float(abs(after-before-matrix@delta).max())
@@ -151,6 +185,13 @@ summary = dict(level=sub.render_levels,anchor_error_px=reprojection,prediction_e
 if contours:
     summary["contours"] = contours
     summary["previous_errors"] = prior["errors"]
+if native:
+    summary["fraction"] = fraction
+    summary["native_signed"] = {}
+    for i,name in enumerate(json.loads((out/"native.json").read_text())):
+        j = 18+2*i
+        summary["native_signed"][name] = [float(t[j+1]-t[j]) for t in (start,fitted)]
+        assert fitted[j]*fitted[j+1]==0
 for k,x,d,col in zip(keys,start,delta,columns):
     summary["sliders"][k.name] = [float(x),float(x+d),float(np.linalg.norm(col,axis=1).max())]
 for group in ["all",*dict.fromkeys(views)]:
@@ -165,6 +206,6 @@ sub.levels = level
 scene.camera = cams["commanding"]
 scene["Study"] = out.name
 scene.render.filepath = "//commanding.png"
-dest = out/("Zoth silhouette.blend" if contours else "Zoth fitted.blend")
+dest = out/("Zoth native.blend" if native else "Zoth silhouette.blend" if contours else "Zoth fitted.blend")
 assert dest != Path(bpy.data.filepath).resolve()
 bpy.ops.wm.save_as_mainfile(filepath=str(dest))

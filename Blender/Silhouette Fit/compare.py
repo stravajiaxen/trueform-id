@@ -1,19 +1,26 @@
-"""Compare the new fit against the previous landmark-only fit."""
+"""Compare the new fit against the previous fit."""
 from pathlib import Path
+import csv
 import json
 from PIL import Image, ImageDraw, ImageFont
 
-folder = Path(__file__).resolve().parent
-base = folder.parent/"Surface Fit"
+import sys
+study = Path(__file__).resolve().parent
+native = "--native" in sys.argv
+folder = study.parent/"Native Fit" if native else study
+previous = study if native else study.parent/"Surface Fit"
+base = previous
 ref = folder.parent/"Commanding Alignment"
 data = json.loads((folder/"results.json").read_text())
 font = ImageFont.truetype("segoeui.ttf",23)
 small = ImageFont.truetype("segoeui.ttf",18)
 gold, mint, bg = "#ffd268","#5efada","#171d23"
-names = ["Reference","Landmarks only","Landmarks + profile"]
+names = (["Reference","MakeOrc only","MakeOrc + native MPFB"] if native else
+         ["Reference","Landmarks only","Landmarks + profile"])
 sheet = Image.new("RGB",(1530,1690),bg)
 detail = Image.new("RGB",(1530,956),bg)
-for canvas in (sheet,detail):
+faces = Image.new("RGB",(1530,1420),bg)
+for canvas in (sheet,detail,faces):
     d = ImageDraw.Draw(canvas)
     for i,text in enumerate(names):
         d.text((14+507*i,10),text,font=font,fill=mint if i==2 else "white")
@@ -28,6 +35,10 @@ for j,v in enumerate(["commanding","front","side"]):
         panel.paste(a,mask=a.getchannel("A"))
         x = 7+507*i
         sheet.paste(panel.resize((501,585),Image.LANCZOS).crop((0,0,501,505)),(x,y+31))
+        left,top = [(187,157),(125,134),(171,150)][j]
+        z = panel.width/501
+        box = tuple(round(n*z) for n in (left,top,left+250,top+223))
+        faces.paste(panel.crop(box).resize((500,446),Image.LANCZOS),(x,56+455*j))
         if j!=2:
             continue
         for k,(name,left,top,width,height) in enumerate([("nose",301,183,133,103),("jaw",149,242,169,131)]):
@@ -52,3 +63,17 @@ d.text((515,918),"Mint = model contour",fill=mint,font=small)
 d.text((1025,918),"Errors use the 501 × 585 reference grid",fill="white",font=small)
 sheet.save(folder/"Comparison.png")
 detail.save(folder/"Contours.png")
+faces.save(folder/"Face detail.png")
+
+if native:
+    prior = json.loads((base/"results.json").read_text())
+    directions = json.loads((folder/"native.json").read_text())
+    with (folder/"Slider changes.csv").open("w",newline="") as stream:
+        table = csv.writer(stream)
+        table.writerow(["Source","Control","Negative","Positive","Previous","Fitted","Change"])
+        def row(group,name,ends,a,b):
+            table.writerow([group,name,*ends,round(a,5),round(b,5),round(b-a,5)])
+        for name,(_,value,_) in prior["sliders"].items():
+            row("MakeOrc",name,["","increase"],value,data["sliders"][name][1])
+        for name,(a,b) in data["native_signed"].items():
+            row("MPFB",name,directions[name],a,b)
