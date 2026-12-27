@@ -44,3 +44,5 @@ assets/muzzle/*
 !assets/muzzle/*.md
 !Blender/Muzzle Study/Zoth muzzle.json
 !Blender/Muzzle Study/pilot.json
+!Blender/Surface Fit/points.csv
+!Blender/Surface Fit/results.json

@@ -1,0 +1,53 @@
+view,feature,manual_x,manual_y,target_x,target_y,weight
+commanding,Outer brow,238,195,231,185,0.7
+commanding,Brow crest,273,191,269,184,1
+commanding,Inner brow,338,211,337,208,1
+commanding,Far brow,394,202,403,203,0.7
+commanding,Glabella,366,207,368,203,0.7
+commanding,Bridge,363,236,363,230,1
+commanding,Tip,373,277,373,267,1.4
+commanding,Wing,309,261,323,257,1
+commanding,Nostril rim,331,270,338,262,1
+commanding,Cheek fold,287,305,284,298,0.65
+commanding,Near corner,311,355,301,344,0.45
+commanding,Far corner,405,348,404,349,0.55
+commanding,Upper lip seam,368,340,351,336,1
+commanding,Jaw angle,143,373,154,353,0.25
+commanding,Lower jaw,222,400,221,389,0.25
+commanding,Masseter,183,312,198,310,0.25
+front,Left crest,187,193,190,190,1
+front,Right crest,317,193,321,190,1
+front,Left inner brow,235,210,235,211,0.85
+front,Right inner brow,271,210,275,211,0.85
+front,Bridge,254,228,256,226,1
+front,Left bridge edge,237,233,240,228,0.65
+front,Right bridge edge,271,233,273,228,0.65
+front,Tip,254,260,256,256,1.4
+front,Left wing,214,247,224,246,1
+front,Right wing,296,247,288,246,1
+front,Left nostril rim,227,253,235,250,1
+front,Right nostril rim,281,253,278,250,1
+front,Left fold,200,278,208,273,0.6
+front,Right fold,309,278,305,273,0.6
+front,Left corner,213,312,207,310,0.7
+front,Right corner,296,312,302,310,0.7
+front,Upper lip seam,254,303,254,303,1
+front,Left jaw,145,307,166,303,0.2
+front,Right jaw,357,307,341,303,0.2
+front,Left lower jaw,193,343,199,337,0.3
+front,Right lower jaw,315,343,311,337,0.3
+side,Brow crest,397,187,379,193,1
+side,Brow underside,380,203,373,212,0.8
+side,Upper bridge,380,217,376,218,1
+side,Lower bridge,399,233,387,233,1
+side,Tip,408,246,394,253,1.4
+side,Wing,364,247,346,247,1
+side,Nostril rim,378,247,362,252,1
+side,Subnasale,388,259,379,265,0.8
+side,Upper muzzle,391,279,383,280,0.9
+side,Upper lip,393,290,384,300,1
+side,Corner,371,311,341,311,0.35
+side,Lower lip,403,302,394,312,0.7
+side,Jaw angle,238,335,243,315,0.25
+side,Lower jaw,285,355,289,333,0.25
+side,Masseter,250,292,256,283,0.2

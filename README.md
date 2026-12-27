@@ -13,7 +13,21 @@ blender -b "Blender/Muzzle Study/Zoth muzzle.blend" --python-exit-code 1 -P tool
 blender -b "Blender/Muzzle Study/Zoth muzzle.blend" --python-exit-code 1 -P "Blender/Muzzle Study/render_pilot.py"
 ```
 
-The next fitting milestone is to review the landmarks on the subdivided surface, add nostril and mouth-corner observations, then check the fitted renders in each view before expanding the search.
+## Surface fit
+
+Use the unchanged manual muzzle file and its three orthographic cameras. The loaded keys are embedded, so this pass can run with factory startup. The last step uses Python with Pillow and Windows Segoe UI.
+
+```powershell
+blender --factory-startup -b "Blender/Muzzle Study/Zoth muzzle.blend" --python-exit-code 1 -P tools/fit_surface.py -- "Blender/Surface Fit"
+blender --factory-startup -b "Blender/Surface Fit/Zoth fitted.blend" --python-exit-code 1 -P "Blender/Surface Fit/render.py"
+python "Blender/Surface Fit/compare.py"
+```
+
+The 52 hand-picked observations in [points.csv](Blender/Surface%20Fit/points.csv) use top-left pixel coordinates at 501 × 585. Each camera gets separate visible points, including view-dependent outlines. Review the manual and reference columns together when changing picks. The jaw behind the beard and corners beside tusks are estimates with reduced confidence. These images are separate illustrations and may disagree.
+
+The fitter ray casts onto the masked mesh at render subdivision level 2 and tracks each triangle with barycentric coordinates. It measures the response of all 18 keys, solves a bounded least squares problem with a 9 px Huber threshold and a quadratic penalty of 130 for changes from the manual weights. The commanding view has triple weight to preserve the primary portrait. It rechecks projections and visibility on the final evaluated mesh. Fixed surface points can slip relative to a moving silhouette. No continuous outline fitting is included.
+
+[Results](Blender/Surface%20Fit/results.json) record unweighted mean Euclidean errors on those same observations in manual and fitted order. Slider triples are manual value, fitted value and maximum point motion in pixels per unit. The pilot audit reports the closest surface projection shift and absolute ray depth difference from the original cage vertices. The seven-point pilot scores use different labels and are not directly comparable.
 
 ## Brow experiment
 
