@@ -104,6 +104,20 @@ python "Blender/Tusk Study/compare.py"
 
 The two teeth are separate, subdivided objects parented to the MPFB mesh for this static study. They intentionally enter the skin at the roots. The Zoth tusk support shape key adjusts the surrounding lip pad. For the untusked version open Zoth fitted.blend. Each of the eleven rings in tusks.json specifies lateral distance, anterior depth, height, lateral radius and second radius in head-local Blender units. The tips file uses the original reference grid. The tusks were positioned by eye and are outside the face optimizer.
 
+## Rounded crown, corner tusks and beard
+
+Start from the fitted skin before the first tusks were added. The design script adds an editable rounded cranial vault, positions mirrored ivory teeth relative to the two lip commissures and seeds tapered hair curves on the evaluated skin. In design.json the angle rotates the bow of the tusk outward from the anterior direction. At 115 degrees the middle of each tooth bows outward and slightly back, placing the concavity toward the nose. The length and radius measurements use local mesh units.
+
+```powershell
+blender --factory-startup -b "Blender/Tusk Study/Zoth fitted.blend" --python-exit-code 1 -P "Blender/Beard Study/design.py" -- hair
+blender --factory-startup -b "Blender/Beard Study/Before fit.blend" --python-exit-code 1 -P tools/fit_features.py -- "Blender/Beard Study"
+blender --factory-startup -b "Blender/Tusk Study/Zoth fitted.blend" --python-exit-code 1 -P "Blender/Beard Study/design.py" -- final
+blender --factory-startup -b "Blender/Beard Study/Zoth bearded.blend" --python-exit-code 1 -P "Blender/Beard Study/verify_final.py"
+python "Blender/Beard Study/compare.py"
+```
+
+The 66-control optimizer scores the underlying skin with the existing landmarks and profile traces. The crown, tusk curvature and beard are artistic settings outside that score. The intermediate fitted blend has stale attachments. Use Zoth bearded.blend for review. The final script applies the fitted weights to a clean copy, seats the teeth again and regrows the hair. These are static, parented objects. Rebuild after major edits to the jaw or mouth.
+
 ## Brow experiment
 
 The [brow pack](assets/brow/README.md) is independent of the mandible pack. The character study starts from the previous mandible result and changes only the five brow controls. The sweep renders each slider at 0%, 50% and 100% while keeping the others at Zoth's settings. Run these commands from the repository root after installing the pack and building the earlier studies.

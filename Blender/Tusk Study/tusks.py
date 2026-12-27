@@ -5,10 +5,10 @@ import numpy as np
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
-folder=Path(__file__).resolve().parent
+folder=globals().get("study_folder",Path(__file__).resolve().parent)
 s=bpy.context.scene
 head=s.objects["Zoth MPFB"]
-settings=json.loads((folder/"tusks.json").read_text())
+settings=globals().get("design") or json.loads((folder/"tusks.json").read_text())
 rings=settings["rings"]
 # An additive, reversible lip pad on the fitted skin, strongest under each root.
 temp=head.shape_key_add(name="Measure",from_mix=True)
@@ -21,7 +21,7 @@ for i,(x,y,z) in enumerate(xyz[:13380]):
     def fade(t):
         t=max(0,min(1,t))
         return t*t*(3-2*t)
-    w=math.exp(-.5*(((abs(x)-.047)/.012)**2+((z-.682)/.0105)**2))
+    w=math.exp(-.5*(((abs(x)-settings.get("socket_x",.047))/.012)**2+((z-settings.get("socket_z",.682))/.0105)**2))
     w*=fade((-y-.075)/.040)*fade((abs(x)-.019)/.014)*fade((.704-z)/.013)
     pad.data[i].co+=Vector((math.copysign(.0028,x),-.026,.001))*w
 pad.value=settings["socket"]
@@ -45,7 +45,7 @@ for side,suffix in [(-1,"R"),(1,"L")]:
     origin=Vector((side*rings[0][0],-rings[0][1],rings[0][2]))
     verts,faces,colors=[],[],[]
     for i,(x,d,h,w,r) in enumerate(rings):
-        a=math.radians([61,53,41,26,12,3,0,-3,-6,-9,-9][i])
+        a=math.radians(settings.get("tilt",[61,53,41,26,12,3,0,-3,-6,-9,-9])[i])
         for j in range(segments):
             u=j*math.tau/segments
             groove=.005*math.cos(9*u+.1*i)+.002*math.sin(14*u)
@@ -102,18 +102,19 @@ for tooth in collection.objects:
     tooth.data.calc_loop_triangles()
     assert not crossings(np.array([tuple(v.co) for v in tooth.data.vertices]),np.array([t.vertices[:] for t in tooth.data.loop_triangles]))
 
-s.camera=s.objects["commanding"]
-draft="draft" in sys.argv
-if draft:
-    s.render.resolution_percentage=100
-    s.cycles.samples=5
-else:
-    s["Study"]="Tusk Study"
-    s.render.filepath="//tusks-commanding.png"
-    (folder/"tips.json").write_text(json.dumps(tips,indent=2)+"\n")
-    bpy.ops.wm.save_as_mainfile(filepath=str(folder/"Zoth with tusks.blend"))
-s.render.use_persistent_data=True
-for v in ["commanding","front","side"]:
-    s.camera=s.objects[v]
-    s.render.filepath=str(folder/(("draft-" if draft else "tusks-")+v+".png"))
-    bpy.ops.render.render(write_still=True)
+if not globals().get("design"):
+    s.camera=s.objects["commanding"]
+    draft="draft" in sys.argv
+    if draft:
+        s.render.resolution_percentage=100
+        s.cycles.samples=5
+    else:
+        s["Study"]="Tusk Study"
+        s.render.filepath="//tusks-commanding.png"
+        (folder/"tips.json").write_text(json.dumps(tips,indent=2)+"\n")
+        bpy.ops.wm.save_as_mainfile(filepath=str(folder/"Zoth with tusks.blend"))
+    s.render.use_persistent_data=True
+    for v in ["commanding","front","side"]:
+        s.camera=s.objects[v]
+        s.render.filepath=str(folder/(("draft-" if draft else "tusks-")+v+".png"))
+        bpy.ops.render.render(write_still=True)

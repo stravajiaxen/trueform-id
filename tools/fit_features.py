@@ -110,8 +110,12 @@ if refined:
     a=mix(start)
     old=crossings(a,faces)
     lip=np.array([k.name.startswith(("Lip_","mouth-","Muzzle_")) for k in keys])
-    for factor in [1.,.85,.7,.55,.4,.25,.1,0.]:
-        t=fit.copy()
+    # Ear and jaw changes can also cause a collision. Try smaller steps there
+    # if damping the oral targets alone fails, preserving paired key exclusivity.
+    steps=[1.,.85,.7,.55,.4,.25,.1,0.]
+    for outside,factor in [(1.,f) for f in steps]+[(a,f) for a in steps[1:-1] for f in (a,.5*a,0.)]:
+
+        t=interpolate(start,fit,outside,paired)
         t[lip]=interpolate(start,fit,factor,paired)[lip]
         b=mix(t)
         if crossings(b,faces)-old or ((normals(a,faces)*normals(b,faces)).sum(axis=1)<0).any():
@@ -135,6 +139,7 @@ summary = dict(contours=contours,previous_errors=base["errors"],errors={},slider
 if refined:
     del summary["previous_errors"]
     summary["oral_step"]=factor
+    summary["other_step"]=outside
 for view in ["all","commanding","front","side"]:
     mask = np.array([view in ("all",r["view"]) for r in rows])
     summary["errors"][view] = [float(np.linalg.norm((p-goal)[:len(rows)][mask],axis=1).mean()) for p in (before,after)]
