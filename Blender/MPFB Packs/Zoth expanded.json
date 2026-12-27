@@ -1,0 +1,48 @@
+{
+  "object": "Zoth MPFB",
+  "views": [
+    "commanding",
+    "front",
+    "side"
+  ],
+  "targets": {
+    "animal/titleknown_catgirl_ears": 0.082,
+    "animal/elvs_piggy_nose1": 0.025,
+    "cheek/elvs_high_chubby_cheekbones_1": 0.21,
+    "cheek/elvs_sunken_cheeks_1": 0.73,
+    "cheek/elvs_jowls_1": 0.16,
+    "ears/mindfront_ear_details": 0.95,
+    "ears/jujube_ear_canal": 0.61,
+    "ears/elvs_flap_ears_3": 0.05,
+    "nose/habanero_nostril_alar_rounding": 0.81,
+    "nose/jujube_nostril_deepen": 0.72,
+    "nose/jujube_nostril_rim_sharp": 0.55,
+    "nose/mindfront_nose_alar_crease": 0.98,
+    "nose/elvs_bulbous_nose_1": 0.22,
+    "nose/elvs_nose_widening_1": 0.4,
+    "nose/jujube_nasolabial_angle_crease": 0.7,
+    "animal/culturalibre_faun_face": 0.042,
+    "nose/jujube_nostril_bean_shape": 0.5,
+    "nose/mindfront_nose_hole_up": 0.33
+  },
+  "adjust": {
+    "nose-scale-depth-incr": 0.02,
+    "mouth-trans-forward": 0.88,
+    "mouth-trans-down": 0.13,
+    "eyebrows-trans-forward": 0.69,
+    "eyebrows-trans-down": 0.73,
+    "chin-jaw-drop-decr": 0.02,
+    "head-round": 0.65,
+    "l-ear-wing-incr": 0.46,
+    "l-ear-flap-incr": 0.52,
+    "l-ear-scale-depth-incr": 0.95,
+    "l-ear-trans-up": 0.73,
+    "r-ear-wing-incr": 0.46,
+    "r-ear-flap-incr": 0.52,
+    "r-ear-scale-depth-incr": 0.95,
+    "r-ear-trans-up": 0.73,
+    "nose-point-down": 0.32,
+    "nose-trans-up": 0.33,
+    "mouth-laugh-lines-in": 0.96
+  }
+}

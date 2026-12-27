@@ -1,0 +1,63 @@
+{
+  "animal01": {
+    "source": "https://static.makehumancommunity.org/assets/assetpacks/animal01.html",
+    "license": "CC0",
+    "sha256": "03cdf572f3dce0b57fde0add54c12e8523e0cfd811c2ab0752cb7a324cd14bed",
+    "targets": [
+      "targets/animal/culturalibre_faun_face.target",
+      "targets/animal/elvs_piggy_nose1.target",
+      "targets/animal/jaldmic_donkey_head.target",
+      "targets/animal/jaldmic_equinus_headv2.target",
+      "targets/animal/titleknown_catgirl_ears.target"
+    ]
+  },
+  "cheek01": {
+    "source": "https://static.makehumancommunity.org/assets/assetpacks/cheek01.html",
+    "license": "CC0",
+    "sha256": "ee96e19850878bbacaa8ac2b6a8ea871b667d36b21ca079e74062385b8fae1e9",
+    "targets": [
+      "targets/cheek/elvs_chipmunk_cheeks_high_1.target",
+      "targets/cheek/elvs_chipmunk_cheeks_low_1.target",
+      "targets/cheek/elvs_high_chubby_cheekbones_1.target",
+      "targets/cheek/elvs_jowls_1.target",
+      "targets/cheek/elvs_sunken_cheeks_1.target"
+    ]
+  },
+  "ears01": {
+    "source": "https://static.makehumancommunity.org/assets/assetpacks/ears01.html",
+    "license": "CC0",
+    "sha256": "d32691d10015c7cd0f382f0101dca375153ecfaabd2a875d2b26cc38e17a30dd",
+    "targets": [
+      "targets/ears/elvs_ear_flap_bottom_out.target",
+      "targets/ears/elvs_flap_ears_1.target",
+      "targets/ears/elvs_flap_ears_2.target",
+      "targets/ears/elvs_flap_ears_3.target",
+      "targets/ears/jujube_ear_canal.target",
+      "targets/ears/mindfront_ear_details.target",
+      "targets/ears/mindfront_ear_in.target",
+      "targets/ears/rehmanpolanski_ear_flatten.target"
+    ]
+  },
+  "nose01": {
+    "source": "https://static.makehumancommunity.org/assets/assetpacks/nose01.html",
+    "license": "CC0",
+    "sha256": "21ab5bbd05ec3f1ccad44ff2d7a679cf8f2d8e8b368f5b7367ba00c7701db906",
+    "targets": [
+      "targets/nose/elvs_bulbous_nose_1.target",
+      "targets/nose/elvs_nose_widening_1.target",
+      "targets/nose/habanero_nostril_alar_rounding.target",
+      "targets/nose/jujube_greek_statue_nose.target",
+      "targets/nose/jujube_nasiolabial_sharp_angle.target",
+      "targets/nose/jujube_nasolabial_angle_crease.target",
+      "targets/nose/jujube_nose_straight_columella.target",
+      "targets/nose/jujube_nostril_bean_shape.target",
+      "targets/nose/jujube_nostril_deepen.target",
+      "targets/nose/jujube_nostril_rim_sharp.target",
+      "targets/nose/jujube_nostril_shrink.target",
+      "targets/nose/jujube_nostril_up.target",
+      "targets/nose/mindfront_nose_alar_crease.target",
+      "targets/nose/mindfront_nose_hole_center.target",
+      "targets/nose/mindfront_nose_hole_up.target"
+    ]
+  }
+}

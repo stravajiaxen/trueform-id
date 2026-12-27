@@ -10,9 +10,9 @@ out=Path(__file__).resolve().parent
 align=out.parent/'Commanding Alignment'
 sys.path.insert(0,str(align))
 from optimize_head import camera_frame,PARAM_NAMES,SIZE
-run=next((align/'Optimization runs').glob('Surface follow-up 2026-12-26*'))
-views=json.loads((run/'Fit input.json').read_text())['views']
-fit=json.loads((run/'Best fit.json').read_text())['parameters']
+calibration=json.loads((out/'cameras.json').read_text())
+views=calibration['views']
+fit=calibration['parameters']
 draft='draft' in sys.argv
 bpy.ops.wm.read_homefile(use_empty=True)
 scene=bpy.context.scene
