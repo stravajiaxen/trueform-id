@@ -159,3 +159,20 @@ The [target pack](assets/mandible/README.md) is independent of the fitting tools
 blender -b "Blender/MPFB Packs/Zoth expanded.blend" --python-exit-code 1 -P tools/render_mpfb.py -- "Blender/Jaw Study/Zoth mandible.json"
 blender -b "Blender/Jaw Study/Zoth mandible.blend" --python-exit-code 1 -P "Blender/Jaw Study/sweep.py"
 ```
+
+## Orbital and ear study
+
+Build the [orbit targets](assets/orbit/README.md). Run the following from the project root using the previous bearded model and the calibrated cameras. The preparation step needs the MPFB extension enabled. It installs missing pack files and stops if a file with the same name differs.
+
+```powershell
+blender -b "Blender/Beard Study/Zoth bearded.blend" --python-exit-code 1 -P "Blender/Orbit Study/test_pack.py"
+blender -b "Blender/Beard Study/Zoth bearded.blend" --python-exit-code 1 -P "Blender/Orbit Study/prepare.py"
+blender -b "Blender/Orbit Study/Orbit base.blend" --python-exit-code 1 -P tools/fit_orbit.py -- "Blender/Orbit Study"
+blender -b "Blender/Orbit Study/Zoth orbital.blend" --python-exit-code 1 -P "Blender/Orbit Study/verify.py"
+blender -b "Blender/Orbit Study/Zoth orbital.blend" --python-exit-code 1 -P "Blender/Orbit Study/render.py"
+python "Blender/Orbit Study/compare.py"
+```
+
+The local pass uses 39 controls. Native left and right values stay linked. The rest of the previous fit and camera calibration stay fixed. The landmark rows hold region, name, base vertex, weight and hand estimates for front, commanding and profile on the 501 by 585 grid. Null omits hidden features. Front points are mirrored. The sculpt preset supplies soft priors for details whose depth is ambiguous in the references.
+
+The ear score combines landmarks, relative vectors and horizontal distances to a traced rim. The projected ear mask follows the subdivided mesh. It does not test occlusion against the skull. Missing rows use the nearest available height. The results file records mean Euclidean landmark errors and mean absolute horizontal rim errors separately. Ear and orbital steps back off independently if the base mesh develops crossings or reversed triangle normals. Verification checks saved weights and new skin intersections at subdivision level two.

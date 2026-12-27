@@ -68,3 +68,11 @@ assets/contour/*
 !Blender/Beard Study/design.json
 !Blender/Beard Study/results.json
 !Blender/Beard Study/Zoth bearded.json
+!assets/orbit/
+assets/orbit/*
+!assets/orbit/*.py
+!assets/orbit/*.md
+!Blender/Orbit Study/landmarks.json
+!Blender/Orbit Study/sculpt.json
+!Blender/Orbit Study/rims.json
+!Blender/Orbit Study/results.json
