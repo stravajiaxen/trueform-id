@@ -1,0 +1,24 @@
+{
+  "object": "Zoth MPFB",
+  "controls": [
+    "Nose_tip_projection",
+    "Nose_tip_lift",
+    "Muzzle_projection"
+  ],
+  "penalty": 22,
+  "vertices": {
+    "commanding": {
+      "Nose tip": 5054,
+      "Nose bridge": 131,
+      "Mouth seam": 468
+    },
+    "front": {
+      "Nose tip": 5054,
+      "Mouth midpoint": 468
+    },
+    "side": {
+      "Nose tip": 5054,
+      "Nose bridge": 131
+    }
+  }
+}

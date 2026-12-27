@@ -38,3 +38,9 @@ assets/brow/*
 !assets/brow/*.md
 !Blender/Brow Study/Zoth brow.json
 Blender/Brow Study/preview.py
+!assets/muzzle/
+assets/muzzle/*
+!assets/muzzle/*.py
+!assets/muzzle/*.md
+!Blender/Muzzle Study/Zoth muzzle.json
+!Blender/Muzzle Study/pilot.json

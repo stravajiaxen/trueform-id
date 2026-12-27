@@ -1,5 +1,20 @@
 # Zoth Trueblood head studies
 
+## Nose and muzzle study
+
+Install the [eight-slider pack](assets/muzzle/README.md). The brow study has overlapping lip corners. The local lip_clearance script masks MPFB's mouth opening expression to relieve the corners while preserving the central seam. This correction is specific to Zoth. The separate pilot reads the calibrated cameras and original labels, adjusts three relative keys in memory and restores them. It uses a bounded least squares solver and the original projection function. The seven point observations are provisional vertex correspondences on the control mesh, with no occlusion, subdivision or silhouette scoring.
+
+Run from the project root after building the brow study. The pilot writes Pilot results.json in the study directory.
+
+```powershell
+blender -b "Blender/Brow Study/Zoth brow.blend" --python-exit-code 1 -P "Blender/Muzzle Study/lip_clearance.py" -P tools/render_mpfb.py -- "Blender/Muzzle Study/Zoth muzzle.json"
+blender -b "Blender/Muzzle Study/Zoth muzzle.blend" --python-exit-code 1 -P "Blender/Muzzle Study/sweep.py"
+blender -b "Blender/Muzzle Study/Zoth muzzle.blend" --python-exit-code 1 -P tools/fit_mpfb.py -- "Blender/Muzzle Study/pilot.json"
+blender -b "Blender/Muzzle Study/Zoth muzzle.blend" --python-exit-code 1 -P "Blender/Muzzle Study/render_pilot.py"
+```
+
+The next fitting milestone is to review the landmarks on the subdivided surface, add nostril and mouth-corner observations, then check the fitted renders in each view before expanding the search.
+
 ## Brow experiment
 
 The [brow pack](assets/brow/README.md) is independent of the mandible pack. The character study starts from the previous mandible result and changes only the five brow controls. The sweep renders each slider at 0%, 50% and 100% while keeping the others at Zoth's settings. Run these commands from the repository root after installing the pack and building the earlier studies.

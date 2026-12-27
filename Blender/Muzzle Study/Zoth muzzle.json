@@ -1,0 +1,18 @@
+{
+  "object": "Zoth MPFB",
+  "views": [
+    "commanding",
+    "front",
+    "side"
+  ],
+  "targets": {
+    "MakeOrc/Nose_bridge_breadth": 0.15,
+    "MakeOrc/Nose_tip_projection": 0.58,
+    "MakeOrc/Nose_tip_lift": 0.94,
+    "MakeOrc/Nose_wing_flare": 0.43,
+    "MakeOrc/Muzzle_projection": 0.26,
+    "MakeOrc/Muzzle_width": 0.13,
+    "MakeOrc/Muzzle_side_fullness": 0.74,
+    "MakeOrc/Muzzle_cheek_fold": 1
+  }
+}
