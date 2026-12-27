@@ -91,7 +91,7 @@ def interpolate(a,b,f,paired):
     return values
 
 
-def optimize(profile, evaluate, initial, start, matrix, residual, weight, paired=None):
+def optimize(profile, evaluate, initial, start, matrix, residual, weight, paired=None, iterations=6):
     previous = profile.sample(evaluate(initial))
     def loss(d, contour):
         error = np.linalg.norm(residual+matrix@d,axis=1)
@@ -101,7 +101,7 @@ def optimize(profile, evaluate, initial, start, matrix, residual, weight, paired
         return weight@robust(error)+profile.weight@robust(gap)+130*(d@d)
     d = initial-start
     contour = previous
-    for step in range(6):
+    for step in range(iterations):
         columns = []
         for i,value in enumerate(start+d):
             change = .065 if value<.5 else -.065

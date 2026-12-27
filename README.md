@@ -59,6 +59,25 @@ python "Blender/Silhouette Fit/compare.py" --native
 
 Each entry in [native.json](Blender/Native%20Fit/native.json) lists the negative then positive native target suffix. Each iteration solves for both directions independently, selecting only one sign per control. Left and right eye push controls are linked. The saved results include signed starting and fitted values in native_signed. The fraction records any shortening of the update needed to keep every landmark visible. The mesh check compares nonadjacent triangle intersections and normal reversals on the skin control mesh with the previous profile fit. It does not test animated poses. The forehead and chin have limited direct landmark coverage, so inspect those shapes visually.
 
+## Chin, lips and ear tips
+
+Build the [11-target pack](assets/lower_face/README.md) first. The preparation script installs the pack in MPFB's data directory and saves a separate copy of the previous model. It refuses to replace different targets. Run from the project root.
+
+```powershell
+blender --factory-startup -b "Blender/Native Fit/Zoth native.blend" --python-exit-code 1 -P "Blender/Chin Fit/test_pack.py"
+blender -b "Blender/Native Fit/Zoth native.blend" --python-exit-code 1 -P "Blender/Chin Fit/prepare.py"
+blender --factory-startup -b "Blender/Chin Fit/Chin base.blend" --python-exit-code 1 -P tools/fit_features.py -- "Blender/Chin Fit"
+blender --factory-startup -b "Blender/Chin Fit/Zoth chin.blend" --python-exit-code 1 -P "Blender/Chin Fit/verify.py"
+blender --factory-startup -b "Blender/Chin Fit/Zoth chin.blend" --python-exit-code 1 -P "Blender/Surface Fit/render.py"
+python "Blender/Chin Fit/compare.py"
+```
+
+The new pass keeps the prior profile traces and 52 surface anchors. The three lower jaw anchors carry 15% of their previous weight to allow a deeper chin. This pass regularizes changes from the native fit. It adds 11 controls and links the two native ear elevation keys. The side view gets priority for backward sweep. The occluded far ear in the commanding view is recorded with zero weight.
+
+[Targets](Blender/Chin%20Fit/targets.json) are hand estimates on the original 501 × 585 grid. The chin point is the projected bottom of the central chin pad (subdivided vertex 747). Beard tips and plausible vertical ranges are only for visual comparison. Fit the center of each range, allowing the shared geometry to compromise across the views. The two helix landmarks follow vertices 5416 and 12015. The topology indices assume the standard helper mask and two render subdivisions.
+
+In the front and commanding views, four seven-point lip rows track the two inner margins and the two outer lip borders. Seam is mean inner height, opening is signed separation, and thickness measures each inner-to-outer span. Curvature is the average corner height minus center height in image coordinates. These describe projected mesh landmarks and can differ from the apparent dark line in a shaded render. Each measurement in results.json contains the name, target, previous and fitted coordinates. Scalar values occupy the first coordinate.
+
 ## Brow experiment
 
 The [brow pack](assets/brow/README.md) is independent of the mandible pack. The character study starts from the previous mandible result and changes only the five brow controls. The sweep renders each slider at 0%, 50% and 100% while keeping the others at Zoth's settings. Run these commands from the repository root after installing the pack and building the earlier studies.

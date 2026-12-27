@@ -50,3 +50,9 @@ assets/muzzle/*
 !Blender/Silhouette Fit/results.json
 !Blender/Native Fit/native.json
 !Blender/Native Fit/results.json
+!assets/lower_face/
+assets/lower_face/*
+!assets/lower_face/*.py
+!assets/lower_face/*.md
+!Blender/Chin Fit/targets.json
+!Blender/Chin Fit/results.json
