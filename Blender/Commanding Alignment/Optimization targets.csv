@@ -1,0 +1,25 @@
+landmark,group,reference_x,reference_y,render_x,render_y,weight,object
+Crown,camera,255,16,247,62,1.7,head
+Near eye center,camera,276,228,269,214,1.4,face
+Nose tip,camera,373,267,337,246,1.4,head
+Chin center,camera,352,398,326,346,1.2,head
+Mouth seam,camera,351,336,324,292,1.0,face
+Rear upper skull,skull,155,67,171,99,1.0,head
+Front upper skull,skull,349,41,309,87,1.0,head
+Upper forehead,skull,324,122,299,140,0.9,head
+Near jaw above beard,skull,308,384,286,335,1.0,head
+Far jaw above beard,skull,388,384,356,334,1.0,head
+Near ear tip,ears,56,102,50,153,1.4,head
+Near ear lower root,ears,147,244,151,243,1.0,head
+Near ear rim,ears,89,163,87,190,0.8,head
+Far ear tip,ears,444,132,415,130,1.0,head
+Near brow crest,face,269,184,230,174,1.2,head
+Near outer brow,face,231,185,191,166,0.9,head
+Inner brow,face,337,218,295,198,1.0,head
+Far brow crest,face,403,203,363,172,1.0,head
+Nose bridge,face,344,244,314,219,1.0,head
+Near nasal wing,face,328,255,307,251,1.0,head
+Near tusk tip,face,290,296,245,245,1.1,tusk
+Near tusk base,face,278,369,269,316,1.0,tusk
+Far tusk tip,face,438,310,397,239,1.0,tusk
+Beard bottom,face,365,508,313,389,1.0,beard

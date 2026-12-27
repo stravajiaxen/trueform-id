@@ -1,0 +1,15 @@
+landmark,group,reference_x,reference_y,render_x,render_y,weight,object
+Crown,camera,231,60,218,62,1.5,head
+Visible eye,camera,335,208,354,202,1.1,face
+Nose tip,camera,391,253,413,237,1.4,head
+Forehead curve,skull,353,135,299,118,1.0,head
+Back of skull,skull,110,142,118,158,1.0,head
+Chin,skull,389,329,390,325,1.2,head
+Ear tip,ears,103,148,209,145,1.2,head
+Ear lower root,ears,202,270,243,247,1.0,head
+Brow crest,face,335,191,337,164,1.0,head
+Nose bridge,face,377,233,378,206,0.9,head
+Tusk tip,face,335,273,376,231,1.1,tusk
+Tusk base,face,327,328,378,296,0.9,tusk
+Beard bottom,face,366,449,363,378,0.8,beard
+

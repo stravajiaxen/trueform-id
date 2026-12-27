@@ -1,0 +1,20 @@
+landmark,group,reference_x,reference_y,render_x,render_y,weight,object
+Crown,camera,251,59,250,62,1.6,head
+Left pupil,camera,210,211,198,202,1.2,face
+Right pupil,camera,302,212,302,202,1.2,face
+Nose tip,camera,256,260,249,243,1.4,head
+Mouth midpoint,camera,254,303,251,280,1.0,face
+Left skull,skull,152,126,163,108,0.9,head
+Right skull,skull,344,125,337,108,0.9,head
+Chin,skull,253,333,251,322,1.2,head
+Left ear tip,ears,99,154,35,144,1.3,head
+Right ear tip,ears,398,154,466,144,1.3,head
+Left lower ear root,ears,146,257,120,249,0.8,head
+Right lower ear root,ears,356,257,382,249,0.8,head
+Left brow,face,190,190,180,170,1.2,head
+Right brow,face,321,190,323,170,1.2,head
+Left tusk tip,face,192,277,159,232,1.0,tusk
+Right tusk tip,face,317,277,342,232,1.0,tusk
+Left tusk base,face,191,331,180,298,0.9,tusk
+Right tusk base,face,316,331,321,298,0.9,tusk
+Beard bottom,face,251,451,250,380,0.8,beard

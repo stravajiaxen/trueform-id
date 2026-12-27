@@ -1,0 +1,16 @@
+view,landmark,group,reference_x,reference_y,render_x,render_y,weight,object
+commanding,Near under-eye ridge,cheeks,266,229,215,230,2.2,head
+commanding,Near cheek hollow,cheeks,244,278,199,266,2.0,head
+commanding,Chin skin lower edge,jaw,349,418,324,350,2.7,head
+commanding,Near mandibular skin,jaw,313,393,292,340,1.9,head
+front,Left under-eye ridge,cheeks,195,230,158,225,2.1,head
+front,Right under-eye ridge,cheeks,306,230,343,225,2.1,head
+front,Left lower cheek,cheeks,172,262,147,248,2.0,head
+front,Right lower cheek,cheeks,328,262,354,248,2.0,head
+front,Chin skin lower edge,jaw,251,347,251,331,2.8,head
+front,Left jaw below tusk,jaw,210,339,207,322,2.0,head
+front,Right jaw below tusk,jaw,290,339,294,322,2.0,head
+side,Under-eye ridge,cheeks,324,224,325,217,2.2,head
+side,Lower cheek hollow,cheeks,300,273,300,257,2.0,head
+side,Chin skin lower edge,jaw,389,340,386,333,2.8,head
+side,Lower jaw skin above beard,jaw,351,344,377,324,2.2,head

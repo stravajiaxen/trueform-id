@@ -1,0 +1,23 @@
+# Track authored source and study inputs only.
+/*
+!/.gitignore
+!/README.md
+!/tools/
+!/Blender/
+Blender/**
+!Blender/*/
+!Blender/*.py
+!Blender/*/*.py
+!Blender/*/*.cmd
+!Blender/*/*.md
+!Blender/Commanding Alignment/Optimization targets*.csv
+!Blender/Commanding Alignment/Jaw and cheek targets.csv
+!Blender/Commanding Alignment/Silhouette traces.json
+!Blender/MPFB Study/Controls.json
+!Blender/MPFB Packs/Zoth expanded.json
+!Blender/MPFB Packs/packs.json
+**/__pycache__/
+*.pyc
+**/.fit_deps/
+**/Optimization runs/
+
