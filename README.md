@@ -21,3 +21,12 @@ The second command also accepts a trailing `--draft` to write smaller draft imag
 - Next, compare one region at a time with the stock overrides held fixed. Consider custom targets only for persistent gaps. The legacy optimizer in Blender/Commanding Alignment still uses its own mesh.
 - Keep reusable Blender adapters in tools and character settings inside each study. Before proposing an upstream change, reproduce it on a generic MPFB human with a minimal test and check the destination project's contribution and licensing requirements.
 - Git records code and selected parameters. Source portraits, binary models, installed assets, renders and run folders stay local. Back them up separately. The earlier experiments may depend on those local files. No upstream affiliation or redistribution license is implied.
+
+## Mandible experiment
+
+The [target pack](assets/mandible/README.md) is independent of the fitting tools. Its MakeOrc name is a local panel label. The Zoth-specific slider weights live in the study folder. With the pack installed, use the same preset renderer as above.
+
+```powershell
+blender -b "Blender/MPFB Packs/Zoth expanded.blend" --python-exit-code 1 -P tools/render_mpfb.py -- "Blender/Jaw Study/Zoth mandible.json"
+blender -b "Blender/Jaw Study/Zoth mandible.blend" --python-exit-code 1 -P "Blender/Jaw Study/sweep.py"
+```

@@ -22,3 +22,11 @@ Blender/**
 **/.fit_deps/
 **/Optimization runs/
 
+!/assets/
+assets/*
+!assets/mandible/
+assets/mandible/*
+!assets/mandible/*.py
+!assets/mandible/*.md
+!Blender/Jaw Study/Zoth mandible.json
+Blender/Jaw Study/test.py

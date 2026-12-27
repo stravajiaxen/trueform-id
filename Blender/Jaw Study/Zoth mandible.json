@@ -1,0 +1,15 @@
+{
+  "object": "Zoth MPFB",
+  "views": [
+    "commanding",
+    "front",
+    "side"
+  ],
+  "targets": {
+    "MakeOrc/Mandible_rear_reach": 0.88,
+    "MakeOrc/Mandible_angle_width": 0.36,
+    "MakeOrc/Mandible_angle_drop": 0.18,
+    "MakeOrc/Masseter_fullness": 0.73,
+    "MakeOrc/Mandible_lower_edge": 0.84
+  }
+}
