@@ -30,3 +30,11 @@ assets/mandible/*
 !assets/mandible/*.md
 !Blender/Jaw Study/Zoth mandible.json
 Blender/Jaw Study/test.py
+!assets/target_pack.py
+!assets/check_targets.py
+!assets/brow/
+assets/brow/*
+!assets/brow/*.py
+!assets/brow/*.md
+!Blender/Brow Study/Zoth brow.json
+Blender/Brow Study/preview.py

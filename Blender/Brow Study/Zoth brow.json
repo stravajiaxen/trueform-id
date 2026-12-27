@@ -1,0 +1,15 @@
+{
+  "object": "Zoth MPFB",
+  "views": [
+    "commanding",
+    "front",
+    "side"
+  ],
+  "targets": {
+    "MakeOrc/Brow_ridge_projection": 0.38,
+    "MakeOrc/Brow_upper_fullness": 0.19,
+    "MakeOrc/Brow_outer_sweep": 0.56,
+    "MakeOrc/Brow_inner_press": 0.72,
+    "MakeOrc/Brow_center_furrow": 0.98
+  }
+}

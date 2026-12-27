@@ -1,5 +1,16 @@
 # Zoth Trueblood head studies
 
+## Brow experiment
+
+The [brow pack](assets/brow/README.md) is independent of the mandible pack. The character study starts from the previous mandible result and changes only the five brow controls. The sweep renders each slider at 0%, 50% and 100% while keeping the others at Zoth's settings. Run these commands from the repository root after installing the pack and building the earlier studies.
+
+```powershell
+blender -b "Blender/Jaw Study/Zoth mandible.blend" --python-exit-code 1 -P tools/render_mpfb.py -- "Blender/Brow Study/Zoth brow.json"
+blender -b "Blender/Brow Study/Zoth brow.blend" --python-exit-code 1 -P "Blender/Brow Study/sweep.py"
+```
+
+## Foundation
+
 The current experiment uses Blender 5.3 and MPFB 2.0.18. The question is how far existing morphs can reproduce the commanding portrait across three fixed cameras. The front and side references were generated separately and may disagree with the portrait.
 
 ## Reproduce the MPFB comparison

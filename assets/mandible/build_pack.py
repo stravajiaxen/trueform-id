@@ -1,9 +1,10 @@
 """Build five independent, bilateral MPFB targets from MakeHuman's standard base.obj."""
 import math
-import json
 from pathlib import Path
 import sys
-import zipfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from target_pack import build
 
 def fade(t):
     t = min(1., max(0., t))
@@ -32,23 +33,5 @@ def weights(x, h, d):
         'Mandible_lower_edge': (side*(.030*line-.046*under),0,0),
     }
 
-def build(source, folder):
-    points = [tuple(map(float, row.split()[1:4])) for row in source.read_text().splitlines() if row.startswith('v ')]
-    if len(points)!=19158 or points[7459] != (.5527,6.5791,.7813):
-        raise ValueError('Expected standard MPFB base.obj')
-    files = {}
-    for i,p in enumerate(points[:13380]):
-        for name,vec in weights(*p).items():
-            if max(map(abs,vec)) < .0001:
-                continue
-            files.setdefault(name,[]).append(str(i)+' '+' '.join(f'{t:.6f}' for t in vec))
-    with zipfile.ZipFile(folder/'MakeOrc-Mandible.zip','w') as pack:
-        metadata = {k: dict(type='target', category='MakeOrc', description=k.replace('_',' ')) for k in sorted(files)}
-        pack.writestr(zipfile.ZipInfo('packs/makeorc_mandible.json'),json.dumps(metadata,indent=2))
-        for name,rows in sorted(files.items()):
-            info=zipfile.ZipInfo('targets/MakeOrc/'+name+'.target')
-            pack.writestr(info, ('\n'.join(rows)+'\n').encode(), compress_type=zipfile.ZIP_DEFLATED)
-            print(name,len(rows))
-
 if __name__ == '__main__':
-    build(Path(sys.argv[1]),Path(__file__).resolve().parent)
+    build(Path(sys.argv[1]), Path(__file__).resolve().parent, 'Mandible', weights)
