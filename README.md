@@ -50,9 +50,9 @@ intermediate optimizer snapshots are excluded.
   against the same references. The [experiment protocol](inspector/OPTIMIZATION_WORKFLOW.md)
   describes how runs are recorded.
 
-The longer-term goal is to reuse the fitting workflow across humanoid faces
-and eventually other character types. Rig adaptation and print validation
-remain open work. This is a research prototype.
+Read [Project direction](PROJECT_DIRECTION.md) for the path from Zoth's
+first test print to a reusable humanoid fitting workflow, how we'll test
+whether it generalizes, and where rigging and collaboration could fit.
 
 ## Zoth Trueblood head studies
 
