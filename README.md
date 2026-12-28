@@ -1,4 +1,63 @@
-# Zoth Trueblood head studies
+# Trueform ID
+
+**Inverse design for editable character heads in Blender**
+
+How much of a character's likeness can we recover from three illustrations?
+Trueform ID starts with a parametric head, projects it into each reference
+view, and adjusts facial controls to reduce the differences. The result
+retains editable controls, so an artist can keep shaping the character after
+the solver stops.
+
+The first subject is **Second Lieutenant Zoth Trueblood**, an orc Eldritch
+Knight originally destined for a 3D-printed tabletop display. He also gave
+Trueform its name.
+
+| View | Reference | Head Review 07 |
+| --- | --- | --- |
+| Front | ![Zoth from the front](Blender/Commanding%20Alignment/Reference%20-%20front.png) | ![Front render](Blender/Head%20Review%2007%20-%20Anatomy%20Refinement/review_model-front.png) |
+| Profile | ![Zoth in profile](Blender/Commanding%20Alignment/Reference%20-%20side.png) | ![Profile render](Blender/Head%20Review%2007%20-%20Anatomy%20Refinement/review_model-side.png) |
+| Three-quarter | ![Commanding portrait](Blender/Commanding%20Alignment/Commanding%20crop.png) | ![Three-quarter render](Blender/Head%20Review%2007%20-%20Anatomy%20Refinement/review_model-commanding.png) |
+
+This pass adjusted the crown, eye sockets and ear tips using the front and
+profile views. The three-quarter view had zero weight in this pass. Compare
+the brow and ear silhouette there to see how the changes carry across views.
+The illustrations disagree in places, so the fit is one interpretation.
+
+## Explore the studies
+
+With Python 3.8+ installed, run these commands from a terminal.
+
+```sh
+git clone https://github.com/stravajiaxen/trueform-id.git
+cd trueform-id
+python inspector/server.py
+```
+
+Open [Zoth Inspector](http://127.0.0.1:8765/) and start with **Head Review
+03** and **07**. The repository includes reference crops, study manifests
+and review renders for seven head studies. Some older studies have only
+partial artifacts. Interactive mesh export requires Blender and locally
+generated scene files. The large `.blend` files, MPFB installation and
+intermediate optimizer snapshots are excluded.
+
+## How the pieces fit
+
+- [Anatomical controls](assets/mandible/README.md) describe changes such as
+  widening the jaw or moving its corners backward on a shared base mesh.
+- [Experiment configurations](tools/head_experiments/) vary the importance
+  of each camera, facial region and penalty for moving away from the baseline.
+- [The Inspector](inspector/README.md) lets you compare the resulting shapes
+  against the same references. The [experiment protocol](inspector/OPTIMIZATION_WORKFLOW.md)
+  describes how runs are recorded.
+
+The longer-term goal is to reuse the fitting workflow across humanoid faces
+and eventually other character types. Rig adaptation and print validation
+remain open work. This is a research prototype.
+
+## Zoth Trueblood head studies
+
+The notes below document individual experiments and their local prerequisites.
+Several commands depend on scenes or asset packs produced in earlier studies.
 
 ## Nose and muzzle study
 
@@ -176,3 +235,46 @@ python "Blender/Orbit Study/compare.py"
 The local pass uses 39 controls. Native left and right values stay linked. The rest of the previous fit and camera calibration stay fixed. The landmark rows hold region, name, base vertex, weight and hand estimates for front, commanding and profile on the 501 by 585 grid. Null omits hidden features. Front points are mirrored. The sculpt preset supplies soft priors for details whose depth is ambiguous in the references.
 
 The ear score combines landmarks, relative vectors and horizontal distances to a traced rim. The projected ear mask follows the subdivided mesh. It does not test occlusion against the skull. Missing rows use the nearest available height. The results file records mean Euclidean landmark errors and mean absolute horizontal rim errors separately. Ear and orbital steps back off independently if the base mesh develops crossings or reversed triangle normals. Verification checks saved weights and new skin intersections at subdivision level two.
+
+## Zoth Inspector
+
+Run the artifact inspection workbench with:
+
+```powershell
+python inspector/server.py
+```
+
+Open http://127.0.0.1:8765/. See [Inspector documentation](inspector/README.md)
+and the [standardized optimization protocol](inspector/OPTIMIZATION_WORKFLOW.md)
+for the new recorded orbital-family experiment workflow, including automatic
+manifest publication, structured objective history, and verified state renders.
+
+## Focused anatomy refinement (Head Review 07)
+
+The selected Orthogonal Only review model is the immutable input. The follow-up
+uses six logical controls: signed native skull height, native forehead height,
+socket recession, and independent posterior, outward and signed vertical ear-tip
+controls. Front and profile have weight 1; commanding has weight 0 and is still
+measured and rendered. The objective balances per-view mean squared crown,
+lid and ear-tip residuals with a small regularization term. Crown observations
+are image-column upper silhouette samples rather than fixed mesh landmarks.
+
+Run from the root, choosing a new, unused output folder:
+
+```powershell
+$native = "$env:APPDATA\Blender Foundation\Blender\5.3\extensions\blender_org\mpfb\data\targets"
+blender -b "Blender/Head Review 03 - Orthogonal Only/Zoth review head.blend" --python-exit-code 1 -P tools/fit_head_anatomy.py -- "Blender/Head Review 07 - Anatomy Refinement" $native
+blender -b "Blender/Head Review 07 - Anatomy Refinement/Zoth anatomy fit.blend" --python-exit-code 1 -P tools/finalize_head_experiment.py -- "Blender/Head Review 07 - Anatomy Refinement"
+blender -b --python-exit-code 1 -P tools/render_experiment.py -- "Blender/Head Review 07 - Anatomy Refinement" --preview final_model
+```
+
+The fit saves experimental MakeHuman-format target deltas in the study's
+experimental_targets directory. These are generated on the fitted MPFB mesh,
+with mirrored vertex correspondence and smooth taper from the ear root.
+They are **not** installed into MPFB or certified on other characters.
+The saved blend embeds the targets and drivers connecting the eye proxies'
+centers to evaluated lid-centroid displacement. The coupling preserves their
+starting alignment; absolute anatomical correctness and printability remain
+separate visual/geometry checks. Before shipping these controls as a MakeOrc
+pack, generate and test neutral-body versions across representative shapes,
+including combinations and extreme slider limits.
