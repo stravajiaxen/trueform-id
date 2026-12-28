@@ -1,0 +1,12 @@
+{
+  "name": "05-component-balance",
+  "camera_weights": {
+    "front": 1,
+    "side": 1,
+    "commanding": 0.5
+  },
+  "component_weights": {
+    "relative_vectors": 1.5,
+    "rims": 2
+  }
+}

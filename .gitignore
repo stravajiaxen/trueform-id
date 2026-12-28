@@ -76,3 +76,22 @@ assets/orbit/*
 !Blender/Orbit Study/sculpt.json
 !Blender/Orbit Study/rims.json
 !Blender/Orbit Study/results.json
+!Blender/Detail Study/results.json
+!Blender/Jaw Wrap Fit/landmarks.json
+!Blender/Jaw Wrap Fit/results.json
+!Blender/Extended Wrap Fit/results.json
+!/inspector/
+inspector/.cache/
+!Blender/*/inspector.json
+inspector/__pycache__/
+
+!/Start Zoth Inspector.cmd
+
+# Reference crops and review renders for the public Inspector example.
+!Blender/Commanding Alignment/Reference - front.png
+!Blender/Commanding Alignment/Reference - side.png
+!Blender/Commanding Alignment/Commanding crop.png
+!Blender/Head Review 0*/review_model-*.png
+!Blender/Head Review 0*/history.jsonl
+!Blender/Workflow Pilot/history.jsonl
+!Blender/Workflow Pilot/*.png

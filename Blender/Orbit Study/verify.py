@@ -5,7 +5,7 @@ import json
 import sys
 import numpy as np
 
-folder=Path(__file__).resolve().parent
+folder=Path(bpy.data.filepath).resolve().parent
 sys.path.insert(0,str(folder.parents[1]/"assets"))
 from check_targets import crossings
 o=bpy.context.scene.objects["Zoth MPFB"]

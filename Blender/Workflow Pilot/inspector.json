@@ -1,0 +1,7716 @@
+{
+  "schema_version": 2,
+  "name": "Workflow Pilot",
+  "description": "Orbital-family skin fit; attachments not finalized",
+  "algorithm": "Robust bounded coordinate descent",
+  "status": "Fit saved; finalization not performed",
+  "references": {
+    "front": "../Commanding Alignment/Reference - front.png",
+    "commanding": "../Commanding Alignment/Commanding crop.png",
+    "side": "../Commanding Alignment/Reference - side.png"
+  },
+  "landmark_grid": [
+    501,
+    585
+  ],
+  "states": {
+    "initial": {
+      "label": "Prepared input",
+      "evaluation": 1,
+      "parameters": {
+        "Jaw_body_width": 0.0,
+        "Mouth_corner_wrap": 0.0,
+        "Mandible_angle_width": 0.3029671311378479,
+        "Masseter_fullness": 0.0,
+        "Jaw_chin_breadth": 0.6098914742469788,
+        "Muzzle_width": 0.0,
+        "Lip_span": 0.8972140550613403,
+        "Muzzle_cheek_fold": 0.41720667481422424,
+        "Muzzle_side_fullness": 0.0,
+        "Lip_lower_roll": 0.05144430696964264,
+        "Lip_cushion": 0.22694434225559235,
+        "Lip_corner_lift": 0.08868156373500824,
+        "Chin_forward": 0.213169127702713,
+        "Chin_length": 0.7659040689468384,
+        "mouth-laugh-lines-out / mouth-laugh-lines-in": -0.8815341591835022,
+        "mouth-lowerlip-middle-up / mouth-lowerlip-middle-down": 0.007471080869436264,
+        "mouth-scale-vert-incr / mouth-scale-vert-decr": 0.12611448764801025,
+        "mouth-trans-up / mouth-trans-down": -0.2297419309616089,
+        "chin-width-incr / chin-width-decr": 0.8699699640274048,
+        "mouth-scale-depth-incr / mouth-scale-depth-decr": -0.9370192885398865,
+        "mouth-lowerlip-volume-incr / mouth-lowerlip-volume-decr": 0.5997339487075806,
+        "chin-prominent-incr / chin-prominent-decr": 0.9609506726264954
+      },
+      "objective": {
+        "value": 35407.15579929641,
+        "components": {
+          "landmarks": 26492.608495509354,
+          "relative_vectors": 1471.0873425077452,
+          "rims": 7443.459961279316,
+          "regularization": 0.0
+        },
+        "source": "predicted_surface"
+      },
+      "blend": "../Detail Study/Zoth jaw and wrap.blend",
+      "renders": {
+        "front": "initial-front.png",
+        "commanding": "initial-commanding.png",
+        "side": "initial-side.png"
+      }
+    },
+    "numerical_best": {
+      "label": "Lowest recorded predicted objective",
+      "evaluation": 27,
+      "parameters": {
+        "Jaw_body_width": 0.4419208913404189,
+        "Mouth_corner_wrap": 1.0,
+        "Mandible_angle_width": 0.42990254211507456,
+        "Masseter_fullness": 0.0,
+        "Jaw_chin_breadth": 0.6930665197616671,
+        "Muzzle_width": 0.10080543501411528,
+        "Lip_span": 0.875138357568451,
+        "Muzzle_cheek_fold": 0.22900487644086764,
+        "Muzzle_side_fullness": 0.0,
+        "Lip_lower_roll": 0.0,
+        "Lip_cushion": 0.08013648832409816,
+        "Lip_corner_lift": 0.10594449019936027,
+        "Chin_forward": 0.11419328791229118,
+        "Chin_length": 0.8321144321926217,
+        "mouth-laugh-lines-out / mouth-laugh-lines-in": -0.8057697271699367,
+        "mouth-lowerlip-middle-up / mouth-lowerlip-middle-down": 0.0,
+        "mouth-scale-vert-incr / mouth-scale-vert-decr": 0.3065360084764145,
+        "mouth-trans-up / mouth-trans-down": -0.23438887625135588,
+        "chin-width-incr / chin-width-decr": 0.9041700158142258,
+        "mouth-scale-depth-incr / mouth-scale-depth-decr": -0.3302729185268278,
+        "mouth-lowerlip-volume-incr / mouth-lowerlip-volume-decr": 0.41852496557473096,
+        "chin-prominent-incr / chin-prominent-decr": 0.8572687431303061
+      },
+      "objective": {
+        "value": 33173.88503463866,
+        "components": {
+          "landmarks": 23960.92013526908,
+          "relative_vectors": 1471.274888565756,
+          "rims": 7443.45257204835,
+          "regularization": 298.2374387554758
+        },
+        "source": "predicted_surface"
+      }
+    },
+    "best_feasible": {
+      "label": "Best checked control-mesh candidate",
+      "evaluation": 34,
+      "parameters": {
+        "Jaw_body_width": 0.4419208913404189,
+        "Mouth_corner_wrap": 1.0,
+        "Mandible_angle_width": 0.42990254211507456,
+        "Masseter_fullness": 0.0,
+        "Jaw_chin_breadth": 0.6930665197616671,
+        "Muzzle_width": 0.10080543501411528,
+        "Lip_span": 0.875138357568451,
+        "Muzzle_cheek_fold": 0.22900487644086764,
+        "Muzzle_side_fullness": 0.0,
+        "Lip_lower_roll": 0.0,
+        "Lip_cushion": 0.08013648832409814,
+        "Lip_corner_lift": 0.10594449019936027,
+        "Chin_forward": 0.11419328791229118,
+        "Chin_length": 0.8321144321926217,
+        "mouth-laugh-lines-out / mouth-laugh-lines-in": -0.8057697271699367,
+        "mouth-lowerlip-middle-up / mouth-lowerlip-middle-down": 0.0,
+        "mouth-scale-vert-incr / mouth-scale-vert-decr": 0.3065360084764145,
+        "mouth-trans-up / mouth-trans-down": -0.23438887625135588,
+        "chin-width-incr / chin-width-decr": 0.9041700158142258,
+        "mouth-scale-depth-incr / mouth-scale-depth-decr": -0.33027291852682783,
+        "mouth-lowerlip-volume-incr / mouth-lowerlip-volume-decr": 0.41852496557473096,
+        "chin-prominent-incr / chin-prominent-decr": 0.8572687431303061
+      },
+      "objective": {
+        "value": 33173.88503463866,
+        "components": {
+          "landmarks": 23960.92013526908,
+          "relative_vectors": 1471.274888565756,
+          "rims": 7443.45257204835,
+          "regularization": 298.2374387554758
+        },
+        "source": "predicted_surface"
+      }
+    },
+    "accepted_fit": {
+      "label": "Accepted skin fit (attachments not finalized)",
+      "evaluation": 147,
+      "parameters": {
+        "Jaw_body_width": 0.4419208913404189,
+        "Mouth_corner_wrap": 1.0,
+        "Mandible_angle_width": 0.42990254211507456,
+        "Masseter_fullness": 0.0,
+        "Jaw_chin_breadth": 0.6930665197616671,
+        "Muzzle_width": 0.10080543501411528,
+        "Lip_span": 0.875138357568451,
+        "Muzzle_cheek_fold": 0.22900487644086764,
+        "Muzzle_side_fullness": 0.0,
+        "Lip_lower_roll": 0.0,
+        "Lip_cushion": 0.08013648832409814,
+        "Lip_corner_lift": 0.10594449019936027,
+        "Chin_forward": 0.11419328791229118,
+        "Chin_length": 0.8321144321926217,
+        "mouth-laugh-lines-out / mouth-laugh-lines-in": -0.8057697271699367,
+        "mouth-lowerlip-middle-up / mouth-lowerlip-middle-down": 0.0,
+        "mouth-scale-vert-incr / mouth-scale-vert-decr": 0.3065360084764145,
+        "mouth-trans-up / mouth-trans-down": -0.23438887625135588,
+        "chin-width-incr / chin-width-decr": 0.9041700158142258,
+        "mouth-scale-depth-incr / mouth-scale-depth-decr": -0.33027291852682783,
+        "mouth-lowerlip-volume-incr / mouth-lowerlip-volume-decr": 0.41852496557473096,
+        "chin-prominent-incr / chin-prominent-decr": 0.8572687431303061
+      },
+      "objective": {
+        "value": 33173.8840828682,
+        "components": {
+          "landmarks": 23960.91914748442,
+          "relative_vectors": 1471.2749589607595,
+          "rims": 7443.452537667547,
+          "regularization": 298.2374387554758
+        },
+        "source": "evaluated_surface"
+      },
+      "blend": "Zoth jaw fit.blend",
+      "predicted_objective": 33173.88503463866,
+      "renders": {
+        "front": "accepted_fit-front.png",
+        "commanding": "accepted_fit-commanding.png",
+        "side": "accepted_fit-side.png"
+      }
+    }
+  },
+  "state_roles": {
+    "initial": "initial",
+    "solver_start": "initial",
+    "numerical_best": "numerical_best",
+    "final_solver": "numerical_best",
+    "best_feasible": "best_feasible",
+    "accepted_fit": "accepted_fit"
+  },
+  "default_state": "accepted_fit",
+  "parameters": [
+    {
+      "id": "Jaw_body_width",
+      "name": "Jaw_body_width",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.0,
+      "regularization_reference": 0.0,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Jaw_body_width"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.4419208913404189
+    },
+    {
+      "id": "Mouth_corner_wrap",
+      "name": "Mouth_corner_wrap",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.0,
+      "regularization_reference": 0.0,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Mouth_corner_wrap"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 1.0
+    },
+    {
+      "id": "Mandible_angle_width",
+      "name": "Mandible_angle_width",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.3029671311378479,
+      "regularization_reference": 0.3029671311378479,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Mandible_angle_width"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.42990254211507456
+    },
+    {
+      "id": "Masseter_fullness",
+      "name": "Masseter_fullness",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.0,
+      "regularization_reference": 0.0,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Masseter_fullness"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.0
+    },
+    {
+      "id": "Jaw_chin_breadth",
+      "name": "Jaw_chin_breadth",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.6098914742469788,
+      "regularization_reference": 0.6098914742469788,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Jaw_chin_breadth"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.6930665197616671
+    },
+    {
+      "id": "Muzzle_width",
+      "name": "Muzzle_width",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.0,
+      "regularization_reference": 0.0,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Muzzle_width"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.10080543501411528
+    },
+    {
+      "id": "Lip_span",
+      "name": "Lip_span",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.8972140550613403,
+      "regularization_reference": 0.8972140550613403,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Lip_span"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.875138357568451
+    },
+    {
+      "id": "Muzzle_cheek_fold",
+      "name": "Muzzle_cheek_fold",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.41720667481422424,
+      "regularization_reference": 0.41720667481422424,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Muzzle_cheek_fold"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.22900487644086764
+    },
+    {
+      "id": "Muzzle_side_fullness",
+      "name": "Muzzle_side_fullness",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.0,
+      "regularization_reference": 0.0,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Muzzle_side_fullness"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.0
+    },
+    {
+      "id": "Lip_lower_roll",
+      "name": "Lip_lower_roll",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.05144430696964264,
+      "regularization_reference": 0.05144430696964264,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Lip_lower_roll"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.0
+    },
+    {
+      "id": "Lip_cushion",
+      "name": "Lip_cushion",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.22694434225559235,
+      "regularization_reference": 0.22694434225559235,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Lip_cushion"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.08013648832409814
+    },
+    {
+      "id": "Lip_corner_lift",
+      "name": "Lip_corner_lift",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.08868156373500824,
+      "regularization_reference": 0.08868156373500824,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Lip_corner_lift"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.10594449019936027
+    },
+    {
+      "id": "Chin_forward",
+      "name": "Chin_forward",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.213169127702713,
+      "regularization_reference": 0.213169127702713,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Chin_forward"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.11419328791229118
+    },
+    {
+      "id": "Chin_length",
+      "name": "Chin_length",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": 0.0,
+      "upper": 1.0,
+      "initial": 0.7659040689468384,
+      "regularization_reference": 0.7659040689468384,
+      "bindings": {
+        "negative": [],
+        "positive": [
+          "Chin_length"
+        ]
+      },
+      "relationship": "direct",
+      "optimized": 0.8321144321926217
+    },
+    {
+      "id": "mouth-laugh-lines-out / mouth-laugh-lines-in",
+      "name": "mouth-laugh-lines-out / mouth-laugh-lines-in",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": -1.0,
+      "upper": 1.0,
+      "initial": -0.8815341591835022,
+      "regularization_reference": -0.8815341591835022,
+      "bindings": {
+        "negative": [
+          "mouth-laugh-lines-in"
+        ],
+        "positive": [
+          "mouth-laugh-lines-out"
+        ]
+      },
+      "relationship": "signed_exclusive",
+      "optimized": -0.8057697271699367
+    },
+    {
+      "id": "mouth-lowerlip-middle-up / mouth-lowerlip-middle-down",
+      "name": "mouth-lowerlip-middle-up / mouth-lowerlip-middle-down",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": -1.0,
+      "upper": 1.0,
+      "initial": 0.007471080869436264,
+      "regularization_reference": 0.007471080869436264,
+      "bindings": {
+        "negative": [
+          "mouth-lowerlip-middle-down"
+        ],
+        "positive": [
+          "mouth-lowerlip-middle-up"
+        ]
+      },
+      "relationship": "signed_exclusive",
+      "optimized": 0.0
+    },
+    {
+      "id": "mouth-scale-vert-incr / mouth-scale-vert-decr",
+      "name": "mouth-scale-vert-incr / mouth-scale-vert-decr",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": -1.0,
+      "upper": 1.0,
+      "initial": 0.12611448764801025,
+      "regularization_reference": 0.12611448764801025,
+      "bindings": {
+        "negative": [
+          "mouth-scale-vert-decr"
+        ],
+        "positive": [
+          "mouth-scale-vert-incr"
+        ]
+      },
+      "relationship": "signed_exclusive",
+      "optimized": 0.3065360084764145
+    },
+    {
+      "id": "mouth-trans-up / mouth-trans-down",
+      "name": "mouth-trans-up / mouth-trans-down",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": -1.0,
+      "upper": 1.0,
+      "initial": -0.2297419309616089,
+      "regularization_reference": -0.2297419309616089,
+      "bindings": {
+        "negative": [
+          "mouth-trans-down"
+        ],
+        "positive": [
+          "mouth-trans-up"
+        ]
+      },
+      "relationship": "signed_exclusive",
+      "optimized": -0.23438887625135588
+    },
+    {
+      "id": "chin-width-incr / chin-width-decr",
+      "name": "chin-width-incr / chin-width-decr",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": -1.0,
+      "upper": 1.0,
+      "initial": 0.8699699640274048,
+      "regularization_reference": 0.8699699640274048,
+      "bindings": {
+        "negative": [
+          "chin-width-decr"
+        ],
+        "positive": [
+          "chin-width-incr"
+        ]
+      },
+      "relationship": "signed_exclusive",
+      "optimized": 0.9041700158142258
+    },
+    {
+      "id": "mouth-scale-depth-incr / mouth-scale-depth-decr",
+      "name": "mouth-scale-depth-incr / mouth-scale-depth-decr",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": -1.0,
+      "upper": 1.0,
+      "initial": -0.9370192885398865,
+      "regularization_reference": -0.9370192885398865,
+      "bindings": {
+        "negative": [
+          "mouth-scale-depth-decr"
+        ],
+        "positive": [
+          "mouth-scale-depth-incr"
+        ]
+      },
+      "relationship": "signed_exclusive",
+      "optimized": -0.33027291852682783
+    },
+    {
+      "id": "mouth-lowerlip-volume-incr / mouth-lowerlip-volume-decr",
+      "name": "mouth-lowerlip-volume-incr / mouth-lowerlip-volume-decr",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": -1.0,
+      "upper": 1.0,
+      "initial": 0.5997339487075806,
+      "regularization_reference": 0.5997339487075806,
+      "bindings": {
+        "negative": [
+          "mouth-lowerlip-volume-decr"
+        ],
+        "positive": [
+          "mouth-lowerlip-volume-incr"
+        ]
+      },
+      "relationship": "signed_exclusive",
+      "optimized": 0.41852496557473096
+    },
+    {
+      "id": "chin-prominent-incr / chin-prominent-decr",
+      "name": "chin-prominent-incr / chin-prominent-decr",
+      "active": true,
+      "unit": "shape key weight",
+      "lower": -1.0,
+      "upper": 1.0,
+      "initial": 0.9609506726264954,
+      "regularization_reference": 0.9609506726264954,
+      "bindings": {
+        "negative": [
+          "chin-prominent-decr"
+        ],
+        "positive": [
+          "chin-prominent-incr"
+        ]
+      },
+      "relationship": "signed_exclusive",
+      "optimized": 0.8572687431303061
+    }
+  ],
+  "observations": [
+    {
+      "id": "landmark:0",
+      "kind": "image_landmark",
+      "label": "Outer canthus",
+      "region": "lid",
+      "view": "front",
+      "vertex": 18,
+      "unit": "px",
+      "target": [
+        187.0,
+        207.0
+      ],
+      "weight": 1.7999999999999998,
+      "measurements": {
+        "initial": [
+          189.38298400511724,
+          205.27870867057015
+        ],
+        "accepted_fit": [
+          189.38298400511724,
+          205.27870867057015
+        ]
+      }
+    },
+    {
+      "id": "landmark:1",
+      "kind": "image_landmark",
+      "label": "Outer canthus R",
+      "region": "lid",
+      "view": "front",
+      "vertex": 6802,
+      "unit": "px",
+      "target": [
+        323.0,
+        207.0
+      ],
+      "weight": 1.7999999999999998,
+      "measurements": {
+        "initial": [
+          319.15450411814,
+          204.71166913587354
+        ],
+        "accepted_fit": [
+          319.15450411814,
+          204.71166913587354
+        ]
+      }
+    },
+    {
+      "id": "landmark:2",
+      "kind": "image_landmark",
+      "label": "Outer canthus",
+      "region": "lid",
+      "view": "commanding",
+      "vertex": 18,
+      "unit": "px",
+      "target": [
+        253.0,
+        191.0
+      ],
+      "weight": 1.6500000000000001,
+      "measurements": {
+        "initial": [
+          260.25739244587965,
+          209.0692698379744
+        ],
+        "accepted_fit": [
+          260.25739244587965,
+          209.0692698379744
+        ]
+      }
+    },
+    {
+      "id": "landmark:3",
+      "kind": "image_landmark",
+      "label": "Outer canthus",
+      "region": "lid",
+      "view": "side",
+      "vertex": 18,
+      "unit": "px",
+      "target": [
+        324.0,
+        201.0
+      ],
+      "weight": 1.02,
+      "measurements": {
+        "initial": [
+          333.8050097994123,
+          203.42214640815064
+        ],
+        "accepted_fit": [
+          333.8050097994123,
+          203.42214640815064
+        ]
+      }
+    },
+    {
+      "id": "landmark:4",
+      "kind": "image_landmark",
+      "label": "Upper margin",
+      "region": "lid",
+      "view": "front",
+      "vertex": 1,
+      "unit": "px",
+      "target": [
+        209.0,
+        206.0
+      ],
+      "weight": 2.4,
+      "measurements": {
+        "initial": [
+          209.2891837850977,
+          206.08145120895813
+        ],
+        "accepted_fit": [
+          209.2891837850977,
+          206.08145120895813
+        ]
+      }
+    },
+    {
+      "id": "landmark:5",
+      "kind": "image_landmark",
+      "label": "Upper margin R",
+      "region": "lid",
+      "view": "front",
+      "vertex": 6785,
+      "unit": "px",
+      "target": [
+        301.0,
+        206.0
+      ],
+      "weight": 2.4,
+      "measurements": {
+        "initial": [
+          300.3236263038952,
+          205.65570967385634
+        ],
+        "accepted_fit": [
+          300.3236263038952,
+          205.65570967385634
+        ]
+      }
+    },
+    {
+      "id": "landmark:6",
+      "kind": "image_landmark",
+      "label": "Upper margin",
+      "region": "lid",
+      "view": "commanding",
+      "vertex": 1,
+      "unit": "px",
+      "target": [
+        281.0,
+        194.0
+      ],
+      "weight": 2.2,
+      "measurements": {
+        "initial": [
+          290.64353127804486,
+          208.73489825104252
+        ],
+        "accepted_fit": [
+          290.64353127804486,
+          208.73489825104252
+        ]
+      }
+    },
+    {
+      "id": "landmark:7",
+      "kind": "image_landmark",
+      "label": "Upper margin",
+      "region": "lid",
+      "view": "side",
+      "vertex": 1,
+      "unit": "px",
+      "target": [
+        336.0,
+        204.0
+      ],
+      "weight": 1.36,
+      "measurements": {
+        "initial": [
+          349.34669039450733,
+          201.18180118286182
+        ],
+        "accepted_fit": [
+          349.34669039450733,
+          201.18180118286182
+        ]
+      }
+    },
+    {
+      "id": "landmark:8",
+      "kind": "image_landmark",
+      "label": "Lower margin",
+      "region": "lid",
+      "view": "front",
+      "vertex": 44,
+      "unit": "px",
+      "target": [
+        209.0,
+        216.0
+      ],
+      "weight": 2.4,
+      "measurements": {
+        "initial": [
+          208.76127422251275,
+          215.63680358313468
+        ],
+        "accepted_fit": [
+          208.76127422251275,
+          215.63680358313468
+        ]
+      }
+    },
+    {
+      "id": "landmark:9",
+      "kind": "image_landmark",
+      "label": "Lower margin R",
+      "region": "lid",
+      "view": "front",
+      "vertex": 6828,
+      "unit": "px",
+      "target": [
+        301.0,
+        216.0
+      ],
+      "weight": 2.4,
+      "measurements": {
+        "initial": [
+          300.50856423801457,
+          215.2256586977917
+        ],
+        "accepted_fit": [
+          300.50856423801457,
+          215.2256586977917
+        ]
+      }
+    },
+    {
+      "id": "landmark:10",
+      "kind": "image_landmark",
+      "label": "Lower margin",
+      "region": "lid",
+      "view": "commanding",
+      "vertex": 44,
+      "unit": "px",
+      "target": [
+        280.0,
+        207.0
+      ],
+      "weight": 2.2,
+      "measurements": {
+        "initial": [
+          287.66502168093666,
+          222.02957994517283
+        ],
+        "accepted_fit": [
+          287.66502168093666,
+          222.02957994517283
+        ]
+      }
+    },
+    {
+      "id": "landmark:11",
+      "kind": "image_landmark",
+      "label": "Lower margin",
+      "region": "lid",
+      "view": "side",
+      "vertex": 44,
+      "unit": "px",
+      "target": [
+        335.0,
+        212.0
+      ],
+      "weight": 1.36,
+      "measurements": {
+        "initial": [
+          345.89049505245146,
+          211.52413046423226
+        ],
+        "accepted_fit": [
+          345.89049505245146,
+          211.52413046423226
+        ]
+      }
+    },
+    {
+      "id": "landmark:12",
+      "kind": "image_landmark",
+      "label": "Inner canthus",
+      "region": "lid",
+      "view": "front",
+      "vertex": 63,
+      "unit": "px",
+      "target": [
+        227.0,
+        211.0
+      ],
+      "weight": 1.68,
+      "measurements": {
+        "initial": [
+          227.0206702598284,
+          211.7809369274604
+        ],
+        "accepted_fit": [
+          227.0206702598284,
+          211.7809369274604
+        ]
+      }
+    },
+    {
+      "id": "landmark:13",
+      "kind": "image_landmark",
+      "label": "Inner canthus R",
+      "region": "lid",
+      "view": "front",
+      "vertex": 6847,
+      "unit": "px",
+      "target": [
+        283.0,
+        211.0
+      ],
+      "weight": 1.68,
+      "measurements": {
+        "initial": [
+          282.04706245305294,
+          211.53918931731152
+        ],
+        "accepted_fit": [
+          282.04706245305294,
+          211.53918931731152
+        ]
+      }
+    },
+    {
+      "id": "landmark:14",
+      "kind": "image_landmark",
+      "label": "Inner canthus",
+      "region": "lid",
+      "view": "commanding",
+      "vertex": 63,
+      "unit": "px",
+      "target": [
+        306.0,
+        207.0
+      ],
+      "weight": 1.54,
+      "measurements": {
+        "initial": [
+          307.32692913784285,
+          215.16255459733657
+        ],
+        "accepted_fit": [
+          307.32692913784285,
+          215.16255459733657
+        ]
+      }
+    },
+    {
+      "id": "landmark:15",
+      "kind": "image_landmark",
+      "label": "Lid fold",
+      "region": "lid",
+      "view": "front",
+      "vertex": 4897,
+      "unit": "px",
+      "target": [
+        210.0,
+        204.0
+      ],
+      "weight": 0.96,
+      "measurements": {
+        "initial": [
+          210.31971565390361,
+          203.73689189342633
+        ],
+        "accepted_fit": [
+          210.31971565390361,
+          203.73689189342633
+        ]
+      }
+    },
+    {
+      "id": "landmark:16",
+      "kind": "image_landmark",
+      "label": "Lid fold R",
+      "region": "lid",
+      "view": "front",
+      "vertex": 11515,
+      "unit": "px",
+      "target": [
+        300.0,
+        204.0
+      ],
+      "weight": 0.96,
+      "measurements": {
+        "initial": [
+          299.4152454837466,
+          203.34475441564337
+        ],
+        "accepted_fit": [
+          299.4152454837466,
+          203.34475441564337
+        ]
+      }
+    },
+    {
+      "id": "landmark:17",
+      "kind": "image_landmark",
+      "label": "Lid fold",
+      "region": "lid",
+      "view": "commanding",
+      "vertex": 4897,
+      "unit": "px",
+      "target": [
+        280.0,
+        190.0
+      ],
+      "weight": 0.8800000000000001,
+      "measurements": {
+        "initial": [
+          292.6598173338871,
+          205.40528354258913
+        ],
+        "accepted_fit": [
+          292.6598173338871,
+          205.40528354258913
+        ]
+      }
+    },
+    {
+      "id": "landmark:18",
+      "kind": "image_landmark",
+      "label": "Lid fold",
+      "region": "lid",
+      "view": "side",
+      "vertex": 4897,
+      "unit": "px",
+      "target": [
+        337.0,
+        201.0
+      ],
+      "weight": 0.544,
+      "measurements": {
+        "initial": [
+          350.77224048441974,
+          198.51013200913167
+        ],
+        "accepted_fit": [
+          350.77224048441974,
+          198.51013200913167
+        ]
+      }
+    },
+    {
+      "id": "landmark:19",
+      "kind": "image_landmark",
+      "label": "Glabellar groove",
+      "region": "crease",
+      "view": "front",
+      "vertex": 238,
+      "unit": "px",
+      "target": [
+        244.0,
+        190.0
+      ],
+      "weight": 1.2,
+      "measurements": {
+        "initial": [
+          245.3967284022726,
+          193.1086455687207
+        ],
+        "accepted_fit": [
+          245.3967284022726,
+          193.1086455687207
+        ]
+      }
+    },
+    {
+      "id": "landmark:20",
+      "kind": "image_landmark",
+      "label": "Glabellar groove R",
+      "region": "crease",
+      "view": "front",
+      "vertex": 7009,
+      "unit": "px",
+      "target": [
+        266.0,
+        190.0
+      ],
+      "weight": 1.2,
+      "measurements": {
+        "initial": [
+          265.8201734576221,
+          193.0189999740619
+        ],
+        "accepted_fit": [
+          265.8201734576221,
+          193.0189999740619
+        ]
+      }
+    },
+    {
+      "id": "landmark:21",
+      "kind": "image_landmark",
+      "label": "Glabellar groove",
+      "region": "crease",
+      "view": "commanding",
+      "vertex": 238,
+      "unit": "px",
+      "target": [
+        346.0,
+        184.0
+      ],
+      "weight": 1.1,
+      "measurements": {
+        "initial": [
+          343.3301423498443,
+          187.99416306990202
+        ],
+        "accepted_fit": [
+          343.3301423498443,
+          187.99416306990202
+        ]
+      }
+    },
+    {
+      "id": "landmark:22",
+      "kind": "image_landmark",
+      "label": "Inner brow fold",
+      "region": "crease",
+      "view": "front",
+      "vertex": 235,
+      "unit": "px",
+      "target": [
+        244.0,
+        207.0
+      ],
+      "weight": 1.2,
+      "measurements": {
+        "initial": [
+          246.01856081995032,
+          204.97226975077297
+        ],
+        "accepted_fit": [
+          246.01856081995032,
+          204.97226975077297
+        ]
+      }
+    },
+    {
+      "id": "landmark:23",
+      "kind": "image_landmark",
+      "label": "Inner brow fold R",
+      "region": "crease",
+      "view": "front",
+      "vertex": 7007,
+      "unit": "px",
+      "target": [
+        266.0,
+        207.0
+      ],
+      "weight": 1.2,
+      "measurements": {
+        "initial": [
+          265.2349618300105,
+          204.8754871109985
+        ],
+        "accepted_fit": [
+          265.2349618300105,
+          204.8754871109985
+        ]
+      }
+    },
+    {
+      "id": "landmark:24",
+      "kind": "image_landmark",
+      "label": "Inner brow fold",
+      "region": "crease",
+      "view": "commanding",
+      "vertex": 235,
+      "unit": "px",
+      "target": [
+        348.0,
+        205.0
+      ],
+      "weight": 1.1,
+      "measurements": {
+        "initial": [
+          344.29943095500846,
+          204.46292696124192
+        ],
+        "accepted_fit": [
+          344.29943095500846,
+          204.46292696124192
+        ]
+      }
+    },
+    {
+      "id": "landmark:25",
+      "kind": "image_landmark",
+      "label": "Inner brow fold",
+      "region": "crease",
+      "view": "side",
+      "vertex": 235,
+      "unit": "px",
+      "target": [
+        376.0,
+        202.0
+      ],
+      "weight": 0.68,
+      "measurements": {
+        "initial": [
+          374.64610674165857,
+          194.46237246040005
+        ],
+        "accepted_fit": [
+          374.64610674165857,
+          194.46237246040005
+        ]
+      }
+    },
+    {
+      "id": "landmark:26",
+      "kind": "image_landmark",
+      "label": "Brow arch",
+      "region": "crease",
+      "view": "front",
+      "vertex": 222,
+      "unit": "px",
+      "target": [
+        203.0,
+        184.0
+      ],
+      "weight": 1.2,
+      "measurements": {
+        "initial": [
+          203.8431814492808,
+          185.8413479732967
+        ],
+        "accepted_fit": [
+          203.8431814492808,
+          185.8413479732967
+        ]
+      }
+    },
+    {
+      "id": "landmark:27",
+      "kind": "image_landmark",
+      "label": "Brow arch R",
+      "region": "crease",
+      "view": "front",
+      "vertex": 6996,
+      "unit": "px",
+      "target": [
+        307.0,
+        184.0
+      ],
+      "weight": 1.2,
+      "measurements": {
+        "initial": [
+          306.46646048669714,
+          185.39054085931502
+        ],
+        "accepted_fit": [
+          306.46646048669714,
+          185.39054085931502
+        ]
+      }
+    },
+    {
+      "id": "landmark:28",
+      "kind": "image_landmark",
+      "label": "Brow arch",
+      "region": "crease",
+      "view": "commanding",
+      "vertex": 222,
+      "unit": "px",
+      "target": [
+        285.0,
+        177.0
+      ],
+      "weight": 1.1,
+      "measurements": {
+        "initial": [
+          289.28249715070973,
+          181.10102082063668
+        ],
+        "accepted_fit": [
+          289.28249715070973,
+          181.10102082063668
+        ]
+      }
+    },
+    {
+      "id": "landmark:29",
+      "kind": "image_landmark",
+      "label": "Brow arch",
+      "region": "crease",
+      "view": "side",
+      "vertex": 222,
+      "unit": "px",
+      "target": [
+        359.0,
+        180.0
+      ],
+      "weight": 0.68,
+      "measurements": {
+        "initial": [
+          354.83501795048517,
+          180.14044110201007
+        ],
+        "accepted_fit": [
+          354.83501795048517,
+          180.14044110201007
+        ]
+      }
+    },
+    {
+      "id": "landmark:30",
+      "kind": "image_landmark",
+      "label": "Outer fold",
+      "region": "crease",
+      "view": "front",
+      "vertex": 144,
+      "unit": "px",
+      "target": [
+        179.0,
+        204.0
+      ],
+      "weight": 1.2,
+      "measurements": {
+        "initial": [
+          184.53462838552116,
+          200.66679943732117
+        ],
+        "accepted_fit": [
+          184.53462838552116,
+          200.66679943732117
+        ]
+      }
+    },
+    {
+      "id": "landmark:31",
+      "kind": "image_landmark",
+      "label": "Outer fold R",
+      "region": "crease",
+      "view": "front",
+      "vertex": 6922,
+      "unit": "px",
+      "target": [
+        331.0,
+        204.0
+      ],
+      "weight": 1.2,
+      "measurements": {
+        "initial": [
+          324.0165487045691,
+          200.02766617286954
+        ],
+        "accepted_fit": [
+          324.0165487045691,
+          200.02766617286954
+        ]
+      }
+    },
+    {
+      "id": "landmark:32",
+      "kind": "image_landmark",
+      "label": "Outer fold",
+      "region": "crease",
+      "view": "commanding",
+      "vertex": 144,
+      "unit": "px",
+      "target": [
+        242.0,
+        188.0
+      ],
+      "weight": 1.1,
+      "measurements": {
+        "initial": [
+          254.84741973527662,
+          203.04403591174628
+        ],
+        "accepted_fit": [
+          254.84741973527662,
+          203.04403591174628
+        ]
+      }
+    },
+    {
+      "id": "landmark:33",
+      "kind": "image_landmark",
+      "label": "Outer fold",
+      "region": "crease",
+      "view": "side",
+      "vertex": 144,
+      "unit": "px",
+      "target": [
+        314.0,
+        199.0
+      ],
+      "weight": 0.68,
+      "measurements": {
+        "initial": [
+          332.80900344883145,
+          199.1611622541884
+        ],
+        "accepted_fit": [
+          332.80900344883145,
+          199.1611622541884
+        ]
+      }
+    },
+    {
+      "id": "landmark:34",
+      "kind": "image_landmark",
+      "label": "Temple crease",
+      "region": "crease",
+      "view": "front",
+      "vertex": 212,
+      "unit": "px",
+      "target": [
+        172.0,
+        187.0
+      ],
+      "weight": 0.78,
+      "measurements": {
+        "initial": [
+          175.53661858082836,
+          188.17810654013215
+        ],
+        "accepted_fit": [
+          175.53661858082836,
+          188.17810654013215
+        ]
+      }
+    },
+    {
+      "id": "landmark:35",
+      "kind": "image_landmark",
+      "label": "Temple crease R",
+      "region": "crease",
+      "view": "front",
+      "vertex": 6987,
+      "unit": "px",
+      "target": [
+        338.0,
+        187.0
+      ],
+      "weight": 0.78,
+      "measurements": {
+        "initial": [
+          332.48524405293614,
+          187.48921672269398
+        ],
+        "accepted_fit": [
+          332.48524405293614,
+          187.48921672269398
+        ]
+      }
+    },
+    {
+      "id": "landmark:36",
+      "kind": "image_landmark",
+      "label": "Temple crease",
+      "region": "crease",
+      "view": "commanding",
+      "vertex": 212,
+      "unit": "px",
+      "target": [
+        231.0,
+        176.0
+      ],
+      "weight": 0.7150000000000001,
+      "measurements": {
+        "initial": [
+          240.72655466129137,
+          186.3085866853387
+        ],
+        "accepted_fit": [
+          240.72655466129137,
+          186.3085866853387
+        ]
+      }
+    },
+    {
+      "id": "landmark:37",
+      "kind": "image_landmark",
+      "label": "Temple crease",
+      "region": "crease",
+      "view": "side",
+      "vertex": 212,
+      "unit": "px",
+      "target": [
+        312.0,
+        184.0
+      ],
+      "weight": 0.44200000000000006,
+      "measurements": {
+        "initial": [
+          325.2434471730985,
+          187.35844813448853
+        ],
+        "accepted_fit": [
+          325.2434471730985,
+          187.35844813448853
+        ]
+      }
+    },
+    {
+      "id": "landmark:38",
+      "kind": "image_landmark",
+      "label": "Tear trough",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 140,
+      "unit": "px",
+      "target": [
+        209.0,
+        226.0
+      ],
+      "weight": 1.44,
+      "measurements": {
+        "initial": [
+          209.32718541067362,
+          222.07065163983214
+        ],
+        "accepted_fit": [
+          209.18386797429798,
+          222.0712812767456
+        ]
+      }
+    },
+    {
+      "id": "landmark:39",
+      "kind": "image_landmark",
+      "label": "Tear trough R",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 6918,
+      "unit": "px",
+      "target": [
+        301.0,
+        226.0
+      ],
+      "weight": 1.44,
+      "measurements": {
+        "initial": [
+          299.5786781665848,
+          221.67351810962361
+        ],
+        "accepted_fit": [
+          299.7219956029604,
+          221.67288847271027
+        ]
+      }
+    },
+    {
+      "id": "landmark:40",
+      "kind": "image_landmark",
+      "label": "Tear trough",
+      "region": "cheek",
+      "view": "commanding",
+      "vertex": 140,
+      "unit": "px",
+      "target": [
+        278.0,
+        216.0
+      ],
+      "weight": 1.32,
+      "measurements": {
+        "initial": [
+          285.7705886332994,
+          230.88748357110603
+        ],
+        "accepted_fit": [
+          285.6053058453528,
+          230.899907552257
+        ]
+      }
+    },
+    {
+      "id": "landmark:41",
+      "kind": "image_landmark",
+      "label": "Tear trough",
+      "region": "cheek",
+      "view": "side",
+      "vertex": 140,
+      "unit": "px",
+      "target": [
+        329.0,
+        221.0
+      ],
+      "weight": 0.8160000000000001,
+      "measurements": {
+        "initial": [
+          342.46783315185223,
+          218.4293703604235
+        ],
+        "accepted_fit": [
+          342.4308760240916,
+          218.4487961129039
+        ]
+      }
+    },
+    {
+      "id": "landmark:42",
+      "kind": "image_landmark",
+      "label": "Lateral lower rim",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 138,
+      "unit": "px",
+      "target": [
+        193.0,
+        222.0
+      ],
+      "weight": 1.2,
+      "measurements": {
+        "initial": [
+          193.7734352301219,
+          218.60153847052618
+        ],
+        "accepted_fit": [
+          193.73692442184404,
+          218.60169887356722
+        ]
+      }
+    },
+    {
+      "id": "landmark:43",
+      "kind": "image_landmark",
+      "label": "Lateral lower rim R",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 6916,
+      "unit": "px",
+      "target": [
+        317.0,
+        222.0
+      ],
+      "weight": 1.2,
+      "measurements": {
+        "initial": [
+          314.6309755617441,
+          218.06930860627517
+        ],
+        "accepted_fit": [
+          314.66749132601603,
+          218.06914818146095
+        ]
+      }
+    },
+    {
+      "id": "landmark:44",
+      "kind": "image_landmark",
+      "label": "Lateral lower rim",
+      "region": "cheek",
+      "view": "commanding",
+      "vertex": 138,
+      "unit": "px",
+      "target": [
+        257.0,
+        211.0
+      ],
+      "weight": 1.1,
+      "measurements": {
+        "initial": [
+          264.33587611608897,
+          227.2402067763819
+        ],
+        "accepted_fit": [
+          264.2937695285379,
+          227.24337184551314
+        ]
+      }
+    },
+    {
+      "id": "landmark:45",
+      "kind": "image_landmark",
+      "label": "Lateral lower rim",
+      "region": "cheek",
+      "view": "side",
+      "vertex": 138,
+      "unit": "px",
+      "target": [
+        315.0,
+        217.0
+      ],
+      "weight": 0.68,
+      "measurements": {
+        "initial": [
+          333.55732409853897,
+          217.01986816251087
+        ],
+        "accepted_fit": [
+          333.5479090919613,
+          217.02481696666473
+        ]
+      }
+    },
+    {
+      "id": "landmark:46",
+      "kind": "image_landmark",
+      "label": "Upper cheek",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 901,
+      "unit": "px",
+      "target": [
+        177.0,
+        225.0
+      ],
+      "weight": 1.44,
+      "measurements": {
+        "initial": [
+          175.56187450980744,
+          223.31437210042043
+        ],
+        "accepted_fit": [
+          175.56024894375406,
+          223.31437924202453
+        ]
+      }
+    },
+    {
+      "id": "landmark:47",
+      "kind": "image_landmark",
+      "label": "Upper cheek R",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 7603,
+      "unit": "px",
+      "target": [
+        333.0,
+        225.0
+      ],
+      "weight": 1.44,
+      "measurements": {
+        "initial": [
+          331.83407617594094,
+          222.62782097868148
+        ],
+        "accepted_fit": [
+          331.8357017419943,
+          222.62781383707738
+        ]
+      }
+    },
+    {
+      "id": "landmark:48",
+      "kind": "image_landmark",
+      "label": "Upper cheek",
+      "region": "cheek",
+      "view": "commanding",
+      "vertex": 901,
+      "unit": "px",
+      "target": [
+        236.0,
+        227.0
+      ],
+      "weight": 1.32,
+      "measurements": {
+        "initial": [
+          236.39867979163108,
+          235.1256320933885
+        ],
+        "accepted_fit": [
+          236.3968050854119,
+          235.12577301135707
+        ]
+      }
+    },
+    {
+      "id": "landmark:49",
+      "kind": "image_landmark",
+      "label": "Upper cheek",
+      "region": "cheek",
+      "view": "side",
+      "vertex": 901,
+      "unit": "px",
+      "target": [
+        310.0,
+        230.0
+      ],
+      "weight": 0.8160000000000001,
+      "measurements": {
+        "initial": [
+          319.14556747587466,
+          224.846801805347
+        ],
+        "accepted_fit": [
+          319.1451482927394,
+          224.84702214032222
+        ]
+      }
+    },
+    {
+      "id": "landmark:50",
+      "kind": "image_landmark",
+      "label": "Cheek crest",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 5060,
+      "unit": "px",
+      "target": [
+        208.0,
+        235.0
+      ],
+      "weight": 1.32,
+      "measurements": {
+        "initial": [
+          206.84135457420868,
+          229.77646189541633
+        ],
+        "accepted_fit": [
+          206.45043599911403,
+          229.77752002960494
+        ]
+      }
+    },
+    {
+      "id": "landmark:51",
+      "kind": "image_landmark",
+      "label": "Cheek crest R",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 11677,
+      "unit": "px",
+      "target": [
+        302.0,
+        235.0
+      ],
+      "weight": 1.32,
+      "measurements": {
+        "initial": [
+          301.88770115905004,
+          229.34393895614983
+        ],
+        "accepted_fit": [
+          302.2777867315194,
+          229.34156424602088
+        ]
+      }
+    },
+    {
+      "id": "landmark:52",
+      "kind": "image_landmark",
+      "label": "Cheek crest",
+      "region": "cheek",
+      "view": "commanding",
+      "vertex": 5060,
+      "unit": "px",
+      "target": [
+        275.0,
+        230.0
+      ],
+      "weight": 1.2100000000000002,
+      "measurements": {
+        "initial": [
+          281.7149896835486,
+          241.78961616660558
+        ],
+        "accepted_fit": [
+          281.2584097196508,
+          241.82246891026648
+        ]
+      }
+    },
+    {
+      "id": "landmark:53",
+      "kind": "image_landmark",
+      "label": "Cheek crest",
+      "region": "cheek",
+      "view": "side",
+      "vertex": 5060,
+      "unit": "px",
+      "target": [
+        330.0,
+        230.0
+      ],
+      "weight": 0.7480000000000001,
+      "measurements": {
+        "initial": [
+          340.16126901739415,
+          226.99234292396045
+        ],
+        "accepted_fit": [
+          340.0524102674401,
+          227.04500638969625
+        ]
+      }
+    },
+    {
+      "id": "landmark:54",
+      "kind": "image_landmark",
+      "label": "Lateral cheek",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 5066,
+      "unit": "px",
+      "target": [
+        172.0,
+        244.0
+      ],
+      "weight": 0.84,
+      "measurements": {
+        "initial": [
+          172.3924777012848,
+          240.1745046127271
+        ],
+        "accepted_fit": [
+          172.38966765264988,
+          240.174516958122
+        ]
+      }
+    },
+    {
+      "id": "landmark:55",
+      "kind": "image_landmark",
+      "label": "Lateral cheek R",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 11682,
+      "unit": "px",
+      "target": [
+        338.0,
+        244.0
+      ],
+      "weight": 0.84,
+      "measurements": {
+        "initial": [
+          334.7151601178939,
+          239.46137189616832
+        ],
+        "accepted_fit": [
+          334.71797016652886,
+          239.4613595507734
+        ]
+      }
+    },
+    {
+      "id": "landmark:56",
+      "kind": "image_landmark",
+      "label": "Lateral cheek",
+      "region": "cheek",
+      "view": "commanding",
+      "vertex": 5066,
+      "unit": "px",
+      "target": [
+        232.0,
+        255.0
+      ],
+      "weight": 0.77,
+      "measurements": {
+        "initial": [
+          230.78441595257203,
+          258.80952518362574
+        ],
+        "accepted_fit": [
+          230.78117522566262,
+          258.8097687826753
+        ]
+      }
+    },
+    {
+      "id": "landmark:57",
+      "kind": "image_landmark",
+      "label": "Lateral cheek",
+      "region": "cheek",
+      "view": "side",
+      "vertex": 5066,
+      "unit": "px",
+      "target": [
+        300.0,
+        247.0
+      ],
+      "weight": 0.476,
+      "measurements": {
+        "initial": [
+          315.5834550451934,
+          243.24342778437745
+        ],
+        "accepted_fit": [
+          315.5827304206882,
+          243.24380866831325
+        ]
+      }
+    },
+    {
+      "id": "landmark:58",
+      "kind": "image_landmark",
+      "label": "Cheek hollow",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 5323,
+      "unit": "px",
+      "target": [
+        181.0,
+        262.0
+      ],
+      "weight": 0.78,
+      "measurements": {
+        "initial": [
+          179.06124470984128,
+          255.98222238367248
+        ],
+        "accepted_fit": [
+          179.04610319201012,
+          255.98165114999654
+        ]
+      }
+    },
+    {
+      "id": "landmark:59",
+      "kind": "image_landmark",
+      "label": "Cheek hollow R",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 11927,
+      "unit": "px",
+      "target": [
+        329.0,
+        262.0
+      ],
+      "weight": 0.78,
+      "measurements": {
+        "initial": [
+          328.1272278095094,
+          255.32471907725164
+        ],
+        "accepted_fit": [
+          328.1415645443777,
+          255.32401833668166
+        ]
+      }
+    },
+    {
+      "id": "landmark:60",
+      "kind": "image_landmark",
+      "label": "Cheek hollow",
+      "region": "cheek",
+      "view": "commanding",
+      "vertex": 5323,
+      "unit": "px",
+      "target": [
+        244.0,
+        278.0
+      ],
+      "weight": 0.7150000000000001,
+      "measurements": {
+        "initial": [
+          239.03372954681498,
+          280.2873660207497
+        ],
+        "accepted_fit": [
+          239.01070734050597,
+          280.2876770154521
+        ]
+      }
+    },
+    {
+      "id": "landmark:61",
+      "kind": "image_landmark",
+      "label": "Cheek hollow",
+      "region": "cheek",
+      "view": "side",
+      "vertex": 5323,
+      "unit": "px",
+      "target": [
+        300.0,
+        272.0
+      ],
+      "weight": 0.44200000000000006,
+      "measurements": {
+        "initial": [
+          318.0855665217521,
+          259.07356705980476
+        ],
+        "accepted_fit": [
+          318.07387207194137,
+          259.0753069243916
+        ]
+      }
+    },
+    {
+      "id": "landmark:62",
+      "kind": "image_landmark",
+      "label": "Tip",
+      "region": "ear",
+      "view": "front",
+      "vertex": 5416,
+      "unit": "px",
+      "target": [
+        98.0,
+        152.0
+      ],
+      "weight": 1.5,
+      "measurements": {
+        "initial": [
+          114.00256927538206,
+          139.89141560277517
+        ],
+        "accepted_fit": [
+          114.00256927538206,
+          139.89141560277517
+        ]
+      }
+    },
+    {
+      "id": "landmark:63",
+      "kind": "image_landmark",
+      "label": "Tip R",
+      "region": "ear",
+      "view": "front",
+      "vertex": 12015,
+      "unit": "px",
+      "target": [
+        400.0,
+        152.0
+      ],
+      "weight": 1.5,
+      "measurements": {
+        "initial": [
+          374.7355734124312,
+          138.74593653128227
+        ],
+        "accepted_fit": [
+          374.7355734124312,
+          138.74593653128227
+        ]
+      }
+    },
+    {
+      "id": "landmark:64",
+      "kind": "image_landmark",
+      "label": "Tip",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5416,
+      "unit": "px",
+      "target": [
+        51.0,
+        98.0
+      ],
+      "weight": 1.02,
+      "measurements": {
+        "initial": [
+          36.535204360736316,
+          121.32487240331125
+        ],
+        "accepted_fit": [
+          36.535204360736316,
+          121.32487240331125
+        ]
+      }
+    },
+    {
+      "id": "landmark:65",
+      "kind": "image_landmark",
+      "label": "Tip",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5416,
+      "unit": "px",
+      "target": [
+        102.0,
+        145.0
+      ],
+      "weight": 2.25,
+      "measurements": {
+        "initial": [
+          122.71840935510686,
+          152.97487505429945
+        ],
+        "accepted_fit": [
+          122.71840935510686,
+          152.97487505429945
+        ]
+      }
+    },
+    {
+      "id": "landmark:66",
+      "kind": "image_landmark",
+      "label": "Upper attachment",
+      "region": "ear",
+      "view": "front",
+      "vertex": 5769,
+      "unit": "px",
+      "target": [
+        141.0,
+        179.0
+      ],
+      "weight": 1.3,
+      "measurements": {
+        "initial": [
+          137.60754990940745,
+          171.40220672765963
+        ],
+        "accepted_fit": [
+          137.60754990940745,
+          171.40220672765963
+        ]
+      }
+    },
+    {
+      "id": "landmark:67",
+      "kind": "image_landmark",
+      "label": "Upper attachment R",
+      "region": "ear",
+      "view": "front",
+      "vertex": 12366,
+      "unit": "px",
+      "target": [
+        357.0,
+        179.0
+      ],
+      "weight": 1.3,
+      "measurements": {
+        "initial": [
+          360.3967200846604,
+          170.42342641315508
+        ],
+        "accepted_fit": [
+          360.3967200846604,
+          170.42342641315508
+        ]
+      }
+    },
+    {
+      "id": "landmark:68",
+      "kind": "image_landmark",
+      "label": "Upper attachment",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5769,
+      "unit": "px",
+      "target": [
+        146.0,
+        147.0
+      ],
+      "weight": 0.8840000000000001,
+      "measurements": {
+        "initial": [
+          127.77526028627919,
+          164.59583132796547
+        ],
+        "accepted_fit": [
+          127.77526028627919,
+          164.59583132796547
+        ]
+      }
+    },
+    {
+      "id": "landmark:69",
+      "kind": "image_landmark",
+      "label": "Upper attachment",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5769,
+      "unit": "px",
+      "target": [
+        208.0,
+        180.0
+      ],
+      "weight": 1.9500000000000002,
+      "measurements": {
+        "initial": [
+          218.49707164281912,
+          179.07523603382106
+        ],
+        "accepted_fit": [
+          218.49707164281912,
+          179.07523603382106
+        ]
+      }
+    },
+    {
+      "id": "landmark:70",
+      "kind": "image_landmark",
+      "label": "Lower attachment",
+      "region": "ear",
+      "view": "front",
+      "vertex": 5414,
+      "unit": "px",
+      "target": [
+        146.0,
+        256.0
+      ],
+      "weight": 1.3,
+      "measurements": {
+        "initial": [
+          138.95010379988912,
+          248.55794763665756
+        ],
+        "accepted_fit": [
+          138.9365442001269,
+          248.5580072080869
+        ]
+      }
+    },
+    {
+      "id": "landmark:71",
+      "kind": "image_landmark",
+      "label": "Lower attachment R",
+      "region": "ear",
+      "view": "front",
+      "vertex": 12013,
+      "unit": "px",
+      "target": [
+        352.0,
+        256.0
+      ],
+      "weight": 1.3,
+      "measurements": {
+        "initial": [
+          358.82992704312045,
+          247.59194896455892
+        ],
+        "accepted_fit": [
+          358.8434866428827,
+          247.59188939312958
+        ]
+      }
+    },
+    {
+      "id": "landmark:72",
+      "kind": "image_landmark",
+      "label": "Lower attachment",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5414,
+      "unit": "px",
+      "target": [
+        146.0,
+        244.0
+      ],
+      "weight": 0.8840000000000001,
+      "measurements": {
+        "initial": [
+          127.77450530834255,
+          271.8537181459483
+        ],
+        "accepted_fit": [
+          127.75886751500201,
+          271.8548936080283
+        ]
+      }
+    },
+    {
+      "id": "landmark:73",
+      "kind": "image_landmark",
+      "label": "Lower attachment",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5414,
+      "unit": "px",
+      "target": [
+        207.0,
+        266.0
+      ],
+      "weight": 1.9500000000000002,
+      "measurements": {
+        "initial": [
+          216.672942078399,
+          260.70413424166065
+        ],
+        "accepted_fit": [
+          216.66944547761216,
+          260.7059721577955
+        ]
+      }
+    },
+    {
+      "id": "landmark:74",
+      "kind": "image_landmark",
+      "label": "Tragus",
+      "region": "ear",
+      "view": "front",
+      "vertex": 5455,
+      "unit": "px",
+      "target": [
+        140.0,
+        214.0
+      ],
+      "weight": 1.1,
+      "measurements": {
+        "initial": [
+          137.93293611108453,
+          206.61839777614023
+        ],
+        "accepted_fit": [
+          137.93293611108453,
+          206.61839777614023
+        ]
+      }
+    },
+    {
+      "id": "landmark:75",
+      "kind": "image_landmark",
+      "label": "Tragus R",
+      "region": "ear",
+      "view": "front",
+      "vertex": 12054,
+      "unit": "px",
+      "target": [
+        358.0,
+        214.0
+      ],
+      "weight": 1.1,
+      "measurements": {
+        "initial": [
+          359.4418342514788,
+          205.64524208451985
+        ],
+        "accepted_fit": [
+          359.4418342514788,
+          205.64524208451985
+        ]
+      }
+    },
+    {
+      "id": "landmark:76",
+      "kind": "image_landmark",
+      "label": "Tragus",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5455,
+      "unit": "px",
+      "target": [
+        135.0,
+        203.0
+      ],
+      "weight": 0.7480000000000001,
+      "measurements": {
+        "initial": [
+          123.80159847521188,
+          213.5001129896525
+        ],
+        "accepted_fit": [
+          123.80159847521188,
+          213.5001129896525
+        ]
+      }
+    },
+    {
+      "id": "landmark:77",
+      "kind": "image_landmark",
+      "label": "Tragus",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5455,
+      "unit": "px",
+      "target": [
+        202.0,
+        218.0
+      ],
+      "weight": 1.6500000000000001,
+      "measurements": {
+        "initial": [
+          212.48791198848258,
+          216.60841421582904
+        ],
+        "accepted_fit": [
+          212.48791198848258,
+          216.60841421582904
+        ]
+      }
+    },
+    {
+      "id": "landmark:78",
+      "kind": "image_landmark",
+      "label": "Lobe",
+      "region": "ear",
+      "view": "front",
+      "vertex": 5428,
+      "unit": "px",
+      "target": [
+        139.0,
+        261.0
+      ],
+      "weight": 1.3,
+      "measurements": {
+        "initial": [
+          135.40493442294024,
+          254.80335012345938
+        ],
+        "accepted_fit": [
+          135.40018658062587,
+          254.80337098216887
+        ]
+      }
+    },
+    {
+      "id": "landmark:79",
+      "kind": "image_landmark",
+      "label": "Lobe R",
+      "region": "ear",
+      "view": "front",
+      "vertex": 12027,
+      "unit": "px",
+      "target": [
+        359.0,
+        261.0
+      ],
+      "weight": 1.3,
+      "measurements": {
+        "initial": [
+          361.0820019879008,
+          253.8118824008858
+        ],
+        "accepted_fit": [
+          361.08675974220336,
+          253.81186149862992
+        ]
+      }
+    },
+    {
+      "id": "landmark:80",
+      "kind": "image_landmark",
+      "label": "Lobe",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5428,
+      "unit": "px",
+      "target": [
+        133.0,
+        253.0
+      ],
+      "weight": 0.8840000000000001,
+      "measurements": {
+        "initial": [
+          114.75232424219689,
+          280.6497565833988
+        ],
+        "accepted_fit": [
+          114.74684872830059,
+          280.6501681669781
+        ]
+      }
+    },
+    {
+      "id": "landmark:81",
+      "kind": "image_landmark",
+      "label": "Lobe",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5428,
+      "unit": "px",
+      "target": [
+        200.0,
+        272.0
+      ],
+      "weight": 1.9500000000000002,
+      "measurements": {
+        "initial": [
+          203.24220600960527,
+          268.36474572601037
+        ],
+        "accepted_fit": [
+          203.24098168813094,
+          268.3653892653588
+        ]
+      }
+    },
+    {
+      "id": "landmark:82",
+      "kind": "image_landmark",
+      "label": "Upper helix",
+      "region": "ear",
+      "view": "front",
+      "vertex": 5415,
+      "unit": "px",
+      "target": [
+        120.0,
+        168.0
+      ],
+      "weight": 0.75,
+      "measurements": {
+        "initial": [
+          124.3614275938945,
+          160.40782648100662
+        ],
+        "accepted_fit": [
+          124.3614275938945,
+          160.40782648100662
+        ]
+      }
+    },
+    {
+      "id": "landmark:83",
+      "kind": "image_landmark",
+      "label": "Upper helix R",
+      "region": "ear",
+      "view": "front",
+      "vertex": 12014,
+      "unit": "px",
+      "target": [
+        378.0,
+        168.0
+      ],
+      "weight": 0.75,
+      "measurements": {
+        "initial": [
+          368.328056008883,
+          159.33600717712943
+        ],
+        "accepted_fit": [
+          368.328056008883,
+          159.33600717712943
+        ]
+      }
+    },
+    {
+      "id": "landmark:84",
+      "kind": "image_landmark",
+      "label": "Upper helix",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5415,
+      "unit": "px",
+      "target": [
+        96.0,
+        125.0
+      ],
+      "weight": 0.51,
+      "measurements": {
+        "initial": [
+          75.78059483082353,
+          149.60736067644416
+        ],
+        "accepted_fit": [
+          75.78059483082353,
+          149.60736067644416
+        ]
+      }
+    },
+    {
+      "id": "landmark:85",
+      "kind": "image_landmark",
+      "label": "Upper helix",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5415,
+      "unit": "px",
+      "target": [
+        156.0,
+        166.0
+      ],
+      "weight": 1.125,
+      "measurements": {
+        "initial": [
+          163.6368606581071,
+          171.56303925686734
+        ],
+        "accepted_fit": [
+          163.6368606581071,
+          171.56303925686734
+        ]
+      }
+    },
+    {
+      "id": "landmark:86",
+      "kind": "image_landmark",
+      "label": "Outer helix",
+      "region": "ear",
+      "view": "front",
+      "vertex": 5445,
+      "unit": "px",
+      "target": [
+        106.0,
+        191.0
+      ],
+      "weight": 0.8,
+      "measurements": {
+        "initial": [
+          106.50470965369851,
+          176.05021187001853
+        ],
+        "accepted_fit": [
+          106.50470965369851,
+          176.05021187001853
+        ]
+      }
+    },
+    {
+      "id": "landmark:87",
+      "kind": "image_landmark",
+      "label": "Outer helix R",
+      "region": "ear",
+      "view": "front",
+      "vertex": 12044,
+      "unit": "px",
+      "target": [
+        392.0,
+        191.0
+      ],
+      "weight": 0.8,
+      "measurements": {
+        "initial": [
+          382.8631899757112,
+          174.8361645298312
+        ],
+        "accepted_fit": [
+          382.8631899757112,
+          174.8361645298312
+        ]
+      }
+    },
+    {
+      "id": "landmark:88",
+      "kind": "image_landmark",
+      "label": "Outer helix",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5445,
+      "unit": "px",
+      "target": [
+        68.0,
+        167.0
+      ],
+      "weight": 0.544,
+      "measurements": {
+        "initial": [
+          32.23902941696818,
+          172.34974186984346
+        ],
+        "accepted_fit": [
+          32.23902941696818,
+          172.34974186984346
+        ]
+      }
+    },
+    {
+      "id": "landmark:89",
+      "kind": "image_landmark",
+      "label": "Outer helix",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5445,
+      "unit": "px",
+      "target": [
+        120.0,
+        196.0
+      ],
+      "weight": 1.2000000000000002,
+      "measurements": {
+        "initial": [
+          126.88069729877095,
+          191.96242455487618
+        ],
+        "accepted_fit": [
+          126.88069729877095,
+          191.96242455487618
+        ]
+      }
+    },
+    {
+      "id": "landmark:90",
+      "kind": "image_landmark",
+      "label": "Lower rim",
+      "region": "ear",
+      "view": "front",
+      "vertex": 5454,
+      "unit": "px",
+      "target": [
+        120.0,
+        237.0
+      ],
+      "weight": 0.8,
+      "measurements": {
+        "initial": [
+          123.15327598511175,
+          239.8409144125103
+        ],
+        "accepted_fit": [
+          123.15327598511175,
+          239.8409144125103
+        ]
+      }
+    },
+    {
+      "id": "landmark:91",
+      "kind": "image_landmark",
+      "label": "Lower rim R",
+      "region": "ear",
+      "view": "front",
+      "vertex": 12053,
+      "unit": "px",
+      "target": [
+        378.0,
+        237.0
+      ],
+      "weight": 0.8,
+      "measurements": {
+        "initial": [
+          371.08183508763994,
+          238.7517682768015
+        ],
+        "accepted_fit": [
+          371.08183508763994,
+          238.7517682768015
+        ]
+      }
+    },
+    {
+      "id": "landmark:92",
+      "kind": "image_landmark",
+      "label": "Lower rim",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5454,
+      "unit": "px",
+      "target": [
+        95.0,
+        222.0
+      ],
+      "weight": 0.544,
+      "measurements": {
+        "initial": [
+          85.0655647435211,
+          260.49116479184
+        ],
+        "accepted_fit": [
+          85.0655647435211,
+          260.49116479184
+        ]
+      }
+    },
+    {
+      "id": "landmark:93",
+      "kind": "image_landmark",
+      "label": "Lower rim",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5454,
+      "unit": "px",
+      "target": [
+        172.0,
+        252.0
+      ],
+      "weight": 1.2000000000000002,
+      "measurements": {
+        "initial": [
+          178.28617357461187,
+          255.13936555338114
+        ],
+        "accepted_fit": [
+          178.28617357461187,
+          255.13936555338114
+        ]
+      }
+    },
+    {
+      "id": "landmark:94",
+      "kind": "image_landmark",
+      "label": "Upper helix inner edge",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5708,
+      "unit": "px",
+      "target": [
+        100.0,
+        143.0
+      ],
+      "weight": 0.51,
+      "measurements": {
+        "initial": [
+          83.39536140996479,
+          175.343479730152
+        ],
+        "accepted_fit": [
+          83.39536140996479,
+          175.343479730152
+        ]
+      }
+    },
+    {
+      "id": "landmark:95",
+      "kind": "image_landmark",
+      "label": "Upper helix inner edge",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5708,
+      "unit": "px",
+      "target": [
+        160.0,
+        181.0
+      ],
+      "weight": 1.125,
+      "measurements": {
+        "initial": [
+          165.94647862583435,
+          190.67186328332696
+        ],
+        "accepted_fit": [
+          165.94647862583435,
+          190.67186328332696
+        ]
+      }
+    },
+    {
+      "id": "landmark:96",
+      "kind": "image_landmark",
+      "label": "Antihelix fork",
+      "region": "ear",
+      "view": "front",
+      "vertex": 5576,
+      "unit": "px",
+      "target": [
+        125.0,
+        199.0
+      ],
+      "weight": 0.85,
+      "measurements": {
+        "initial": [
+          131.4909605559224,
+          193.41194135106844
+        ],
+        "accepted_fit": [
+          131.4909605559224,
+          193.41194135106844
+        ]
+      }
+    },
+    {
+      "id": "landmark:97",
+      "kind": "image_landmark",
+      "label": "Antihelix fork R",
+      "region": "ear",
+      "view": "front",
+      "vertex": 12173,
+      "unit": "px",
+      "target": [
+        373.0,
+        199.0
+      ],
+      "weight": 0.85,
+      "measurements": {
+        "initial": [
+          361.9132733637472,
+          192.39970525146782
+        ],
+        "accepted_fit": [
+          361.9132733637472,
+          192.39970525146782
+        ]
+      }
+    },
+    {
+      "id": "landmark:98",
+      "kind": "image_landmark",
+      "label": "Antihelix fork",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5576,
+      "unit": "px",
+      "target": [
+        102.0,
+        171.0
+      ],
+      "weight": 0.5780000000000001,
+      "measurements": {
+        "initial": [
+          88.94072194984861,
+          195.07448322482423
+        ],
+        "accepted_fit": [
+          88.94072194984861,
+          195.07448322482423
+        ]
+      }
+    },
+    {
+      "id": "landmark:99",
+      "kind": "image_landmark",
+      "label": "Antihelix fork",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5576,
+      "unit": "px",
+      "target": [
+        159.0,
+        204.0
+      ],
+      "weight": 1.275,
+      "measurements": {
+        "initial": [
+          172.39360554537217,
+          205.25704846844906
+        ],
+        "accepted_fit": [
+          172.39360554537217,
+          205.25704846844906
+        ]
+      }
+    },
+    {
+      "id": "landmark:100",
+      "kind": "image_landmark",
+      "label": "Helix root",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5572,
+      "unit": "px",
+      "target": [
+        133.0,
+        181.0
+      ],
+      "weight": 0.544,
+      "measurements": {
+        "initial": [
+          110.62304751777455,
+          198.8318454734806
+        ],
+        "accepted_fit": [
+          110.62304751777455,
+          198.8318454734806
+        ]
+      }
+    },
+    {
+      "id": "landmark:101",
+      "kind": "image_landmark",
+      "label": "Helix root",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5572,
+      "unit": "px",
+      "target": [
+        192.0,
+        207.0
+      ],
+      "weight": 1.2000000000000002,
+      "measurements": {
+        "initial": [
+          195.95433830240347,
+          206.4812587737306
+        ],
+        "accepted_fit": [
+          195.95433830240347,
+          206.4812587737306
+        ]
+      }
+    },
+    {
+      "id": "landmark:102",
+      "kind": "image_landmark",
+      "label": "Concha floor",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5686,
+      "unit": "px",
+      "target": [
+        113.0,
+        194.0
+      ],
+      "weight": 0.37400000000000005,
+      "measurements": {
+        "initial": [
+          104.72977951328215,
+          221.50764368459227
+        ],
+        "accepted_fit": [
+          104.72977951328215,
+          221.50764368459227
+        ]
+      }
+    },
+    {
+      "id": "landmark:103",
+      "kind": "image_landmark",
+      "label": "Concha floor",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5686,
+      "unit": "px",
+      "target": [
+        176.0,
+        222.0
+      ],
+      "weight": 0.8250000000000001,
+      "measurements": {
+        "initial": [
+          181.7838782711026,
+          224.3114131805014
+        ],
+        "accepted_fit": [
+          181.7838782711026,
+          224.3114131805014
+        ]
+      }
+    },
+    {
+      "id": "landmark:104",
+      "kind": "image_landmark",
+      "label": "Ridge above lobe",
+      "region": "ear",
+      "view": "front",
+      "vertex": 5714,
+      "unit": "px",
+      "target": [
+        130.0,
+        237.0
+      ],
+      "weight": 0.75,
+      "measurements": {
+        "initial": [
+          129.59566168305173,
+          227.6638839409402
+        ],
+        "accepted_fit": [
+          129.59566168305173,
+          227.6638839409402
+        ]
+      }
+    },
+    {
+      "id": "landmark:105",
+      "kind": "image_landmark",
+      "label": "Ridge above lobe R",
+      "region": "ear",
+      "view": "front",
+      "vertex": 12311,
+      "unit": "px",
+      "target": [
+        368.0,
+        237.0
+      ],
+      "weight": 0.75,
+      "measurements": {
+        "initial": [
+          366.01403386246255,
+          226.62522682743918
+        ],
+        "accepted_fit": [
+          366.01403386246255,
+          226.62522682743918
+        ]
+      }
+    },
+    {
+      "id": "landmark:106",
+      "kind": "image_landmark",
+      "label": "Ridge above lobe",
+      "region": "ear",
+      "view": "commanding",
+      "vertex": 5714,
+      "unit": "px",
+      "target": [
+        116.0,
+        218.0
+      ],
+      "weight": 0.51,
+      "measurements": {
+        "initial": [
+          101.9920609082141,
+          243.21662477078235
+        ],
+        "accepted_fit": [
+          101.9920609082141,
+          243.21662477078235
+        ]
+      }
+    },
+    {
+      "id": "landmark:107",
+      "kind": "image_landmark",
+      "label": "Ridge above lobe",
+      "region": "ear",
+      "view": "side",
+      "vertex": 5714,
+      "unit": "px",
+      "target": [
+        184.0,
+        242.0
+      ],
+      "weight": 1.125,
+      "measurements": {
+        "initial": [
+          193.25289035052592,
+          240.78153005429454
+        ],
+        "accepted_fit": [
+          193.25289035052592,
+          240.78153005429454
+        ]
+      }
+    },
+    {
+      "id": "landmark:108",
+      "kind": "image_landmark",
+      "label": "Outer upper margin",
+      "region": "lid",
+      "view": "front",
+      "vertex": 7,
+      "unit": "px",
+      "target": [
+        198.0,
+        205.0
+      ],
+      "weight": 1.08,
+      "measurements": {
+        "initial": [
+          198.38956284342387,
+          204.76631253477922
+        ],
+        "accepted_fit": [
+          198.38956284342387,
+          204.76631253477922
+        ]
+      }
+    },
+    {
+      "id": "landmark:109",
+      "kind": "image_landmark",
+      "label": "Outer upper margin R",
+      "region": "lid",
+      "view": "front",
+      "vertex": 6791,
+      "unit": "px",
+      "target": [
+        312.0,
+        205.0
+      ],
+      "weight": 1.08,
+      "measurements": {
+        "initial": [
+          311.1070096885594,
+          204.2742725270307
+        ],
+        "accepted_fit": [
+          311.1070096885594,
+          204.2742725270307
+        ]
+      }
+    },
+    {
+      "id": "landmark:110",
+      "kind": "image_landmark",
+      "label": "Outer upper margin",
+      "region": "lid",
+      "view": "commanding",
+      "vertex": 7,
+      "unit": "px",
+      "target": [
+        267.0,
+        192.0
+      ],
+      "weight": 0.9900000000000001,
+      "measurements": {
+        "initial": [
+          277.1702558090955,
+          207.76399770134503
+        ],
+        "accepted_fit": [
+          277.1702558090955,
+          207.76399770134503
+        ]
+      }
+    },
+    {
+      "id": "landmark:111",
+      "kind": "image_landmark",
+      "label": "Outer upper margin",
+      "region": "lid",
+      "view": "side",
+      "vertex": 7,
+      "unit": "px",
+      "target": [
+        329.0,
+        203.0
+      ],
+      "weight": 0.6120000000000001,
+      "measurements": {
+        "initial": [
+          345.2706694071012,
+          201.27475301129175
+        ],
+        "accepted_fit": [
+          345.2706694071012,
+          201.27475301129175
+        ]
+      }
+    },
+    {
+      "id": "landmark:112",
+      "kind": "image_landmark",
+      "label": "Outer lower margin",
+      "region": "lid",
+      "view": "front",
+      "vertex": 36,
+      "unit": "px",
+      "target": [
+        198.0,
+        213.0
+      ],
+      "weight": 1.08,
+      "measurements": {
+        "initial": [
+          197.8004708599142,
+          212.20586469498448
+        ],
+        "accepted_fit": [
+          197.8004708599142,
+          212.20586469498448
+        ]
+      }
+    },
+    {
+      "id": "landmark:113",
+      "kind": "image_landmark",
+      "label": "Outer lower margin R",
+      "region": "lid",
+      "view": "front",
+      "vertex": 6820,
+      "unit": "px",
+      "target": [
+        312.0,
+        213.0
+      ],
+      "weight": 1.08,
+      "measurements": {
+        "initial": [
+          311.2912559749677,
+          211.70726198299326
+        ],
+        "accepted_fit": [
+          311.2912559749677,
+          211.70726198299326
+        ]
+      }
+    },
+    {
+      "id": "landmark:114",
+      "kind": "image_landmark",
+      "label": "Outer lower margin",
+      "region": "lid",
+      "view": "commanding",
+      "vertex": 36,
+      "unit": "px",
+      "target": [
+        266.0,
+        201.0
+      ],
+      "weight": 0.9900000000000001,
+      "measurements": {
+        "initial": [
+          273.18109151298756,
+          218.09924411473958
+        ],
+        "accepted_fit": [
+          273.18109151298756,
+          218.09924411473958
+        ]
+      }
+    },
+    {
+      "id": "landmark:115",
+      "kind": "image_landmark",
+      "label": "Outer lower margin",
+      "region": "lid",
+      "view": "side",
+      "vertex": 36,
+      "unit": "px",
+      "target": [
+        328.0,
+        209.0
+      ],
+      "weight": 0.6120000000000001,
+      "measurements": {
+        "initial": [
+          340.48157292932285,
+          209.44593407942966
+        ],
+        "accepted_fit": [
+          340.48157292932285,
+          209.44593407942966
+        ]
+      }
+    },
+    {
+      "id": "landmark:116",
+      "kind": "image_landmark",
+      "label": "Inner upper margin",
+      "region": "lid",
+      "view": "front",
+      "vertex": 57,
+      "unit": "px",
+      "target": [
+        220.0,
+        209.0
+      ],
+      "weight": 1.02,
+      "measurements": {
+        "initial": [
+          219.71501388929147,
+          208.10519641956864
+        ],
+        "accepted_fit": [
+          219.71501388929147,
+          208.10519641956864
+        ]
+      }
+    },
+    {
+      "id": "landmark:117",
+      "kind": "image_landmark",
+      "label": "Inner upper margin R",
+      "region": "lid",
+      "view": "front",
+      "vertex": 6841,
+      "unit": "px",
+      "target": [
+        290.0,
+        209.0
+      ],
+      "weight": 1.02,
+      "measurements": {
+        "initial": [
+          289.71123395596464,
+          207.79831485972545
+        ],
+        "accepted_fit": [
+          289.71123395596464,
+          207.79831485972545
+        ]
+      }
+    },
+    {
+      "id": "landmark:118",
+      "kind": "image_landmark",
+      "label": "Inner upper margin",
+      "region": "lid",
+      "view": "commanding",
+      "vertex": 57,
+      "unit": "px",
+      "target": [
+        295.0,
+        200.0
+      ],
+      "weight": 0.935,
+      "measurements": {
+        "initial": [
+          301.3784726700238,
+          210.68543496256643
+        ],
+        "accepted_fit": [
+          301.3784726700238,
+          210.68543496256643
+        ]
+      }
+    },
+    {
+      "id": "landmark:119",
+      "kind": "image_landmark",
+      "label": "Brow tail",
+      "region": "crease",
+      "view": "front",
+      "vertex": 225,
+      "unit": "px",
+      "target": [
+        179.0,
+        182.0
+      ],
+      "weight": 0.8999999999999999,
+      "measurements": {
+        "initial": [
+          180.17859228672216,
+          178.07137564272898
+        ],
+        "accepted_fit": [
+          180.17859228672216,
+          178.07137564272898
+        ]
+      }
+    },
+    {
+      "id": "landmark:120",
+      "kind": "image_landmark",
+      "label": "Brow tail R",
+      "region": "crease",
+      "view": "front",
+      "vertex": 6999,
+      "unit": "px",
+      "target": [
+        331.0,
+        182.0
+      ],
+      "weight": 0.8999999999999999,
+      "measurements": {
+        "initial": [
+          328.4639022452559,
+          177.41999248561865
+        ],
+        "accepted_fit": [
+          328.4639022452559,
+          177.41999248561865
+        ]
+      }
+    },
+    {
+      "id": "landmark:121",
+      "kind": "image_landmark",
+      "label": "Brow tail",
+      "region": "crease",
+      "view": "commanding",
+      "vertex": 225,
+      "unit": "px",
+      "target": [
+        251.0,
+        156.0
+      ],
+      "weight": 0.8250000000000001,
+      "measurements": {
+        "initial": [
+          250.36776459757706,
+          171.95420736457436
+        ],
+        "accepted_fit": [
+          250.36776459757706,
+          171.95420736457436
+        ]
+      }
+    },
+    {
+      "id": "landmark:122",
+      "kind": "image_landmark",
+      "label": "Brow tail",
+      "region": "crease",
+      "view": "side",
+      "vertex": 225,
+      "unit": "px",
+      "target": [
+        312.0,
+        179.0
+      ],
+      "weight": 0.51,
+      "measurements": {
+        "initial": [
+          332.4478931767476,
+          175.76856073171348
+        ],
+        "accepted_fit": [
+          332.4478931767476,
+          175.76856073171348
+        ]
+      }
+    },
+    {
+      "id": "landmark:123",
+      "kind": "image_landmark",
+      "label": "Medial brow slope",
+      "region": "crease",
+      "view": "front",
+      "vertex": 236,
+      "unit": "px",
+      "target": [
+        231.0,
+        199.0
+      ],
+      "weight": 0.96,
+      "measurements": {
+        "initial": [
+          232.66349805684564,
+          192.95653455023853
+        ],
+        "accepted_fit": [
+          232.66349805684564,
+          192.95653455023853
+        ]
+      }
+    },
+    {
+      "id": "landmark:124",
+      "kind": "image_landmark",
+      "label": "Medial brow slope R",
+      "region": "crease",
+      "view": "front",
+      "vertex": 7008,
+      "unit": "px",
+      "target": [
+        279.0,
+        199.0
+      ],
+      "weight": 0.96,
+      "measurements": {
+        "initial": [
+          278.37593096647606,
+          192.75578345808458
+        ],
+        "accepted_fit": [
+          278.37593096647606,
+          192.75578345808458
+        ]
+      }
+    },
+    {
+      "id": "landmark:125",
+      "kind": "image_landmark",
+      "label": "Medial brow slope",
+      "region": "crease",
+      "view": "commanding",
+      "vertex": 236,
+      "unit": "px",
+      "target": [
+        327.0,
+        191.0
+      ],
+      "weight": 0.8800000000000001,
+      "measurements": {
+        "initial": [
+          327.4565611095881,
+          188.78404095205042
+        ],
+        "accepted_fit": [
+          327.4565611095881,
+          188.78404095205042
+        ]
+      }
+    },
+    {
+      "id": "landmark:126",
+      "kind": "image_landmark",
+      "label": "Medial brow slope",
+      "region": "crease",
+      "view": "side",
+      "vertex": 236,
+      "unit": "px",
+      "target": [
+        358.0,
+        195.0
+      ],
+      "weight": 0.544,
+      "measurements": {
+        "initial": [
+          369.183384563441,
+          183.58050007525458
+        ],
+        "accepted_fit": [
+          369.183384563441,
+          183.58050007525458
+        ]
+      }
+    },
+    {
+      "id": "landmark:127",
+      "kind": "image_landmark",
+      "label": "Inner end of tear trough",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 5100,
+      "unit": "px",
+      "target": [
+        232.0,
+        222.0
+      ],
+      "weight": 0.96,
+      "measurements": {
+        "initial": [
+          231.93569213935038,
+          224.46539798209733
+        ],
+        "accepted_fit": [
+          231.80688337560045,
+          224.46596387801674
+        ]
+      }
+    },
+    {
+      "id": "landmark:128",
+      "kind": "image_landmark",
+      "label": "Inner end of tear trough R",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 11715,
+      "unit": "px",
+      "target": [
+        278.0,
+        222.0
+      ],
+      "weight": 0.96,
+      "measurements": {
+        "initial": [
+          277.9379763618803,
+          224.2632152255727
+        ],
+        "accepted_fit": [
+          278.06678512563025,
+          224.2626493296533
+        ]
+      }
+    },
+    {
+      "id": "landmark:129",
+      "kind": "image_landmark",
+      "label": "Inner end of tear trough",
+      "region": "cheek",
+      "view": "commanding",
+      "vertex": 5100,
+      "unit": "px",
+      "target": [
+        315.0,
+        219.0
+      ],
+      "weight": 0.8800000000000001,
+      "measurements": {
+        "initial": [
+          318.5632616053679,
+          232.53684586559712
+        ],
+        "accepted_fit": [
+          318.41471114198436,
+          232.54801211091512
+        ]
+      }
+    },
+    {
+      "id": "landmark:130",
+      "kind": "image_landmark",
+      "label": "Inner end of tear trough",
+      "region": "cheek",
+      "view": "side",
+      "vertex": 5100,
+      "unit": "px",
+      "target": [
+        348.0,
+        220.0
+      ],
+      "weight": 0.544,
+      "measurements": {
+        "initial": [
+          357.71169345006837,
+          217.5674919450928
+        ],
+        "accepted_fit": [
+          357.67847765958965,
+          217.5849511407439
+        ]
+      }
+    },
+    {
+      "id": "landmark:131",
+      "kind": "image_landmark",
+      "label": "Upper nasolabial fold",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 184,
+      "unit": "px",
+      "target": [
+        220.0,
+        237.0
+      ],
+      "weight": 1.02,
+      "measurements": {
+        "initial": [
+          221.1751857434804,
+          240.39802771066968
+        ],
+        "accepted_fit": [
+          220.49177316722293,
+          240.39566256140245
+        ]
+      }
+    },
+    {
+      "id": "landmark:132",
+      "kind": "image_landmark",
+      "label": "Upper nasolabial fold R",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 6960,
+      "unit": "px",
+      "target": [
+        290.0,
+        237.0
+      ],
+      "weight": 1.02,
+      "measurements": {
+        "initial": [
+          288.54245415435526,
+          240.05023282547882
+        ],
+        "accepted_fit": [
+          289.22068855750894,
+          240.0419646784187
+        ]
+      }
+    },
+    {
+      "id": "landmark:133",
+      "kind": "image_landmark",
+      "label": "Upper nasolabial fold",
+      "region": "cheek",
+      "view": "commanding",
+      "vertex": 184,
+      "unit": "px",
+      "target": [
+        307.0,
+        239.0
+      ],
+      "weight": 0.935,
+      "measurements": {
+        "initial": [
+          305.0755913698595,
+          255.55937766776856
+        ],
+        "accepted_fit": [
+          304.2516789123053,
+          255.61041791496177
+        ]
+      }
+    },
+    {
+      "id": "landmark:134",
+      "kind": "image_landmark",
+      "label": "Upper nasolabial fold",
+      "region": "cheek",
+      "view": "side",
+      "vertex": 184,
+      "unit": "px",
+      "target": [
+        340.0,
+        239.0
+      ],
+      "weight": 0.5780000000000001,
+      "measurements": {
+        "initial": [
+          353.4265994594032,
+          235.91804766968107
+        ],
+        "accepted_fit": [
+          353.2002702243657,
+          236.0073295749237
+        ]
+      }
+    },
+    {
+      "id": "landmark:135",
+      "kind": "image_landmark",
+      "label": "Mid nasolabial fold",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 5332,
+      "unit": "px",
+      "target": [
+        201.0,
+        263.0
+      ],
+      "weight": 0.8999999999999999,
+      "measurements": {
+        "initial": [
+          203.42876458512967,
+          267.4885197022181
+        ],
+        "accepted_fit": [
+          202.81514856770784,
+          267.35829076342
+        ]
+      }
+    },
+    {
+      "id": "landmark:136",
+      "kind": "image_landmark",
+      "label": "Mid nasolabial fold R",
+      "region": "cheek",
+      "view": "front",
+      "vertex": 11936,
+      "unit": "px",
+      "target": [
+        309.0,
+        263.0
+      ],
+      "weight": 0.8999999999999999,
+      "measurements": {
+        "initial": [
+          305.4392701194797,
+          267.0403583056859
+        ],
+        "accepted_fit": [
+          305.93747085346985,
+          266.9052431625877
+        ]
+      }
+    },
+    {
+      "id": "landmark:137",
+      "kind": "image_landmark",
+      "label": "Mid nasolabial fold",
+      "region": "cheek",
+      "view": "commanding",
+      "vertex": 5332,
+      "unit": "px",
+      "target": [
+        278.0,
+        271.0
+      ],
+      "weight": 0.8250000000000001,
+      "measurements": {
+        "initial": [
+          278.7395725883443,
+          294.5779604566776
+        ],
+        "accepted_fit": [
+          277.23454341616906,
+          294.42979752232463
+        ]
+      }
+    },
+    {
+      "id": "landmark:138",
+      "kind": "image_landmark",
+      "label": "Mid nasolabial fold",
+      "region": "cheek",
+      "view": "side",
+      "vertex": 5332,
+      "unit": "px",
+      "target": [
+        321.0,
+        264.0
+      ],
+      "weight": 0.51,
+      "measurements": {
+        "initial": [
+          340.6265593634964,
+          267.31127106021324
+        ],
+        "accepted_fit": [
+          339.3511711396873,
+          267.30572318930626
+        ]
+      }
+    },
+    {
+      "id": "landmark:139",
+      "kind": "image_landmark",
+      "label": "Outer alar base",
+      "region": "nose",
+      "view": "front",
+      "vertex": 288,
+      "unit": "px",
+      "target": [
+        225.0,
+        252.0
+      ],
+      "weight": 1.02,
+      "measurements": {
+        "initial": [
+          225.94696522605165,
+          253.82109009479325
+        ],
+        "accepted_fit": [
+          225.3531400159718,
+          253.586168784066
+        ]
+      }
+    },
+    {
+      "id": "landmark:140",
+      "kind": "image_landmark",
+      "label": "Outer alar base R",
+      "region": "nose",
+      "view": "front",
+      "vertex": 7057,
+      "unit": "px",
+      "target": [
+        285.0,
+        252.0
+      ],
+      "weight": 1.02,
+      "measurements": {
+        "initial": [
+          284.142856869762,
+          253.55497277006748
+        ],
+        "accepted_fit": [
+          284.7396012471345,
+          253.31482258298752
+        ]
+      }
+    },
+    {
+      "id": "landmark:141",
+      "kind": "image_landmark",
+      "label": "Outer alar base",
+      "region": "nose",
+      "view": "commanding",
+      "vertex": 288,
+      "unit": "px",
+      "target": [
+        323.0,
+        265.0
+      ],
+      "weight": 0.935,
+      "measurements": {
+        "initial": [
+          313.1500081085404,
+          273.9119409366797
+        ],
+        "accepted_fit": [
+          312.4853316580312,
+          273.6331989418086
+        ]
+      }
+    },
+    {
+      "id": "landmark:142",
+      "kind": "image_landmark",
+      "label": "Outer alar base",
+      "region": "nose",
+      "view": "side",
+      "vertex": 288,
+      "unit": "px",
+      "target": [
+        350.0,
+        254.0
+      ],
+      "weight": 0.5780000000000001,
+      "measurements": {
+        "initial": [
+          358.2596194803526,
+          249.3399049470379
+        ],
+        "accepted_fit": [
+          358.13473638797745,
+          249.16754744994705
+        ]
+      }
+    },
+    {
+      "id": "landmark:143",
+      "kind": "image_landmark",
+      "label": "Nasal tip",
+      "region": "nose",
+      "view": "commanding",
+      "vertex": 297,
+      "unit": "px",
+      "target": [
+        379.0,
+        269.0
+      ],
+      "weight": 1.1,
+      "measurements": {
+        "initial": [
+          371.3019920861028,
+          275.29617324529477
+        ],
+        "accepted_fit": [
+          371.30199208607075,
+          275.29419062265015
+        ]
+      }
+    },
+    {
+      "id": "landmark:144",
+      "kind": "image_landmark",
+      "label": "Nasal tip",
+      "region": "nose",
+      "view": "side",
+      "vertex": 297,
+      "unit": "px",
+      "target": [
+        394.0,
+        255.0
+      ],
+      "weight": 0.68,
+      "measurements": {
+        "initial": [
+          397.9903107247751,
+          246.4184008926993
+        ],
+        "accepted_fit": [
+          397.99031072467903,
+          246.41689260032717
+        ]
+      }
+    },
+    {
+      "id": "landmark:145",
+      "kind": "image_landmark",
+      "label": "Lower lip crest",
+      "region": "mouth",
+      "view": "commanding",
+      "vertex": 495,
+      "unit": "px",
+      "target": [
+        362.0,
+        350.0
+      ],
+      "weight": 0.9900000000000001,
+      "measurements": {
+        "initial": [
+          365.3347264693383,
+          351.4530843968455
+        ],
+        "accepted_fit": [
+          365.17408310161187,
+          352.1963823576002
+        ]
+      }
+    },
+    {
+      "id": "landmark:146",
+      "kind": "image_landmark",
+      "label": "Lower lip crest",
+      "region": "mouth",
+      "view": "side",
+      "vertex": 495,
+      "unit": "px",
+      "target": [
+        394.0,
+        314.0
+      ],
+      "weight": 0.6120000000000001,
+      "measurements": {
+        "initial": [
+          390.1704182706078,
+          304.8282545208442
+        ],
+        "accepted_fit": [
+          389.9606114238804,
+          305.40644456885275
+        ]
+      }
+    },
+    {
+      "id": "landmark:147",
+      "kind": "image_landmark",
+      "label": "Labiomental fold",
+      "region": "mouth",
+      "view": "commanding",
+      "vertex": 491,
+      "unit": "px",
+      "target": [
+        365.0,
+        366.0
+      ],
+      "weight": 0.8250000000000001,
+      "measurements": {
+        "initial": [
+          356.50684749858704,
+          372.2375481170693
+        ],
+        "accepted_fit": [
+          356.2576057431153,
+          373.2886544092437
+        ]
+      }
+    },
+    {
+      "id": "landmark:148",
+      "kind": "image_landmark",
+      "label": "Labiomental fold",
+      "region": "mouth",
+      "view": "side",
+      "vertex": 491,
+      "unit": "px",
+      "target": [
+        390.0,
+        329.0
+      ],
+      "weight": 0.51,
+      "measurements": {
+        "initial": [
+          378.60350561185544,
+          321.3399041369187
+        ],
+        "accepted_fit": [
+          378.2769120696405,
+          322.1592961757567
+        ]
+      }
+    },
+    {
+      "id": "landmark:149",
+      "kind": "image_landmark",
+      "label": "Fold below tusk",
+      "region": "mouth",
+      "view": "front",
+      "vertex": 898,
+      "unit": "px",
+      "target": [
+        207.0,
+        335.0
+      ],
+      "weight": 0.66,
+      "measurements": {
+        "initial": [
+          206.7047168734381,
+          331.51986321945276
+        ],
+        "accepted_fit": [
+          204.03364431215385,
+          331.90613396247693
+        ]
+      }
+    },
+    {
+      "id": "landmark:150",
+      "kind": "image_landmark",
+      "label": "Fold below tusk R",
+      "region": "mouth",
+      "view": "front",
+      "vertex": 7600,
+      "unit": "px",
+      "target": [
+        303.0,
+        335.0
+      ],
+      "weight": 0.66,
+      "measurements": {
+        "initial": [
+          304.60074517775087,
+          331.08977631129164
+        ],
+        "accepted_fit": [
+          306.7651765538917,
+          331.4548823505646
+        ]
+      }
+    },
+    {
+      "id": "landmark:151",
+      "kind": "image_landmark",
+      "label": "Fold below tusk",
+      "region": "mouth",
+      "view": "commanding",
+      "vertex": 898,
+      "unit": "px",
+      "target": [
+        300.0,
+        378.0
+      ],
+      "weight": 0.6050000000000001,
+      "measurements": {
+        "initial": [
+          299.35719430403884,
+          383.78802278899775
+        ],
+        "accepted_fit": [
+          292.7764861211848,
+          384.46922719967006
+        ]
+      }
+    },
+    {
+      "id": "landmark:152",
+      "kind": "image_landmark",
+      "label": "Fold below tusk",
+      "region": "mouth",
+      "view": "side",
+      "vertex": 898,
+      "unit": "px",
+      "target": [
+        342.0,
+        337.0
+      ],
+      "weight": 0.37400000000000005,
+      "measurements": {
+        "initial": [
+          365.06449299492783,
+          333.5889823014429
+        ],
+        "accepted_fit": [
+          359.4716572892172,
+          334.5760850539324
+        ]
+      }
+    },
+    {
+      "id": "landmark:153",
+      "kind": "image_landmark",
+      "label": "Upper masseter",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 912,
+      "unit": "px",
+      "target": [
+        140.0,
+        298.0
+      ],
+      "weight": 0.725,
+      "measurements": {
+        "initial": [
+          146.70796306366043,
+          299.7072692464443
+        ],
+        "accepted_fit": [
+          144.61365909161495,
+          299.71647015822475
+        ]
+      }
+    },
+    {
+      "id": "landmark:154",
+      "kind": "image_landmark",
+      "label": "Upper masseter R",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 7614,
+      "unit": "px",
+      "target": [
+        356.0,
+        298.0
+      ],
+      "weight": 0.725,
+      "measurements": {
+        "initial": [
+          352.8012317524589,
+          298.80183908488914
+        ],
+        "accepted_fit": [
+          354.8955357245043,
+          298.7926381731087
+        ]
+      }
+    },
+    {
+      "id": "landmark:155",
+      "kind": "image_landmark",
+      "label": "Upper masseter",
+      "region": "jaw",
+      "view": "commanding",
+      "vertex": 912,
+      "unit": "px",
+      "target": [
+        154.0,
+        312.0
+      ],
+      "weight": 0.5,
+      "measurements": {
+        "initial": [
+          148.667656728423,
+          342.6711697389135
+        ],
+        "accepted_fit": [
+          146.25237211225092,
+          342.85272191938225
+        ]
+      }
+    },
+    {
+      "id": "landmark:156",
+      "kind": "image_landmark",
+      "label": "Upper masseter",
+      "region": "jaw",
+      "view": "side",
+      "vertex": 912,
+      "unit": "px",
+      "target": [
+        224.0,
+        302.0
+      ],
+      "weight": 0.675,
+      "measurements": {
+        "initial": [
+          235.4108567786649,
+          313.07323701506914
+        ],
+        "accepted_fit": [
+          234.87080065275381,
+          313.3571063865039
+        ]
+      }
+    },
+    {
+      "id": "landmark:157",
+      "kind": "image_landmark",
+      "label": "Mandibular angle",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 895,
+      "unit": "px",
+      "target": [
+        141.0,
+        317.0
+      ],
+      "weight": 0.7975,
+      "measurements": {
+        "initial": [
+          148.12868938608642,
+          318.4095311222759
+        ],
+        "accepted_fit": [
+          145.36758614854122,
+          318.4216614852244
+        ]
+      }
+    },
+    {
+      "id": "landmark:158",
+      "kind": "image_landmark",
+      "label": "Mandibular angle R",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 7597,
+      "unit": "px",
+      "target": [
+        355.0,
+        317.0
+      ],
+      "weight": 0.7975,
+      "measurements": {
+        "initial": [
+          351.1514223918888,
+          317.51751162426524
+        ],
+        "accepted_fit": [
+          353.91253554142213,
+          317.5053812177704
+        ]
+      }
+    },
+    {
+      "id": "landmark:159",
+      "kind": "image_landmark",
+      "label": "Mandibular angle",
+      "region": "jaw",
+      "view": "commanding",
+      "vertex": 895,
+      "unit": "px",
+      "target": [
+        156.0,
+        344.0
+      ],
+      "weight": 0.55,
+      "measurements": {
+        "initial": [
+          148.72345169461767,
+          368.55710358036686
+        ],
+        "accepted_fit": [
+          145.53917173224306,
+          368.79645962417294
+        ]
+      }
+    },
+    {
+      "id": "landmark:160",
+      "kind": "image_landmark",
+      "label": "Mandibular angle",
+      "region": "jaw",
+      "view": "side",
+      "vertex": 895,
+      "unit": "px",
+      "target": [
+        224.0,
+        327.0
+      ],
+      "weight": 0.7425000000000002,
+      "measurements": {
+        "initial": [
+          233.5598030786837,
+          332.79519766157364
+        ],
+        "accepted_fit": [
+          232.84780007548412,
+          333.1694473650408
+        ]
+      }
+    },
+    {
+      "id": "landmark:161",
+      "kind": "image_landmark",
+      "label": "Lower angle",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 894,
+      "unit": "px",
+      "target": [
+        146.0,
+        330.0
+      ],
+      "weight": 0.696,
+      "measurements": {
+        "initial": [
+          154.178678597269,
+          331.47510834627894
+        ],
+        "accepted_fit": [
+          151.15471934649707,
+          331.48839351532104
+        ]
+      }
+    },
+    {
+      "id": "landmark:162",
+      "kind": "image_landmark",
+      "label": "Lower angle R",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 7596,
+      "unit": "px",
+      "target": [
+        350.0,
+        330.0
+      ],
+      "weight": 0.696,
+      "measurements": {
+        "initial": [
+          345.7442436431696,
+          330.63350278773055
+        ],
+        "accepted_fit": [
+          348.7682128059297,
+          330.6202175751421
+        ]
+      }
+    },
+    {
+      "id": "landmark:163",
+      "kind": "image_landmark",
+      "label": "Lower angle",
+      "region": "jaw",
+      "view": "commanding",
+      "vertex": 894,
+      "unit": "px",
+      "target": [
+        165.0,
+        362.0
+      ],
+      "weight": 0.48,
+      "measurements": {
+        "initial": [
+          160.14170139289556,
+          386.3473643983716
+        ],
+        "accepted_fit": [
+          156.65427914865117,
+          386.6095070495603
+        ]
+      }
+    },
+    {
+      "id": "landmark:164",
+      "kind": "image_landmark",
+      "label": "Lower angle",
+      "region": "jaw",
+      "view": "side",
+      "vertex": 894,
+      "unit": "px",
+      "target": [
+        236.0,
+        341.0
+      ],
+      "weight": 0.648,
+      "measurements": {
+        "initial": [
+          241.3420123248394,
+          345.54916493333906
+        ],
+        "accepted_fit": [
+          240.5622268974691,
+          345.95904307100136
+        ]
+      }
+    },
+    {
+      "id": "landmark:165",
+      "kind": "image_landmark",
+      "label": "Rear body",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 893,
+      "unit": "px",
+      "target": [
+        153.0,
+        342.0
+      ],
+      "weight": 0.6525,
+      "measurements": {
+        "initial": [
+          164.41862962149185,
+          341.1379462540874
+        ],
+        "accepted_fit": [
+          161.87235465114378,
+          341.1500914806511
+        ]
+      }
+    },
+    {
+      "id": "landmark:166",
+      "kind": "image_landmark",
+      "label": "Rear body R",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 7595,
+      "unit": "px",
+      "target": [
+        343.0,
+        342.0
+      ],
+      "weight": 0.6525,
+      "measurements": {
+        "initial": [
+          336.43895342505715,
+          340.38220886119177
+        ],
+        "accepted_fit": [
+          338.98523936971833,
+          340.37198009670385
+        ]
+      }
+    },
+    {
+      "id": "landmark:167",
+      "kind": "image_landmark",
+      "label": "Rear body",
+      "region": "jaw",
+      "view": "commanding",
+      "vertex": 893,
+      "unit": "px",
+      "target": [
+        180.0,
+        380.0
+      ],
+      "weight": 0.45,
+      "measurements": {
+        "initial": [
+          178.4083342240609,
+          399.1048393001179
+        ],
+        "accepted_fit": [
+          175.47188731971107,
+          399.32690824936276
+        ]
+      }
+    },
+    {
+      "id": "landmark:168",
+      "kind": "image_landmark",
+      "label": "Rear body",
+      "region": "jaw",
+      "view": "side",
+      "vertex": 893,
+      "unit": "px",
+      "target": [
+        250.0,
+        351.0
+      ],
+      "weight": 0.6075,
+      "measurements": {
+        "initial": [
+          253.029561101441,
+          354.01980544453
+        ],
+        "accepted_fit": [
+          252.37306693896608,
+          354.3659465565635
+        ]
+      }
+    },
+    {
+      "id": "landmark:169",
+      "kind": "image_landmark",
+      "label": "Mid body",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 915,
+      "unit": "px",
+      "target": [
+        163.0,
+        354.0
+      ],
+      "weight": 0.6234999999999999,
+      "measurements": {
+        "initial": [
+          175.8566044875907,
+          348.4228478494673
+        ],
+        "accepted_fit": [
+          173.42026278639986,
+          348.4713999814717
+        ]
+      }
+    },
+    {
+      "id": "landmark:170",
+      "kind": "image_landmark",
+      "label": "Mid body R",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 7617,
+      "unit": "px",
+      "target": [
+        333.0,
+        354.0
+      ],
+      "weight": 0.6234999999999999,
+      "measurements": {
+        "initial": [
+          327.66504141913686,
+          347.75582826854986
+        ],
+        "accepted_fit": [
+          330.1013146615172,
+          347.78305348516415
+        ]
+      }
+    },
+    {
+      "id": "landmark:171",
+      "kind": "image_landmark",
+      "label": "Mid body",
+      "region": "jaw",
+      "view": "commanding",
+      "vertex": 915,
+      "unit": "px",
+      "target": [
+        208.0,
+        399.0
+      ],
+      "weight": 0.43,
+      "measurements": {
+        "initial": [
+          210.00471365311782,
+          408.7004919574822
+        ],
+        "accepted_fit": [
+          207.19449278699685,
+          408.9643688336196
+        ]
+      }
+    },
+    {
+      "id": "landmark:172",
+      "kind": "image_landmark",
+      "label": "Mid body",
+      "region": "jaw",
+      "view": "side",
+      "vertex": 915,
+      "unit": "px",
+      "target": [
+        278.0,
+        363.0
+      ],
+      "weight": 0.5805,
+      "measurements": {
+        "initial": [
+          281.76598696221083,
+          359.0357439874696
+        ],
+        "accepted_fit": [
+          281.1370621951628,
+          359.40608491580986
+        ]
+      }
+    },
+    {
+      "id": "landmark:173",
+      "kind": "image_landmark",
+      "label": "Anterior body",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 5224,
+      "unit": "px",
+      "target": [
+        177.0,
+        362.0
+      ],
+      "weight": 0.5509999999999999,
+      "measurements": {
+        "initial": [
+          188.9747646000997,
+          360.0385534494419
+        ],
+        "accepted_fit": [
+          185.8349828927838,
+          360.98253487455713
+        ]
+      }
+    },
+    {
+      "id": "landmark:174",
+      "kind": "image_landmark",
+      "label": "Anterior body R",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 11834,
+      "unit": "px",
+      "target": [
+        319.0,
+        362.0
+      ],
+      "weight": 0.5509999999999999,
+      "measurements": {
+        "initial": [
+          318.8365234530604,
+          359.46795227367045
+        ],
+        "accepted_fit": [
+          321.94237467452297,
+          360.3845738712025
+        ]
+      }
+    },
+    {
+      "id": "landmark:175",
+      "kind": "image_landmark",
+      "label": "Anterior body",
+      "region": "jaw",
+      "view": "commanding",
+      "vertex": 5224,
+      "unit": "px",
+      "target": [
+        249.0,
+        422.0
+      ],
+      "weight": 0.38,
+      "measurements": {
+        "initial": [
+          254.76954501006665,
+          424.41908664878383
+        ],
+        "accepted_fit": [
+          250.91413171201,
+          425.98125348995586
+        ]
+      }
+    },
+    {
+      "id": "landmark:176",
+      "kind": "image_landmark",
+      "label": "Anterior body",
+      "region": "jaw",
+      "view": "side",
+      "vertex": 5224,
+      "unit": "px",
+      "target": [
+        320.0,
+        371.0
+      ],
+      "weight": 0.513,
+      "measurements": {
+        "initial": [
+          326.6705732513139,
+          367.6848610282176
+        ],
+        "accepted_fit": [
+          325.53248968681976,
+          369.1107527582758
+        ]
+      }
+    },
+    {
+      "id": "landmark:177",
+      "kind": "image_landmark",
+      "label": "Chin transition",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 5165,
+      "unit": "px",
+      "target": [
+        187.0,
+        370.0
+      ],
+      "weight": 0.46399999999999997,
+      "measurements": {
+        "initial": [
+          195.74979326920294,
+          366.2193428904486
+        ],
+        "accepted_fit": [
+          193.32399477702012,
+          367.77704694152226
+        ]
+      }
+    },
+    {
+      "id": "landmark:178",
+      "kind": "image_landmark",
+      "label": "Chin transition R",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 11778,
+      "unit": "px",
+      "target": [
+        309.0,
+        370.0
+      ],
+      "weight": 0.46399999999999997,
+      "measurements": {
+        "initial": [
+          314.4606536383266,
+          365.6977293331721
+        ],
+        "accepted_fit": [
+          316.7450279948283,
+          367.23482095444047
+        ]
+      }
+    },
+    {
+      "id": "landmark:179",
+      "kind": "image_landmark",
+      "label": "Chin transition",
+      "region": "jaw",
+      "view": "commanding",
+      "vertex": 5165,
+      "unit": "px",
+      "target": [
+        276.0,
+        431.0
+      ],
+      "weight": 0.32,
+      "measurements": {
+        "initial": [
+          279.1580670500517,
+          432.8160827658651
+        ],
+        "accepted_fit": [
+          275.3834449012803,
+          435.1597905604701
+        ]
+      }
+    },
+    {
+      "id": "landmark:180",
+      "kind": "image_landmark",
+      "label": "Chin transition",
+      "region": "jaw",
+      "view": "side",
+      "vertex": 5165,
+      "unit": "px",
+      "target": [
+        350.0,
+        375.0
+      ],
+      "weight": 0.43200000000000005,
+      "measurements": {
+        "initial": [
+          351.64028941459316,
+          372.26139797754547
+        ],
+        "accepted_fit": [
+          349.6458698311552,
+          374.2921997752485
+        ]
+      }
+    },
+    {
+      "id": "landmark:181",
+      "kind": "image_landmark",
+      "label": "Jaw below socket",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 5217,
+      "unit": "px",
+      "target": [
+        184.0,
+        345.0
+      ],
+      "weight": 0.7975,
+      "measurements": {
+        "initial": [
+          193.99115594881374,
+          340.8586168839448
+        ],
+        "accepted_fit": [
+          191.16451986935226,
+          341.4531087149127
+        ]
+      }
+    },
+    {
+      "id": "landmark:182",
+      "kind": "image_landmark",
+      "label": "Jaw below socket R",
+      "region": "jaw",
+      "view": "front",
+      "vertex": 11827,
+      "unit": "px",
+      "target": [
+        312.0,
+        345.0
+      ],
+      "weight": 0.7975,
+      "measurements": {
+        "initial": [
+          315.07659766752124,
+          340.32665185784344
+        ],
+        "accepted_fit": [
+          317.7896924581645,
+          340.8968059729384
+        ]
+      }
+    },
+    {
+      "id": "landmark:183",
+      "kind": "image_landmark",
+      "label": "Jaw below socket",
+      "region": "jaw",
+      "view": "commanding",
+      "vertex": 5217,
+      "unit": "px",
+      "target": [
+        266.0,
+        394.0
+      ],
+      "weight": 0.55,
+      "measurements": {
+        "initial": [
+          269.23533864595345,
+          397.4949559676227
+        ],
+        "accepted_fit": [
+          265.19105366357053,
+          398.534151339034
+        ]
+      }
+    },
+    {
+      "id": "landmark:184",
+      "kind": "image_landmark",
+      "label": "Jaw below socket",
+      "region": "jaw",
+      "view": "side",
+      "vertex": 5217,
+      "unit": "px",
+      "target": [
+        330.0,
+        344.0
+      ],
+      "weight": 0.7425000000000002,
+      "measurements": {
+        "initial": [
+          340.1260927952889,
+          346.1512641166315
+        ],
+        "accepted_fit": [
+          338.2981645627018,
+          347.2019747042417
+        ]
+      }
+    },
+    {
+      "id": "landmark:185",
+      "kind": "image_landmark",
+      "label": "Lip junction",
+      "region": "corner",
+      "view": "front",
+      "vertex": 500,
+      "unit": "px",
+      "target": [
+        205.0,
+        311.0
+      ],
+      "weight": 1.6674999999999998,
+      "measurements": {
+        "initial": [
+          213.39895365497057,
+          310.73208969768984
+        ],
+        "accepted_fit": [
+          208.87999291839873,
+          309.89616108821474
+        ]
+      }
+    },
+    {
+      "id": "landmark:186",
+      "kind": "image_landmark",
+      "label": "Lip junction R",
+      "region": "corner",
+      "view": "front",
+      "vertex": 7249,
+      "unit": "px",
+      "target": [
+        305.0,
+        311.0
+      ],
+      "weight": 1.6674999999999998,
+      "measurements": {
+        "initial": [
+          297.81446003837266,
+          310.3611476761323
+        ],
+        "accepted_fit": [
+          301.0145591781325,
+          309.4913860281456
+        ]
+      }
+    },
+    {
+      "id": "landmark:187",
+      "kind": "image_landmark",
+      "label": "Lip junction",
+      "region": "corner",
+      "view": "commanding",
+      "vertex": 500,
+      "unit": "px",
+      "target": [
+        298.0,
+        344.0
+      ],
+      "weight": 1.15,
+      "measurements": {
+        "initial": [
+          306.4414745952957,
+          354.299851054529
+        ],
+        "accepted_fit": [
+          292.1182363034311,
+          353.31376805350465
+        ]
+      }
+    },
+    {
+      "id": "landmark:188",
+      "kind": "image_landmark",
+      "label": "Lip junction",
+      "region": "corner",
+      "view": "side",
+      "vertex": 500,
+      "unit": "px",
+      "target": [
+        341.0,
+        312.0
+      ],
+      "weight": 1.5525,
+      "measurements": {
+        "initial": [
+          365.8997430186984,
+          310.7412037185885
+        ],
+        "accepted_fit": [
+          351.9684817836745,
+          311.0421688704838
+        ]
+      }
+    },
+    {
+      "id": "landmark:189",
+      "kind": "image_landmark",
+      "label": "Upper corner",
+      "region": "corner",
+      "view": "front",
+      "vertex": 424,
+      "unit": "px",
+      "target": [
+        207.0,
+        308.0
+      ],
+      "weight": 1.2325,
+      "measurements": {
+        "initial": [
+          213.67061303646346,
+          307.9278682199829
+        ],
+        "accepted_fit": [
+          209.2318733091778,
+          307.0688385533749
+        ]
+      }
+    },
+    {
+      "id": "landmark:190",
+      "kind": "image_landmark",
+      "label": "Upper corner R",
+      "region": "corner",
+      "view": "front",
+      "vertex": 7184,
+      "unit": "px",
+      "target": [
+        303.0,
+        308.0
+      ],
+      "weight": 1.2325,
+      "measurements": {
+        "initial": [
+          297.4479222412884,
+          307.5598107783412
+        ],
+        "accepted_fit": [
+          300.65073455397703,
+          306.66720780224614
+        ]
+      }
+    },
+    {
+      "id": "landmark:191",
+      "kind": "image_landmark",
+      "label": "Upper corner",
+      "region": "corner",
+      "view": "commanding",
+      "vertex": 424,
+      "unit": "px",
+      "target": [
+        300.0,
+        340.0
+      ],
+      "weight": 0.85,
+      "measurements": {
+        "initial": [
+          306.09930517513936,
+          350.3611713767666
+        ],
+        "accepted_fit": [
+          292.4415273757646,
+          349.34820302657135
+        ]
+      }
+    },
+    {
+      "id": "landmark:192",
+      "kind": "image_landmark",
+      "label": "Upper corner",
+      "region": "corner",
+      "view": "side",
+      "vertex": 424,
+      "unit": "px",
+      "target": [
+        341.0,
+        309.0
+      ],
+      "weight": 1.1475,
+      "measurements": {
+        "initial": [
+          365.05145469842984,
+          307.77891417114927
+        ],
+        "accepted_fit": [
+          351.94360607434953,
+          308.0075232204998
+        ]
+      }
+    },
+    {
+      "id": "landmark:193",
+      "kind": "image_landmark",
+      "label": "Outer upper lip",
+      "region": "corner",
+      "view": "front",
+      "vertex": 415,
+      "unit": "px",
+      "target": [
+        215.0,
+        306.0
+      ],
+      "weight": 1.5225,
+      "measurements": {
+        "initial": [
+          221.12111434020707,
+          304.66492585352694
+        ],
+        "accepted_fit": [
+          217.62895981882755,
+          303.97618376062553
+        ]
+      }
+    },
+    {
+      "id": "landmark:194",
+      "kind": "image_landmark",
+      "label": "Outer upper lip R",
+      "region": "corner",
+      "view": "front",
+      "vertex": 7175,
+      "unit": "px",
+      "target": [
+        295.0,
+        306.0
+      ],
+      "weight": 1.5225,
+      "measurements": {
+        "initial": [
+          290.21194863109076,
+          304.36146801855
+        ],
+        "accepted_fit": [
+          292.86724384006527,
+          303.64571831672527
+        ]
+      }
+    },
+    {
+      "id": "landmark:195",
+      "kind": "image_landmark",
+      "label": "Outer upper lip",
+      "region": "corner",
+      "view": "commanding",
+      "vertex": 415,
+      "unit": "px",
+      "target": [
+        310.0,
+        340.0
+      ],
+      "weight": 1.05,
+      "measurements": {
+        "initial": [
+          316.1737885383512,
+          345.2493253195619
+        ],
+        "accepted_fit": [
+          306.36476184667276,
+          344.45358727054145
+        ]
+      }
+    },
+    {
+      "id": "landmark:196",
+      "kind": "image_landmark",
+      "label": "Outer upper lip",
+      "region": "corner",
+      "view": "side",
+      "vertex": 415,
+      "unit": "px",
+      "target": [
+        350.0,
+        306.0
+      ],
+      "weight": 1.4175000000000002,
+      "measurements": {
+        "initial": [
+          369.049197514138,
+          303.25171020419486
+        ],
+        "accepted_fit": [
+          360.04827366537427,
+          303.3568031818345
+        ]
+      }
+    },
+    {
+      "id": "landmark:197",
+      "kind": "image_landmark",
+      "label": "Upper lip shoulder",
+      "region": "corner",
+      "view": "front",
+      "vertex": 447,
+      "unit": "px",
+      "target": [
+        223.0,
+        302.0
+      ],
+      "weight": 1.2325,
+      "measurements": {
+        "initial": [
+          225.7193522252674,
+          301.89164971654054
+        ],
+        "accepted_fit": [
+          222.88620170809898,
+          301.2436191265642
+        ]
+      }
+    },
+    {
+      "id": "landmark:198",
+      "kind": "image_landmark",
+      "label": "Upper lip shoulder R",
+      "region": "corner",
+      "view": "front",
+      "vertex": 7207,
+      "unit": "px",
+      "target": [
+        287.0,
+        302.0
+      ],
+      "weight": 1.2325,
+      "measurements": {
+        "initial": [
+          285.95203105190024,
+          301.62695018218733
+        ],
+        "accepted_fit": [
+          288.20425825893005,
+          300.9567362470939
+        ]
+      }
+    },
+    {
+      "id": "landmark:199",
+      "kind": "image_landmark",
+      "label": "Upper lip shoulder",
+      "region": "corner",
+      "view": "commanding",
+      "vertex": 447,
+      "unit": "px",
+      "target": [
+        322.0,
+        336.0
+      ],
+      "weight": 0.85,
+      "measurements": {
+        "initial": [
+          323.81413946842525,
+          341.0664081016537
+        ],
+        "accepted_fit": [
+          316.53329889168185,
+          340.3104537031197
+        ]
+      }
+    },
+    {
+      "id": "landmark:200",
+      "kind": "image_landmark",
+      "label": "Upper lip shoulder",
+      "region": "corner",
+      "view": "side",
+      "vertex": 447,
+      "unit": "px",
+      "target": [
+        360.0,
+        302.0
+      ],
+      "weight": 1.1475,
+      "measurements": {
+        "initial": [
+          373.50972220463086,
+          299.5605515247769
+        ],
+        "accepted_fit": [
+          367.15605145726397,
+          299.5070976297791
+        ]
+      }
+    },
+    {
+      "id": "landmark:201",
+      "kind": "image_landmark",
+      "label": "Lower corner",
+      "region": "corner",
+      "view": "front",
+      "vertex": 442,
+      "unit": "px",
+      "target": [
+        209.0,
+        314.0
+      ],
+      "weight": 1.2325,
+      "measurements": {
+        "initial": [
+          215.09031145461609,
+          312.3847645204288
+        ],
+        "accepted_fit": [
+          210.8052712597678,
+          311.6807661004326
+        ]
+      }
+    },
+    {
+      "id": "landmark:202",
+      "kind": "image_landmark",
+      "label": "Lower corner R",
+      "region": "corner",
+      "view": "front",
+      "vertex": 7202,
+      "unit": "px",
+      "target": [
+        301.0,
+        314.0
+      ],
+      "weight": 1.2325,
+      "measurements": {
+        "initial": [
+          296.5742953105521,
+          312.0267806952596
+        ],
+        "accepted_fit": [
+          299.5789400562173,
+          311.2906773511686
+        ]
+      }
+    },
+    {
+      "id": "landmark:203",
+      "kind": "image_landmark",
+      "label": "Lower corner",
+      "region": "corner",
+      "view": "commanding",
+      "vertex": 442,
+      "unit": "px",
+      "target": [
+        304.0,
+        350.0
+      ],
+      "weight": 0.85,
+      "measurements": {
+        "initial": [
+          311.5092191366971,
+          356.5278723627548
+        ],
+        "accepted_fit": [
+          297.72152302338475,
+          355.71202636805106
+        ]
+      }
+    },
+    {
+      "id": "landmark:204",
+      "kind": "image_landmark",
+      "label": "Lower corner",
+      "region": "corner",
+      "view": "side",
+      "vertex": 442,
+      "unit": "px",
+      "target": [
+        345.0,
+        316.0
+      ],
+      "weight": 1.1475,
+      "measurements": {
+        "initial": [
+          370.70320507517164,
+          312.0664666961492
+        ],
+        "accepted_fit": [
+          357.20462294999606,
+          312.4591747681717
+        ]
+      }
+    },
+    {
+      "id": "landmark:205",
+      "kind": "image_landmark",
+      "label": "Outer lower lip",
+      "region": "corner",
+      "view": "front",
+      "vertex": 478,
+      "unit": "px",
+      "target": [
+        219.0,
+        316.0
+      ],
+      "weight": 1.3775,
+      "measurements": {
+        "initial": [
+          222.87278544822826,
+          314.39292195974144
+        ],
+        "accepted_fit": [
+          219.94328670112387,
+          313.96620311609377
+        ]
+      }
+    },
+    {
+      "id": "landmark:206",
+      "kind": "image_landmark",
+      "label": "Outer lower lip R",
+      "region": "corner",
+      "view": "front",
+      "vertex": 7233,
+      "unit": "px",
+      "target": [
+        291.0,
+        316.0
+      ],
+      "weight": 1.3775,
+      "measurements": {
+        "initial": [
+          289.214708246967,
+          314.1015409256821
+        ],
+        "accepted_fit": [
+          291.18588084842287,
+          313.6532144748636
+        ]
+      }
+    },
+    {
+      "id": "landmark:207",
+      "kind": "image_landmark",
+      "label": "Outer lower lip",
+      "region": "corner",
+      "view": "commanding",
+      "vertex": 478,
+      "unit": "px",
+      "target": [
+        320.0,
+        354.0
+      ],
+      "weight": 0.95,
+      "measurements": {
+        "initial": [
+          323.40610068306296,
+          358.75592619083636
+        ],
+        "accepted_fit": [
+          313.4067732259712,
+          358.2623923888118
+        ]
+      }
+    },
+    {
+      "id": "landmark:208",
+      "kind": "image_landmark",
+      "label": "Outer lower lip",
+      "region": "corner",
+      "view": "side",
+      "vertex": 478,
+      "unit": "px",
+      "target": [
+        359.0,
+        317.0
+      ],
+      "weight": 1.2825,
+      "measurements": {
+        "initial": [
+          376.80343516529047,
+          312.98365244771094
+        ],
+        "accepted_fit": [
+          366.77185078595573,
+          313.3473360943774
+        ]
+      }
+    },
+    {
+      "id": "landmark:209",
+      "kind": "image_landmark",
+      "label": "Lower lip shoulder",
+      "region": "corner",
+      "view": "front",
+      "vertex": 483,
+      "unit": "px",
+      "target": [
+        231.0,
+        311.0
+      ],
+      "weight": 1.2325,
+      "measurements": {
+        "initial": [
+          232.75777533052303,
+          311.1628889012825
+        ],
+        "accepted_fit": [
+          231.35459873374575,
+          311.23751321604243
+        ]
+      }
+    },
+    {
+      "id": "landmark:210",
+      "kind": "image_landmark",
+      "label": "Lower lip shoulder R",
+      "region": "corner",
+      "view": "front",
+      "vertex": 7238,
+      "unit": "px",
+      "target": [
+        279.0,
+        311.0
+      ],
+      "weight": 1.2325,
+      "measurements": {
+        "initial": [
+          279.457974639639,
+          310.95772243524846
+        ],
+        "accepted_fit": [
+          280.3289440823702,
+          311.02243321091305
+        ]
+      }
+    },
+    {
+      "id": "landmark:211",
+      "kind": "image_landmark",
+      "label": "Lower lip shoulder",
+      "region": "corner",
+      "view": "commanding",
+      "vertex": 483,
+      "unit": "px",
+      "target": [
+        335.0,
+        350.0
+      ],
+      "weight": 0.85,
+      "measurements": {
+        "initial": [
+          335.6921833271143,
+          353.48152752622013
+        ],
+        "accepted_fit": [
+          330.3970717798233,
+          353.6231564837901
+        ]
+      }
+    },
+    {
+      "id": "landmark:212",
+      "kind": "image_landmark",
+      "label": "Lower lip shoulder",
+      "region": "corner",
+      "view": "side",
+      "vertex": 483,
+      "unit": "px",
+      "target": [
+        373.0,
+        312.0
+      ],
+      "weight": 1.1475,
+      "measurements": {
+        "initial": [
+          380.5939180858808,
+          308.211542628042
+        ],
+        "accepted_fit": [
+          375.0805769959311,
+          308.714200266867
+        ]
+      }
+    },
+    {
+      "id": "landmark:213",
+      "kind": "image_landmark",
+      "label": "Corner crease",
+      "region": "corner",
+      "view": "front",
+      "vertex": 399,
+      "unit": "px",
+      "target": [
+        205.0,
+        322.0
+      ],
+      "weight": 0.87,
+      "measurements": {
+        "initial": [
+          209.02201943314986,
+          319.8334829745404
+        ],
+        "accepted_fit": [
+          204.52460131744294,
+          319.38294884049174
+        ]
+      }
+    },
+    {
+      "id": "landmark:214",
+      "kind": "image_landmark",
+      "label": "Corner crease R",
+      "region": "corner",
+      "view": "front",
+      "vertex": 7159,
+      "unit": "px",
+      "target": [
+        305.0,
+        322.0
+      ],
+      "weight": 0.87,
+      "measurements": {
+        "initial": [
+          302.70258821752674,
+          319.42199498692105
+        ],
+        "accepted_fit": [
+          305.94421254622216,
+          318.937460895012
+        ]
+      }
+    },
+    {
+      "id": "landmark:215",
+      "kind": "image_landmark",
+      "label": "Corner crease",
+      "region": "corner",
+      "view": "commanding",
+      "vertex": 399,
+      "unit": "px",
+      "target": [
+        299.0,
+        365.0
+      ],
+      "weight": 0.6,
+      "measurements": {
+        "initial": [
+          304.9254270185594,
+          367.39363041040815
+        ],
+        "accepted_fit": [
+          291.06275279337,
+          366.95118943171155
+        ]
+      }
+    },
+    {
+      "id": "landmark:216",
+      "kind": "image_landmark",
+      "label": "Corner crease",
+      "region": "corner",
+      "view": "side",
+      "vertex": 399,
+      "unit": "px",
+      "target": [
+        345.0,
+        324.0
+      ],
+      "weight": 0.81,
+      "measurements": {
+        "initial": [
+          369.71918541418734,
+          320.72146552809033
+        ],
+        "accepted_fit": [
+          356.40394617415575,
+          321.39928448682485
+        ]
+      }
+    },
+    {
+      "id": "rim:front:0",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 158.0,
+      "target": 98.57894736842105,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 105.5041327805066,
+        "accepted_fit": 105.5041327805066
+      }
+    },
+    {
+      "id": "rim:front:1",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 164.0,
+      "target": 100.15789473684211,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 105.17756023981835,
+        "accepted_fit": 105.17756023981835
+      }
+    },
+    {
+      "id": "rim:front:2",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 170.0,
+      "target": 101.73684210526315,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 105.1408367231954,
+        "accepted_fit": 105.1408367231954
+      }
+    },
+    {
+      "id": "rim:front:3",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 176.0,
+      "target": 103.36363636363636,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 105.54049945244725,
+        "accepted_fit": 105.54049945244725
+      }
+    },
+    {
+      "id": "rim:front:4",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 182.0,
+      "target": 105.0,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 106.2660809297957,
+        "accepted_fit": 106.2660809297957
+      }
+    },
+    {
+      "id": "rim:front:5",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 188.0,
+      "target": 106.63636363636364,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 107.12730500460997,
+        "accepted_fit": 107.12730500460997
+      }
+    },
+    {
+      "id": "rim:front:6",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 194.0,
+      "target": 108.14285714285714,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 108.00262348843627,
+        "accepted_fit": 108.00262348843627
+      }
+    },
+    {
+      "id": "rim:front:7",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 200.0,
+      "target": 109.0,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 108.85296360016095,
+        "accepted_fit": 108.85296360016095
+      }
+    },
+    {
+      "id": "rim:front:8",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 206.0,
+      "target": 109.85714285714286,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 109.73431936954256,
+        "accepted_fit": 109.73431936954256
+      }
+    },
+    {
+      "id": "rim:front:9",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 212.0,
+      "target": 110.71428571428571,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 110.76791458438474,
+        "accepted_fit": 110.76791458438474
+      }
+    },
+    {
+      "id": "rim:front:10",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 218.0,
+      "target": 112.71428571428571,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 112.04224309730468,
+        "accepted_fit": 112.04224309730468
+      }
+    },
+    {
+      "id": "rim:front:11",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 224.0,
+      "target": 115.28571428571429,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 113.71408850829707,
+        "accepted_fit": 113.71408850829707
+      }
+    },
+    {
+      "id": "rim:front:12",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 230.0,
+      "target": 117.85714285714286,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 116.61815480491494,
+        "accepted_fit": 116.61815480491494
+      }
+    },
+    {
+      "id": "rim:front:13",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 236.0,
+      "target": 120.83333333333333,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 120.60590029312678,
+        "accepted_fit": 120.60590029312678
+      }
+    },
+    {
+      "id": "rim:front:14",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 242.0,
+      "target": 125.83333333333333,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 123.51947765888873,
+        "accepted_fit": 123.51947765888873
+      }
+    },
+    {
+      "id": "rim:front:15",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 248.0,
+      "target": 130.64285714285714,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 125.90218839614894,
+        "accepted_fit": 125.90216248215299
+      }
+    },
+    {
+      "id": "rim:front:16",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "front",
+      "unit": "px",
+      "row": 254.0,
+      "target": 134.5,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 131.7996178075763,
+        "accepted_fit": 131.79647174516333
+      }
+    },
+    {
+      "id": "rim:right:0",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 158.0,
+      "target": 398.8,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 383.59594884491264,
+        "accepted_fit": 383.59594884491264
+      }
+    },
+    {
+      "id": "rim:right:1",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 164.0,
+      "target": 397.6,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 384.0833035996979,
+        "accepted_fit": 384.0833035996979
+      }
+    },
+    {
+      "id": "rim:right:2",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 170.0,
+      "target": 396.4,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 384.2046707490121,
+        "accepted_fit": 384.2046707490121
+      }
+    },
+    {
+      "id": "rim:right:3",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 176.0,
+      "target": 394.90909090909093,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 383.9148609765289,
+        "accepted_fit": 383.9148609765289
+      }
+    },
+    {
+      "id": "rim:right:4",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 182.0,
+      "target": 393.27272727272725,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 383.41540802772937,
+        "accepted_fit": 383.41540802772937
+      }
+    },
+    {
+      "id": "rim:right:5",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 188.0,
+      "target": 391.6363636363636,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 382.7899498462775,
+        "accepted_fit": 382.7899498462775
+      }
+    },
+    {
+      "id": "rim:right:6",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 194.0,
+      "target": 390.0,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 382.1916836186465,
+        "accepted_fit": 382.1916836186465
+      }
+    },
+    {
+      "id": "rim:right:7",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 200.0,
+      "target": 389.1,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 381.66991718881405,
+        "accepted_fit": 381.66991718881405
+      }
+    },
+    {
+      "id": "rim:right:8",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 206.0,
+      "target": 388.2,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 381.1430020754208,
+        "accepted_fit": 381.1430020754208
+      }
+    },
+    {
+      "id": "rim:right:9",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 212.0,
+      "target": 387.3,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 380.47175172952836,
+        "accepted_fit": 380.47175172952836
+      }
+    },
+    {
+      "id": "rim:right:10",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 218.0,
+      "target": 385.6666666666667,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 379.570467879804,
+        "accepted_fit": 379.570467879804
+      }
+    },
+    {
+      "id": "rim:right:11",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 224.0,
+      "target": 383.6666666666667,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 378.23826482692147,
+        "accepted_fit": 378.23826482692147
+      }
+    },
+    {
+      "id": "rim:right:12",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 230.0,
+      "target": 381.6666666666667,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 375.7116989261132,
+        "accepted_fit": 375.7116989261132
+      }
+    },
+    {
+      "id": "rim:right:13",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 236.0,
+      "target": 379.0833333333333,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 372.7319471298106,
+        "accepted_fit": 372.7319471298106
+      }
+    },
+    {
+      "id": "rim:right:14",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 242.0,
+      "target": 373.5833333333333,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 370.9899612294876,
+        "accepted_fit": 370.9899612294876
+      }
+    },
+    {
+      "id": "rim:right:15",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 248.0,
+      "target": 368.35714285714283,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 369.1713538028437,
+        "accepted_fit": 369.17146507811515
+      }
+    },
+    {
+      "id": "rim:right:16",
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "region": "ear",
+      "label": "right",
+      "unit": "px",
+      "row": 254.0,
+      "target": 364.5,
+      "weight": 0.34,
+      "measurements": {
+        "initial": 361.60607998249884,
+        "accepted_fit": 361.6127902614857
+      }
+    },
+    {
+      "id": "rim:side:0",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 151.0,
+      "target": 103.11764705882354,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 119.00606523202013,
+        "accepted_fit": 119.00606523202013
+      }
+    },
+    {
+      "id": "rim:side:1",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 157.0,
+      "target": 105.23529411764706,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 117.63551637945639,
+        "accepted_fit": 117.63551637945639
+      }
+    },
+    {
+      "id": "rim:side:2",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 163.0,
+      "target": 107.55172413793103,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 118.60070890187254,
+        "accepted_fit": 118.60070890187254
+      }
+    },
+    {
+      "id": "rim:side:3",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 169.0,
+      "target": 110.86206896551724,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 119.77880675532333,
+        "accepted_fit": 119.77880675532333
+      }
+    },
+    {
+      "id": "rim:side:4",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 175.0,
+      "target": 114.17241379310344,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 121.071672904611,
+        "accepted_fit": 121.071672904611
+      }
+    },
+    {
+      "id": "rim:side:5",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 181.0,
+      "target": 117.48275862068965,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 122.54463636516262,
+        "accepted_fit": 122.54463636516262
+      }
+    },
+    {
+      "id": "rim:side:6",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 187.0,
+      "target": 120.79310344827586,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 124.29288361080754,
+        "accepted_fit": 124.29288361080754
+      }
+    },
+    {
+      "id": "rim:side:7",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 193.0,
+      "target": 123.76923076923077,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 126.35331533607791,
+        "accepted_fit": 126.35331533607791
+      }
+    },
+    {
+      "id": "rim:side:8",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 199.0,
+      "target": 126.07692307692308,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 128.7395038319003,
+        "accepted_fit": 128.7395038319003
+      }
+    },
+    {
+      "id": "rim:side:9",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 205.0,
+      "target": 128.3846153846154,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 131.44023478830644,
+        "accepted_fit": 131.44023478830644
+      }
+    },
+    {
+      "id": "rim:side:10",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 211.0,
+      "target": 130.69230769230768,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 134.42679463638228,
+        "accepted_fit": 134.42679463638228
+      }
+    },
+    {
+      "id": "rim:side:11",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 217.0,
+      "target": 133.0,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 137.91919327487034,
+        "accepted_fit": 137.91919327487034
+      }
+    },
+    {
+      "id": "rim:side:12",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 223.0,
+      "target": 137.9090909090909,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 141.8041194279937,
+        "accepted_fit": 141.8041194279937
+      }
+    },
+    {
+      "id": "rim:side:13",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 229.0,
+      "target": 142.8181818181818,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 146.11274160617697,
+        "accepted_fit": 146.11274160617697
+      }
+    },
+    {
+      "id": "rim:side:14",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 235.0,
+      "target": 147.72727272727272,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 150.72836472390472,
+        "accepted_fit": 150.72836472390472
+      }
+    },
+    {
+      "id": "rim:side:15",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 241.0,
+      "target": 155.0,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 155.90151726794372,
+        "accepted_fit": 155.90151726794372
+      }
+    },
+    {
+      "id": "rim:side:16",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 247.0,
+      "target": 167.0,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 163.23625144136088,
+        "accepted_fit": 163.23625144136088
+      }
+    },
+    {
+      "id": "rim:side:17",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 253.0,
+      "target": 175.625,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 173.99022094984267,
+        "accepted_fit": 173.99022094984267
+      }
+    },
+    {
+      "id": "rim:side:18",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 259.0,
+      "target": 180.875,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 183.07639340843562,
+        "accepted_fit": 183.07639340843562
+      }
+    },
+    {
+      "id": "rim:side:19",
+      "kind": "horizontal_contour_sample",
+      "view": "side",
+      "region": "ear",
+      "label": "side",
+      "unit": "px",
+      "row": 265.0,
+      "target": 186.125,
+      "weight": 0.53,
+      "measurements": {
+        "initial": 191.62664115830685,
+        "accepted_fit": 191.62661380813609
+      }
+    },
+    {
+      "id": "rim:commanding:0",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 104.0,
+      "target": 52.333333333333336,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 31.776825437877875,
+        "accepted_fit": 31.776825437877875
+      }
+    },
+    {
+      "id": "rim:commanding:1",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 110.0,
+      "target": 53.666666666666664,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 31.776825437877875,
+        "accepted_fit": 31.776825437877875
+      }
+    },
+    {
+      "id": "rim:commanding:2",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 116.0,
+      "target": 55.0,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 31.776825437877875,
+        "accepted_fit": 31.776825437877875
+      }
+    },
+    {
+      "id": "rim:commanding:3",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 122.0,
+      "target": 56.333333333333336,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 28.856036342856875,
+        "accepted_fit": 28.856036342856875
+      }
+    },
+    {
+      "id": "rim:commanding:4",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 128.0,
+      "target": 58.05882352941177,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 27.543351978583647,
+        "accepted_fit": 27.543351978583647
+      }
+    },
+    {
+      "id": "rim:commanding:5",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 134.0,
+      "target": 60.1764705882353,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 27.408164055878718,
+        "accepted_fit": 27.408164055878718
+      }
+    },
+    {
+      "id": "rim:commanding:6",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 140.0,
+      "target": 62.294117647058826,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 27.60680431112695,
+        "accepted_fit": 27.60680431112695
+      }
+    },
+    {
+      "id": "rim:commanding:7",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 146.0,
+      "target": 64.41176470588235,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 27.974526933848537,
+        "accepted_fit": 27.974526933848537
+      }
+    },
+    {
+      "id": "rim:commanding:8",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 152.0,
+      "target": 66.52941176470588,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 28.509840060465745,
+        "accepted_fit": 28.509840060465745
+      }
+    },
+    {
+      "id": "rim:commanding:9",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 158.0,
+      "target": 68.64705882352942,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 29.226065222091698,
+        "accepted_fit": 29.226065222091698
+      }
+    },
+    {
+      "id": "rim:commanding:10",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 164.0,
+      "target": 69.9375,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 30.195708625383592,
+        "accepted_fit": 30.195708625383592
+      }
+    },
+    {
+      "id": "rim:commanding:11",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 170.0,
+      "target": 71.0625,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 31.49026483590375,
+        "accepted_fit": 31.49026483590375
+      }
+    },
+    {
+      "id": "rim:commanding:12",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 176.0,
+      "target": 72.1875,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 33.028786324145045,
+        "accepted_fit": 33.028786324145045
+      }
+    },
+    {
+      "id": "rim:commanding:13",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 182.0,
+      "target": 73.3125,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 34.71533431996301,
+        "accepted_fit": 34.71533431996301
+      }
+    },
+    {
+      "id": "rim:commanding:14",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 188.0,
+      "target": 74.4375,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 36.549071407716255,
+        "accepted_fit": 36.549071407716255
+      }
+    },
+    {
+      "id": "rim:commanding:15",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 194.0,
+      "target": 76.5,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 38.54777714772485,
+        "accepted_fit": 38.54777714772485
+      }
+    },
+    {
+      "id": "rim:commanding:16",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 200.0,
+      "target": 79.5,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 40.73480022776471,
+        "accepted_fit": 40.73480022776471
+      }
+    },
+    {
+      "id": "rim:commanding:17",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 206.0,
+      "target": 82.5,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 43.12059582058739,
+        "accepted_fit": 43.12059582058739
+      }
+    },
+    {
+      "id": "rim:commanding:18",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 212.0,
+      "target": 85.5,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 45.71444348762464,
+        "accepted_fit": 45.71444348762464
+      }
+    },
+    {
+      "id": "rim:commanding:19",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 218.0,
+      "target": 92.53846153846153,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 48.51745602243844,
+        "accepted_fit": 48.51745602243844
+      }
+    },
+    {
+      "id": "rim:commanding:20",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 224.0,
+      "target": 100.38461538461539,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 51.52391084948532,
+        "accepted_fit": 51.52391084948532
+      }
+    },
+    {
+      "id": "rim:commanding:21",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 230.0,
+      "target": 106.36842105263158,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 54.75284395355394,
+        "accepted_fit": 54.75284395355394
+      }
+    },
+    {
+      "id": "rim:commanding:22",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 236.0,
+      "target": 111.42105263157895,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 58.252096897683764,
+        "accepted_fit": 58.252096897683764
+      }
+    },
+    {
+      "id": "rim:commanding:23",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 242.0,
+      "target": 116.47368421052632,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 62.544180985536386,
+        "accepted_fit": 62.544180985536386
+      }
+    },
+    {
+      "id": "rim:commanding:24",
+      "kind": "horizontal_contour_sample",
+      "view": "commanding",
+      "region": "ear",
+      "label": "commanding",
+      "unit": "px",
+      "row": 248.0,
+      "target": 124.625,
+      "weight": 0.22,
+      "measurements": {
+        "initial": 68.73921933350407,
+        "accepted_fit": 68.73921933350407
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "name": "cheek",
+      "initial": 9.23589619941509,
+      "optimized": 9.148540078574822,
+      "unit": "px",
+      "kind": "Recorded mean error"
+    },
+    {
+      "name": "corner",
+      "initial": 9.232469235534868,
+      "optimized": 5.732758810865715,
+      "unit": "px",
+      "kind": "Recorded mean error"
+    },
+    {
+      "name": "crease",
+      "initial": 7.716572842505179,
+      "optimized": 7.716572842505179,
+      "unit": "px",
+      "kind": "Recorded mean error"
+    },
+    {
+      "name": "ear",
+      "initial": 16.223897200811017,
+      "optimized": 16.224533317836034,
+      "unit": "px",
+      "kind": "Recorded mean error"
+    },
+    {
+      "name": "jaw",
+      "initial": 9.754016377805492,
+      "optimized": 8.701236660509915,
+      "unit": "px",
+      "kind": "Recorded mean error"
+    },
+    {
+      "name": "lid",
+      "initial": 7.615635992367479,
+      "optimized": 7.615635992367479,
+      "unit": "px",
+      "kind": "Recorded mean error"
+    },
+    {
+      "name": "mouth",
+      "initial": 9.33783722841484,
+      "optimized": 9.388027776737836,
+      "unit": "px",
+      "kind": "Recorded mean error"
+    },
+    {
+      "name": "nose",
+      "initial": 7.6673044186789285,
+      "optimized": 7.573495696187174,
+      "unit": "px",
+      "kind": "Recorded mean error"
+    },
+    {
+      "name": "rim front",
+      "initial": 1.95361467248326,
+      "optimized": 1.9538012593308443,
+      "unit": "px",
+      "kind": "Recorded mean error"
+    },
+    {
+      "name": "rim right",
+      "initial": 7.639420164667386,
+      "optimized": 7.639031987978242,
+      "unit": "px",
+      "kind": "Recorded mean error"
+    },
+    {
+      "name": "rim side",
+      "initial": 5.243250234936934,
+      "optimized": 5.243248867428395,
+      "unit": "px",
+      "kind": "Recorded mean error"
+    },
+    {
+      "name": "rim commanding",
+      "initial": 38.532718390098786,
+      "optimized": 38.532718390098786,
+      "unit": "px",
+      "kind": "Recorded mean error"
+    },
+    {
+      "name": "front",
+      "initial": 5.650864103283786,
+      "optimized": 5.073947650283047,
+      "unit": "px",
+      "kind": "Derived unweighted landmark mean",
+      "derived": true
+    },
+    {
+      "name": "commanding",
+      "initial": 16.274980610708806,
+      "optimized": 16.43094272201726,
+      "unit": "px",
+      "kind": "Derived unweighted landmark mean",
+      "derived": true
+    },
+    {
+      "name": "side",
+      "initial": 12.949880049792249,
+      "optimized": 11.16800618066224,
+      "unit": "px",
+      "kind": "Derived unweighted landmark mean",
+      "derived": true
+    }
+  ],
+  "history_file": "history.jsonl",
+  "objective": {
+    "id": "orbit-weighted-huber-v1",
+    "direction": "minimize",
+    "unit": "weighted loss",
+    "definition": "Sum of Huber-like losses on sqrt-weighted component residuals, plus quadratic regularization. Threshold 10; no half factor.",
+    "components": [
+      {
+        "id": "landmarks",
+        "unit": "weighted loss"
+      },
+      {
+        "id": "relative_vectors",
+        "unit": "weighted loss"
+      },
+      {
+        "id": "rims",
+        "unit": "weighted loss"
+      },
+      {
+        "id": "regularization",
+        "unit": "weighted loss"
+      }
+    ],
+    "relative_pairs": [
+      {
+        "first": 62,
+        "second": 78,
+        "weight": 0.62
+      },
+      {
+        "first": 62,
+        "second": 66,
+        "weight": 0.45
+      },
+      {
+        "first": 4,
+        "second": 8,
+        "weight": 2.5
+      },
+      {
+        "first": 63,
+        "second": 79,
+        "weight": 0.62
+      },
+      {
+        "first": 63,
+        "second": 67,
+        "weight": 0.45
+      },
+      {
+        "first": 5,
+        "second": 9,
+        "weight": 2.5
+      },
+      {
+        "first": 64,
+        "second": 80,
+        "weight": 0.62
+      },
+      {
+        "first": 64,
+        "second": 68,
+        "weight": 0.45
+      },
+      {
+        "first": 6,
+        "second": 10,
+        "weight": 2.5
+      },
+      {
+        "first": 65,
+        "second": 81,
+        "weight": 0.62
+      },
+      {
+        "first": 65,
+        "second": 69,
+        "weight": 0.45
+      },
+      {
+        "first": 7,
+        "second": 11,
+        "weight": 2.5
+      }
+    ],
+    "penalties": {
+      "mouth-laugh-lines-out": 170.0,
+      "mouth-laugh-lines-in": 170.0,
+      "mouth-lowerlip-middle-up": 170.0,
+      "mouth-lowerlip-middle-down": 170.0,
+      "mouth-scale-vert-incr": 170.0,
+      "mouth-scale-vert-decr": 170.0,
+      "mouth-trans-up": 170.0,
+      "mouth-trans-down": 170.0,
+      "chin-width-incr": 170.0,
+      "chin-width-decr": 170.0,
+      "Jaw_body_width": 170.0,
+      "Mouth_corner_wrap": 170.0,
+      "Mandible_angle_width": 170.0,
+      "Masseter_fullness": 170.0,
+      "Jaw_chin_breadth": 170.0,
+      "Muzzle_width": 170.0,
+      "Lip_span": 170.0,
+      "mouth-scale-depth-incr": 170.0,
+      "mouth-scale-depth-decr": 170.0,
+      "Muzzle_cheek_fold": 170.0,
+      "Muzzle_side_fullness": 170.0,
+      "Lip_lower_roll": 170.0,
+      "Lip_cushion": 170.0,
+      "Lip_corner_lift": 170.0,
+      "Chin_forward": 170.0,
+      "Chin_length": 170.0,
+      "mouth-lowerlip-volume-decr": 170.0,
+      "mouth-lowerlip-volume-incr": 170.0,
+      "chin-prominent-decr": 170.0,
+      "chin-prominent-incr": 170.0
+    },
+    "basis": "Predicted surface during search; evaluated surface for accepted measurement only"
+  },
+  "provenance": {
+    "input_model": {
+      "path": "../Detail Study/Zoth jaw and wrap.blend",
+      "name": "Zoth jaw and wrap.blend",
+      "sha256": "c80c570a64a8e26ae8f3acdac23556a2b6ca9224222bed4cc7477276ac3303df",
+      "bytes": 11139336
+    },
+    "inputs": [
+      {
+        "path": "../Orbit Study/sculpt.json",
+        "name": "sculpt.json",
+        "sha256": "8d0bdd84fe1758d3e3bc6323dd9abca37bf7c9941303270dfdb15562f4226c6f",
+        "bytes": 219
+      },
+      {
+        "path": "../Orbit Study/landmarks.json",
+        "name": "landmarks.json",
+        "sha256": "3e5e5ca947be744195b223f84da8a908a43b63f536ec1059a5f5d925080d9ea1",
+        "bytes": 2710
+      },
+      {
+        "path": "../Orbit Study/rims.json",
+        "name": "rims.json",
+        "sha256": "8e844d732c31f895a652953572e6b6d15bbb1784591b6c7cea664ba25d7be1e7",
+        "bytes": 349
+      },
+      {
+        "path": "../../tools/fit_orbit.py",
+        "name": "fit_orbit.py",
+        "sha256": "30dad04881cc41fc453d9102508fdc237e0ecb04ba3667809635cbabbfc80220",
+        "bytes": 17934
+      },
+      {
+        "path": "../../tools/orbit_evidence.py",
+        "name": "orbit_evidence.py",
+        "sha256": "82f8863a2aef26d7e4ff5922f564db9ead06cd56189502e67989b2783ecc00f7",
+        "bytes": 8243
+      },
+      {
+        "path": "../../tools/experiment.py",
+        "name": "experiment.py",
+        "sha256": "9fdace8254a67ec33966df703abf1decd84e311210a7af5a4093233342deaf9c",
+        "bytes": 3722
+      },
+      {
+        "path": "../../tools/native_controls.py",
+        "name": "native_controls.py",
+        "sha256": "620912745f1f7e8854e57748262be29be19cd48fe00360d9b8d949a10cc2df80",
+        "bytes": 1802
+      },
+      {
+        "path": "../../assets/check_targets.py",
+        "name": "check_targets.py",
+        "sha256": "c1f49bfa80fd1e577c4409859e77920818918516dcf14231b289bebac81a7643",
+        "bytes": 2905
+      },
+      {
+        "path": "../Detail Study/controls.py",
+        "name": "controls.py",
+        "sha256": "4fdd7d286497cd579f31013436841bf353550f958bba88a27efd9bff821346c8",
+        "bytes": 2370
+      },
+      {
+        "path": "../Jaw Wrap Fit/landmarks.json",
+        "name": "landmarks.json",
+        "sha256": "2b25af34649b5b075a910ff11ac2bf22ea7229cb46326060fda9b4af6532b745",
+        "bytes": 1079
+      }
+    ],
+    "references": {
+      "front": {
+        "name": "Reference - front.png",
+        "sha256": "f913f8d255a638b5b42471cc23bcc23b953a5bb826c9e1b533f6ca5c8530b609",
+        "bytes": 252423
+      },
+      "commanding": {
+        "name": "Commanding crop.png",
+        "sha256": "3aa6399f5bcda1fd5194e54330817929c65056cb703e8f8886a198902a331f64",
+        "bytes": 347511
+      },
+      "side": {
+        "name": "Reference - side.png",
+        "sha256": "b66cdf42f1d7fa0bc91166dda50680b22ead6e9ce9ac48694c967ed59a31d302",
+        "bytes": 265653
+      }
+    },
+    "blender_version": "5.3.0",
+    "cameras": {
+      "front": {
+        "matrix_world": [
+          [
+            0.9986130595207214,
+            0.004387236200273037,
+            -0.05246641859412193,
+            -0.7225074172019958
+          ],
+          [
+            -0.05264952778816223,
+            0.08321352303028107,
+            -0.9951399564743042,
+            -14.032291412353516
+          ],
+          [
+            1.3679564148105783e-09,
+            0.996522068977356,
+            0.08332909643650055,
+            3.2502145767211914
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection": "ORTHO",
+        "ortho_scale": 5.2060465812683105,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "commanding": {
+        "matrix_world": [
+          [
+            0.825232744216919,
+            0.062031105160713196,
+            -0.5613760352134705,
+            -7.892599105834961
+          ],
+          [
+            -0.564792811870575,
+            0.09063515067100525,
+            -0.8202404379844666,
+            -11.5424165725708
+          ],
+          [
+            -1.978719410544727e-08,
+            0.9939504265785217,
+            0.10982981324195862,
+            3.8230581283569336
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection": "ORTHO",
+        "ortho_scale": 3.730428457260132,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "side": {
+        "matrix_world": [
+          [
+            0.2419217824935913,
+            0.1271612048149109,
+            -0.9619271755218506,
+            -13.465635299682617
+          ],
+          [
+            -0.9702957272529602,
+            0.03170476481318474,
+            -0.23983527719974518,
+            -3.460782289505005
+          ],
+          [
+            -6.926103424120811e-08,
+            0.991375207901001,
+            0.13105405867099762,
+            3.9189791679382324
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection": "ORTHO",
+        "ortho_scale": 4.890874862670898,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      }
+    },
+    "render": {
+      "resolution": [
+        501,
+        585
+      ],
+      "percentage": 200,
+      "pixel_aspect": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "configuration": {
+    "mode": "jaw",
+    "outer_iterations": 5,
+    "inner_sweeps": 70,
+    "render_subdivision": 2
+  },
+  "fixed_shape_keys": {
+    "$md-$as-$ma-$yn": 0.1601807028055191,
+    "$md-$as-$ma-old": 0.166585311293602,
+    "$md-$ca-$ma-$yn": 0.1601807028055191,
+    "$md-$ca-$ma-old": 0.166585311293602,
+    "$md-$af-$ma-$yn": 0.1601807028055191,
+    "$md-$af-$ma-old": 0.166585311293602,
+    "$md-universal-$ma-$yn-max$mu-$av$wg": 0.2985685467720032,
+    "$md-universal-$ma-$yn-max$mu-max$wg": 0.17731373012065887,
+    "$md-universal-$ma-old-max$mu-$av$wg": 0.3105064034461975,
+    "$md-universal-$ma-old-max$mu-max$wg": 0.18440338969230652,
+    "$md-$ma-$yn-max$mu-$av$wg-$id$pr": 0.05269734933972359,
+    "$md-$ma-$yn-max$mu-max$wg-$id$pr": 0.03129587322473526,
+    "$md-$ma-old-max$mu-$av$wg-$id$pr": 0.05480438098311424,
+    "$md-$ma-old-max$mu-max$wg-$id$pr": 0.03254719823598862,
+    "head-square": 0.5,
+    "head-round": 0.6499999761581421,
+    "head-scale-horiz-incr": 0.550000011920929,
+    "head-scale-vert-decr": 0.15000000596046448,
+    "head-scale-depth-decr": 0.3400000035762787,
+    "chin-bones-incr": 1.0,
+    "chin-prognathism-incr": 0.8374450206756592,
+    "chin-jaw-drop-decr": 0.019999999552965164,
+    "l-cheek-bones-incr": 1.0,
+    "r-cheek-bones-incr": 1.0,
+    "l-cheek-volume-decr": 0.3266649544239044,
+    "r-cheek-volume-decr": 0.3266649544239044,
+    "l-cheek-inner-decr": 0.7028663754463196,
+    "r-cheek-inner-decr": 0.7028663754463196,
+    "l-cheek-trans-up": 0.8130605220794678,
+    "r-cheek-trans-up": 0.8130605220794678,
+    "l-ear-shape-pointed": 1.0,
+    "r-ear-shape-pointed": 1.0,
+    "l-ear-scale-incr": 1.0,
+    "r-ear-scale-incr": 1.0,
+    "l-ear-flap-incr": 0.408553808927536,
+    "r-ear-flap-incr": 0.408553808927536,
+    "l-ear-rot-backward": 0.8001621961593628,
+    "r-ear-rot-backward": 0.8001621961593628,
+    "l-ear-trans-up": 0.41301611065864563,
+    "r-ear-trans-up": 0.41301611065864563,
+    "l-ear-trans-backward": 0.5805325508117676,
+    "r-ear-trans-backward": 0.5805325508117676,
+    "l-ear-wing-incr": 0.10360420495271683,
+    "r-ear-wing-incr": 0.10360420495271683,
+    "l-ear-scale-depth-incr": 0.34200000762939453,
+    "r-ear-scale-depth-incr": 0.34200000762939453,
+    "eyebrows-trans-forward": 0.0,
+    "eyebrows-trans-down": 0.6485230922698975,
+    "eyebrows-angle-down": 1.0,
+    "l-eye-corner1-up": 1.0,
+    "r-eye-corner1-up": 1.0,
+    "l-eye-corner2-down": 0.0,
+    "r-eye-corner2-down": 0.0,
+    "l-eye-trans-out": 0.20000000298023224,
+    "r-eye-trans-out": 0.20000000298023224,
+    "l-eye-height1-decr": 0.2783253490924835,
+    "r-eye-height1-decr": 0.2783253490924835,
+    "l-eye-height2-decr": 0.4287552237510681,
+    "r-eye-height2-decr": 0.4287552237510681,
+    "l-eye-bag-incr": 0.0,
+    "r-eye-bag-incr": 0.0,
+    "nose-scale-horiz-incr": 0.6849901080131531,
+    "nose-width1-incr": 0.5,
+    "nose-width2-incr": 0.550000011920929,
+    "nose-point-width-incr": 0.0,
+    "nose-flaring-incr": 0.8164744973182678,
+    "nose-scale-vert-decr": 0.41999998688697815,
+    "nose-trans-up": 0.3411419093608856,
+    "nose-point-down": 0.17847265303134918,
+    "nose-nostrils-angle-up": 1.0,
+    "nose-scale-depth-incr": 0.0,
+    "nose-curve-convex": 0.7240853905677795,
+    "nose-nostrils-width-incr": 0.0,
+    "mouth-trans-forward": 0.23593774437904358,
+    "mouth-scale-horiz-incr": 0.6899999976158142,
+    "mouth-angles-down": 0.5322545766830444,
+    "mouth-lowerlip-height-decr": 0.36468505859375,
+    "mouth-upperlip-volume-incr": 0.0,
+    "neck-scale-horiz-incr": 0.949999988079071,
+    "neck-scale-depth-incr": 0.8199999928474426,
+    "neck-scale-vert-decr": 0.3799999952316284,
+    "Expression african eyebrows-left-down": 0.2800000011920929,
+    "Expression asian eyebrows-left-down": 0.2800000011920929,
+    "Expression caucasian eyebrows-left-down": 0.2800000011920929,
+    "Expression african eyebrows-right-down": 0.2800000011920929,
+    "Expression asian eyebrows-right-down": 0.2800000011920929,
+    "Expression caucasian eyebrows-right-down": 0.2800000011920929,
+    "Expression african mouth-compression": 0.08666666597127914,
+    "Expression asian mouth-compression": 0.08666666597127914,
+    "Expression caucasian mouth-compression": 0.08666666597127914,
+    "Expression african mouth-depression": 0.08666666597127914,
+    "Expression asian mouth-depression": 0.08666666597127914,
+    "Expression caucasian mouth-depression": 0.08666666597127914,
+    "Expression african eyebrows-left-extern-up": 0.1066666692495346,
+    "Expression asian eyebrows-left-extern-up": 0.1066666692495346,
+    "Expression caucasian eyebrows-left-extern-up": 0.1066666692495346,
+    "Expression african eyebrows-right-extern-up": 0.1066666692495346,
+    "Expression asian eyebrows-right-extern-up": 0.1066666692495346,
+    "Expression caucasian eyebrows-right-extern-up": 0.1066666692495346,
+    "titleknown_catgirl_ears": 0.0820000022649765,
+    "elvs_piggy_nose1": 0.02500000037252903,
+    "elvs_high_chubby_cheekbones_1": 0.20999999344348907,
+    "elvs_sunken_cheeks_1": 0.7300000190734863,
+    "elvs_jowls_1": 0.1599999964237213,
+    "mindfront_ear_details": 0.9775000214576721,
+    "jujube_ear_canal": 0.6100000143051147,
+    "elvs_flap_ears_3": 0.0,
+    "habanero_nostril_alar_rounding": 0.8100000023841858,
+    "jujube_nostril_deepen": 0.7200000286102295,
+    "jujube_nostril_rim_sharp": 0.550000011920929,
+    "mindfront_nose_alar_crease": 0.9800000190734863,
+    "elvs_bulbous_nose_1": 0.2199999988079071,
+    "elvs_nose_widening_1": 0.4000000059604645,
+    "jujube_nasolabial_angle_crease": 0.699999988079071,
+    "culturalibre_faun_face": 0.041999999433755875,
+    "jujube_nostril_bean_shape": 0.5,
+    "mindfront_nose_hole_up": 0.33000001311302185,
+    "Mandible_rear_reach": 1.0,
+    "Mandible_angle_drop": 0.04971485212445259,
+    "Mandible_lower_edge": 0.7121961712837219,
+    "Brow_ridge_projection": 0.14828114211559296,
+    "Brow_upper_fullness": 0.0,
+    "Brow_outer_sweep": 1.0,
+    "Brow_inner_press": 1.0,
+    "Brow_center_furrow": 0.2817729413509369,
+    "Zoth lip corner clearance": 0.07800000160932541,
+    "Nose_bridge_breadth": 0.23577558994293213,
+    "Nose_tip_projection": 0.9100654721260071,
+    "Nose_tip_lift": 1.0,
+    "Nose_wing_flare": 0.07637763768434525,
+    "Muzzle_projection": 0.41318443417549133,
+    "nose-scale-depth-decr": 0.5554782748222351,
+    "nose-trans-down": 0.0,
+    "nose-curve-concave": 0.0,
+    "nose-greek-decr": 0.0,
+    "nose-greek-incr": 0.1520303189754486,
+    "nose-hump-decr": 0.0,
+    "nose-hump-incr": 0.0,
+    "nose-point-up": 0.0,
+    "nose-point-width-decr": 1.0,
+    "nose-base-down": 0.0,
+    "nose-base-up": 0.07918823510408401,
+    "nose-septumangle-decr": 1.0,
+    "nose-septumangle-incr": 0.0,
+    "nose-nostrils-angle-down": 0.0,
+    "nose-nostrils-width-decr": 1.0,
+    "mouth-trans-backward": 0.0,
+    "mouth-upperlip-height-decr": 0.5571812391281128,
+    "mouth-upperlip-height-incr": 0.0,
+    "mouth-lowerlip-height-incr": 0.0,
+    "mouth-upperlip-volume-decr": 0.18628501892089844,
+    "mouth-angles-up": 0.0,
+    "chin-height-decr": 0.04149891808629036,
+    "chin-height-incr": 0.0,
+    "chin-prognathism-decr": 0.0,
+    "forehead-trans-backward": 0.04654724523425102,
+    "forehead-trans-forward": 0.0,
+    "forehead-nubian-decr": 0.0,
+    "forehead-nubian-incr": 0.0,
+    "eyebrows-trans-backward": 0.0,
+    "l-eye-push1-in": 0.0,
+    "r-eye-push1-in": 0.0,
+    "l-eye-push1-out": 0.3208351731300354,
+    "r-eye-push1-out": 0.3208351731300354,
+    "l-eye-push2-in": 0.002416110597550869,
+    "r-eye-push2-in": 0.002416110597550869,
+    "l-eye-push2-out": 0.0,
+    "r-eye-push2-out": 0.0,
+    "Chin_taper": 0.0015558586455881596,
+    "Helix_inset": 0.7087341547012329,
+    "Helix_lower": 0.23399336636066437,
+    "Helix_sweep": 0.9198454022407532,
+    "Lip_seam_compression": 0.937000036239624,
+    "Lip_upper_roll": 0.1679999977350235,
+    "Ear_apex": 0.38549426198005676,
+    "Ear_rim_turn": 1.0,
+    "Ear_root_pitch": 0.04587353393435478,
+    "Jaw_body_slope": 0.6513635516166687,
+    "Jaw_chin_shelf": 0.6519472002983093,
+    "Lip_border": 0.645758330821991,
+    "Lip_bow": 0.8133392333984375,
+    "Lip_corner_press": 0.996999979019165,
+    "Rounded vault": 0.949999988079071,
+    "Zoth tusk support": 0.4300000071525574,
+    "Crease_brow_arc": 0.3551706373691559,
+    "Crease_glabella": 0.7966758608818054,
+    "Crease_outer_eye": 0.6391016244888306,
+    "Lid_lower_roll": 0.0,
+    "Lid_outer_tilt": 1.0,
+    "Lid_upper_reveal": 0.566047191619873,
+    "Malar_crest": 0.0,
+    "Malar_hollow": 1.0,
+    "Malar_tear_trough": 0.819041907787323,
+    "l-ear-lobe-decr": 0.0,
+    "r-ear-lobe-decr": 0.0,
+    "l-ear-lobe-incr": 0.39217033982276917,
+    "r-ear-lobe-incr": 0.39217033982276917,
+    "l-ear-scale-vert-decr": 0.0,
+    "r-ear-scale-vert-decr": 0.0,
+    "l-ear-scale-vert-incr": 0.1788758635520935,
+    "r-ear-scale-vert-incr": 0.1788758635520935,
+    "l-ear-wing-decr": 0.0,
+    "r-ear-wing-decr": 0.0,
+    "l-ear-rot-forward": 0.0,
+    "r-ear-rot-forward": 0.0,
+    "l-ear-trans-forward": 0.0,
+    "r-ear-trans-forward": 0.0,
+    "l-ear-trans-down": 0.0,
+    "r-ear-trans-down": 0.0,
+    "l-eye-height3-decr": 0.04200395569205284,
+    "r-eye-height3-decr": 0.04200395569205284,
+    "l-eye-height3-incr": 0.0,
+    "r-eye-height3-incr": 0.0,
+    "l-eye-eyefold-down": 0.0,
+    "r-eye-eyefold-down": 0.0,
+    "l-eye-eyefold-up": 0.08716288208961487,
+    "r-eye-eyefold-up": 0.08716288208961487,
+    "l-eye-eyefold-angle-down": 0.13583600521087646,
+    "r-eye-eyefold-angle-down": 0.13583600521087646,
+    "l-eye-eyefold-angle-up": 0.0,
+    "r-eye-eyefold-angle-up": 0.0,
+    "l-eye-eyefold-concave": 0.0484745055437088,
+    "r-eye-eyefold-concave": 0.0484745055437088,
+    "l-eye-eyefold-convex": 0.0,
+    "r-eye-eyefold-convex": 0.0,
+    "l-eye-bag-height-decr": 0.5496262311935425,
+    "r-eye-bag-height-decr": 0.5496262311935425,
+    "l-eye-bag-height-incr": 0.0,
+    "r-eye-bag-height-incr": 0.0,
+    "l-eye-bag-in": 0.0,
+    "r-eye-bag-in": 0.0,
+    "l-eye-bag-out": 0.6114577054977417,
+    "r-eye-bag-out": 0.6114577054977417,
+    "l-eye-corner1-down": 0.0,
+    "r-eye-corner1-down": 0.0,
+    "l-eye-corner2-up": 0.2014661431312561,
+    "r-eye-corner2-up": 0.2014661431312561,
+    "l-eye-height1-incr": 0.0,
+    "r-eye-height1-incr": 0.0,
+    "l-eye-height2-incr": 0.0,
+    "r-eye-height2-incr": 0.0,
+    "eyebrows-angle-up": 0.0,
+    "eyebrows-trans-up": 0.0,
+    "l-cheek-inner-incr": 0.0,
+    "r-cheek-inner-incr": 0.0,
+    "l-cheek-volume-incr": 0.0,
+    "r-cheek-volume-incr": 0.0,
+    "l-cheek-trans-down": 0.0,
+    "r-cheek-trans-down": 0.0,
+    "l-cheek-bones-decr": 0.0,
+    "r-cheek-bones-decr": 0.0,
+    "nose-width3-decr": 0.07754672318696976,
+    "nose-width3-incr": 0.0,
+    "nose-volume-decr": 0.14128421247005463,
+    "nose-volume-incr": 0.0,
+    "nose-trans-backward": 0.4662664830684662,
+    "nose-trans-forward": 0.0,
+    "nose-flaring-decr": 0.0,
+    "nose-scale-horiz-decr": 0.0,
+    "mindfront_ear_in": 0.0,
+    "rehmanpolanski_ear_flatten": 0.1662931740283966,
+    "elvs_ear_flap_bottom_out": 0.0,
+    "elvs_chipmunk_cheeks_low_1": 0.10505935549736023
+  },
+  "summary": {
+    "Initial objective": 35407.15579929641,
+    "Numerical best (predicted)": 33173.88503463866,
+    "Final solver objective (predicted)": 33173.88503463866,
+    "Accepted objective (predicted)": 33173.88503463866,
+    "Accepted objective (evaluated mesh)": 33173.8840828682,
+    "Evaluations": 147,
+    "Termination": "Completed five outer iterations and recovery",
+    "Recorded phase (s)": 5.454504699999234
+  },
+  "started_at": "2026-12-28T00:07:27.814704+00:00",
+  "notes": [
+    "Validation covers new control-mesh crossings and normal reversals relative to the input; full printability not established.",
+    "Initial model artifact is the input blend; extended-wrap mode changes an interface bound but not starting geometry.",
+    "Saved skin fit can include attachments in their prior positions; no final model is claimed.",
+    "Prepared input is identified; the preceding study's accepted model is not independently asserted as a parent state."
+  ]
+}

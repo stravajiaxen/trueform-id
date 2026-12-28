@@ -1,0 +1,9 @@
+{
+  "name": "04-regional-balance",
+  "camera_weights": {
+    "front": 1,
+    "side": 1,
+    "commanding": 0.5
+  },
+  "region_balance": true
+}

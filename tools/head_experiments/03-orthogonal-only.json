@@ -1,0 +1,8 @@
+{
+  "name": "03-orthogonal-only",
+  "camera_weights": {
+    "front": 1,
+    "side": 1,
+    "commanding": 0
+  }
+}

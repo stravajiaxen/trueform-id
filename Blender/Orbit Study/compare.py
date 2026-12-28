@@ -1,16 +1,28 @@
 """Compare the two finished studies on the same calibrated camera grid."""
 from pathlib import Path
-import json
-data=json.loads((Path(__file__).parent/"results.json").read_text())
-from PIL import Image,ImageDraw,ImageFont
+import json,sys
+extended="--extended-wrap" in sys.argv
+jaw="--jaw" in sys.argv or extended
+detail="--detail" in sys.argv or jaw
 out=Path(__file__).resolve().parent
+if detail:
+    out=out.parent/("Extended Wrap Fit" if extended else "Jaw Wrap Fit" if jaw else "Detail Study")
+data=json.loads((out/"results.json").read_text())
+from PIL import Image,ImageDraw,ImageFont
 ref=out.parent/"Commanding Alignment"
-prev=out.parent/"Beard Study"
+prev=out.parent/("Jaw Wrap Fit" if extended else "Detail Study" if jaw else "Orbit Study" if detail else "Beard Study")
 def sheet(name,width,height,rows):
     bg="#182029"
     canvas=Image.new("RGB",(3*(width+12)+12,62+len(rows)*(height+42)),bg)
     draw=ImageDraw.Draw(canvas)
-    for i,label in enumerate(["Reference","Previous fit","Orbital and ear fit"]):
+    labels=["Reference","Previous fit","Orbital and ear fit"]
+    if detail:
+        labels[1:]=["Orbital fit","Detail fit"]
+    if jaw:
+        labels[1:]=["Detail fit","Jaw and mouth fit"]
+    if extended:
+        labels[1:]=["Previous jaw fit","Extended wrap"]
+    for i,label in enumerate(labels):
         x=12+(width+12)*i
         draw.text((x+2,10),label,font=ImageFont.truetype("segoeui.ttf",22),fill="#81efdb" if i==2 else "white")
         for j,(title,v,box) in enumerate(rows):
@@ -51,3 +63,13 @@ sheet("Ears",420,420,[
     ("Commanding   /   gold reference, mint model","commanding",(0,76,220,296)),
     ("Front","front",(40,102,232,294)),
     ("Profile","side",(54,92,262,300))])
+if detail:
+    sheet("Muzzle",540,315,[
+        ("Commanding","commanding",(223,236,475,383)),
+        ("Front","front",(129,218,381,365)),
+        ("Profile","side",(193,215,445,362))])
+if jaw:
+    sheet("Jaw",630,342,[
+        ("Commanding","commanding",(110,255,460,445)),
+        ("Front","front",(75,230,425,420)),
+        ("Profile","side",(103,230,453,420))])

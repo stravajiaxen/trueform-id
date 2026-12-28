@@ -1,0 +1,8 @@
+{
+  "name": "02-orthogonal-emphasis",
+  "camera_weights": {
+    "front": 1,
+    "side": 1,
+    "commanding": 0.5
+  }
+}
