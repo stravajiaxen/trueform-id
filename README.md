@@ -272,14 +272,9 @@ measured and rendered. The objective balances per-view mean squared crown,
 lid and ear-tip residuals with a small regularization term. Crown observations
 are image-column upper silhouette samples rather than fixed mesh landmarks.
 
-Run from the root, choosing a new, unused output folder:
-
-```powershell
-$native = "$env:APPDATA\Blender Foundation\Blender\5.3\extensions\blender_org\mpfb\data\targets"
-blender -b "Blender/Head Review 03 - Orthogonal Only/Zoth review head.blend" --python-exit-code 1 -P tools/fit_head_anatomy.py -- "Blender/Head Review 07 - Anatomy Refinement" $native
-blender -b "Blender/Head Review 07 - Anatomy Refinement/Zoth anatomy fit.blend" --python-exit-code 1 -P tools/finalize_head_experiment.py -- "Blender/Head Review 07 - Anatomy Refinement"
-blender -b --python-exit-code 1 -P tools/render_experiment.py -- "Blender/Head Review 07 - Anatomy Refinement" --preview final_model
-```
+Follow the [Study 07 handoff](inspector/STUDY_07_HANDOFF.md) for verified
+Blender and MPFB versions, required inputs, and commands to rebuild the
+geometry, check projections, and render the review views.
 
 The fit saves experimental MakeHuman-format target deltas in the study's
 experimental_targets directory. These are generated on the fitted MPFB mesh,
