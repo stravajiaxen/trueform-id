@@ -3,11 +3,15 @@
 !/.gitignore
 !/README.md
 !/PROJECT_DIRECTION.md
+!/LICENSE
+!/LICENSING.md
+!/THIRD_PARTY_NOTICES.md
 !/tools/
 !/Blender/
 Blender/**
 !Blender/*/
 !Blender/*.py
+!Blender/ZOTH_ASSET_RIGHTS.md
 !Blender/*/*.py
 !Blender/*/*.cmd
 !Blender/*/*.md
@@ -25,6 +29,7 @@ Blender/**
 
 !/assets/
 assets/*
+!assets/README.md
 !assets/mandible/
 assets/mandible/*
 !assets/mandible/*.py
@@ -96,3 +101,7 @@ inspector/__pycache__/
 !Blender/Head Review 0*/history.jsonl
 !Blender/Workflow Pilot/history.jsonl
 !Blender/Workflow Pilot/*.png
+
+# Local consolidation reruns, not public study examples.
+Blender/_verification-*/
+!/BACKLOG.md

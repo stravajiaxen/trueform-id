@@ -10,7 +10,8 @@ from pathlib import Path
 import bpy
 
 root=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(root))
+sys.path[:0]=[str(root),str(root/'tools')]
+from parameters import ShapeKeyBindings
 from inspector.manifest import publish, validate
 
 args=sys.argv[sys.argv.index('--')+1:]
@@ -41,14 +42,7 @@ for sid in dict.fromkeys(manifest['state_roles'].get(role,role) for role in role
     # Current orbital adapter supplies shape-key bindings; later model families
     # can provide their own verification without changing the manifest format.
     keys=scene.objects['Zoth MPFB'].data.shape_keys.key_blocks
-    for p in manifest['parameters']:
-        value=state['parameters'][p['id']]
-        for sign,names in p['bindings'].items():
-            expected=max(0.,value if sign=='positive' else -value)
-            for name in names:
-                assert abs(keys[name].value-expected)<1e-5,(sid,name)
-    for name,value in manifest.get('fixed_shape_keys',{}).items():
-        assert abs(keys[name].value-value)<1e-5,(sid,name)
+    ShapeKeyBindings(manifest['parameters'],keys).verify(state['parameters'],manifest.get('fixed_shape_keys',{}))
     scene.render.use_persistent_data=True
     renders=state.setdefault('renders',{})
     for view in manifest['references']:

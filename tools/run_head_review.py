@@ -14,7 +14,7 @@ from experiment import fingerprint
 blender=Path(os.environ.get('ZOTH_BLENDER') or shutil.which('blender') or r'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe')
 artifact=root/'Blender'; source=artifact/'Extended Wrap Fit'/'Zoth extended wrap.blend'
 names=['Control','Orthogonal Emphasis','Orthogonal Only','Regional Balance','Component Balance','Reduced Regularization']
-configs=sorted((root/'tools/head_experiments').glob('*.json'))
+configs=[p for p in sorted((root/'tools/head_experiments').glob('*.json')) if p.name[:2] in {f'{i:02d}' for i in range(1,7)}]
 assert len(configs)==len(names)
 
 def step(folder,name,args,threads):

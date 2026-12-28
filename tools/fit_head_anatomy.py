@@ -13,10 +13,17 @@ import numpy as np
 root=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(root),str(root/'assets'),str(root/'tools')]
 from experiment import Recorder, fingerprint, relative_artifact
+from parameters import ShapeKeyBindings
+from observations import contour_observation, region_view_components, validate_weights, error
 from inspector.manifest import publish
 from check_targets import crossings, normals
 
-folder,native=map(Path,sys.argv[sys.argv.index('--')+1:])
+args=sys.argv[sys.argv.index('--')+1:]
+folder,native=map(Path,args[:2])
+config_path=Path(args[2]).resolve() if len(args)>2 else root/'tools/head_experiments/07-anatomy.json'
+config=json.loads(config_path.read_text(encoding='utf-8-sig'))
+policy={k:config[k] for k in ('camera_weights','region_weights','regularization')}
+validate_weights(policy)
 folder=folder.resolve();folder.mkdir(exist_ok=False)
 source=Path(bpy.data.filepath)
 old=json.loads((source.parent/'inspector.json').read_text())
@@ -93,12 +100,12 @@ params=[
  ('Ear_tip_outward',0,1,0,['Ear_tip_outward'],[]),
  ('Ear_tip_vertical',-.8,.8,0,['Ear_tip_raise'],['Ear_tip_lower'])]
 ids=[p[0] for p in params];start=np.array([p[3] for p in params]);bounds=np.array([[p[1],p[2]] for p in params])
-bound_keys={n for p in params for n in p[4]+p[5]}
+definitions=[dict(id=p[0],name=p[0],active=True,unit='shape key weight',lower=p[1],upper=p[2],initial=p[3],bindings={'positive':p[4],'negative':p[5]},relationship='signed_exclusive' if p[5] else 'direct') for p in params]
+bindings=ShapeKeyBindings(definitions,keys)
+bound_keys=bindings.names
 fixed={k.name:float(k.value) for k in keys if k.name!='Basis' and k.name not in bound_keys}
 def apply(a):
-    for p,v in zip(params,a):
-        for n in p[4]:keys[n].value=max(0,float(v))
-        for n in p[5]:keys[n].value=max(0,-float(v))
+    bindings.apply(a)
     bpy.context.view_layer.update()
 # Evaluate eye perimeter translation per shape key, using actual subdivided skin.
 # Drivers follow the centroid of each lid aperture for all relevant keys.
@@ -135,18 +142,16 @@ bpy.context.view_layer.update()
 assert np.max(np.abs(evaluated()-base_eval))<1e-6
 # Crown samples are measured from the first warm skin pixel in each reference
 # column (RGB R-B>15 and R-G>6), verified on central skull only.
-xs=[170,190,210,230,250,270,290,310,330]
-crown={'front':[93,76,64,57,55,58,65,78,97],
-       'side':[72,64,59,57,58,62,69,80,95],
-       'commanding':[31,16,10,7,3,5,8,15,26]}
+xs=config['crown_sample_x'];crown=config['crown_target_y']
+assert set(crown)==set(views)==set(policy['camera_weights']) and all(len(crown[v])==len(xs) for v in views)
 observations=[dict(o,measurements={}) for o in old['observations'] if o['kind']=='image_landmark']
 for o in observations:
     o['weight']=0
-    if o['view']!='commanding' and (o['region']=='lid' or (o['region']=='ear' and o['label'].startswith('Tip'))):
+    if policy['camera_weights'][o['view']]>0 and (o['region']=='lid' or (o['region']=='ear' and o['label'].startswith('Tip'))):
         o['weight']=1
 for v in views:
     for x,t in zip(xs,crown[v]):
-        observations.append(dict(id=f'crown:{v}:{x}',kind='crown_silhouette_sample',label=f'Crown silhouette at x={x}',region='crown',view=v,unit='px',target=t,sample_x=x,weight=0 if v=='commanding' else 1,measurements={}))
+        observations.append(contour_observation(f'crown:{v}:{x}','crown',v,f'Crown silhouette at x={x}',x,t,int(policy['camera_weights'][v]>0),{},axis='y'))
 # A narrow-strip upper contour of the evaluated skull; no ear or beard points.
 def measurements(p):
     result={}
@@ -163,20 +168,11 @@ def measurements(p):
                 q=float(column.min())
             result[o['id']]=q
     return result
-policy={'camera_weights':{'front':1,'side':1,'commanding':0},'region_weights':{'crown':1,'lid':1,'ear':1},'regularization':.3}
 def components(m,a):
-    comp={}
-    for region,w in policy['region_weights'].items():
-        loss=[]
-        for v in views:
-            view_weight=policy['camera_weights'][v]
-            if not view_weight:continue
-            errors=[float(np.sum((np.asarray(m[o['id']])-np.asarray(o['target']))**2)) for o in observations if o['region']==region and o['view']==v and o['weight']]
-            loss.append((view_weight,float(np.mean(errors))))
-        comp[region]=w*sum(weight*value for weight,value in loss)/sum(weight for weight,value in loss)
+    comp=region_view_components(observations,m,policy)
     comp['regularization']=policy['regularization']*float(np.sum((a-start)**2))
     return comp
-rec=Recorder(folder,ids)
+rec=Recorder(folder,ids,comparison_source='evaluated_surface')
 def score(a,phase,iteration=None):
     apply(a);p=evaluated();m=measurements(p);c=components(m,a)
     return rec.score(a,sum(c.values()),c,phase,iteration=iteration,source='evaluated_surface'),m
@@ -203,7 +199,7 @@ for step in [.25,.125,.0625,.03125]:
                 b=a.copy();b[i]=np.clip(b[i]+step*direction,*bounds[i])
                 if np.array_equal(a,b):continue
                 row,m=score(b,'candidate')
-                if row['value']<numerical['value']:numerical,numerical_m=row,m
+                if rec.best is row:numerical,numerical_m=row,m
                 if row['value']<best['value']-1e-6:trials.append((row['value'],b,row,m))
             for _,b,row,m in sorted(trials,key=lambda t:t[0]):
                 ok,ck=validate(b,row)
@@ -239,9 +235,10 @@ metrics=[]
 for region in ['crown','lid','ear']:
     for v in views:
         selected=[o for o in observations if o['region']==region and o['view']==v and (region!='ear' or o['label'].startswith('Tip'))]
-        def err(m):return float(np.mean([np.linalg.norm(np.asarray(m[o['id']])-np.asarray(o['target'])) for o in selected]))
+        def err(m):return float(np.mean([error(o,m[o['id']]) for o in selected]))
         metrics.append(dict(name=f'{region} / {v}',initial=err(mi),optimized=err(best_m),unit='px',kind='Mean absolute point/contour error'))
-manifest=dict(schema_version=2,name=folder.name,description='Focused crown, eye socket and ear-tip refinement from Orthogonal Only',status='Evaluated anatomy fit; cage and eye coupling passed',algorithm='Bounded coordinate search on evaluated mesh',references=old['references'],landmark_grid=[501,585],states=states,state_roles=roles,default_state='accepted_fit',parameters=[dict(id=p[0],name=p[0],active=True,unit='shape key weight',lower=p[1],upper=p[2],initial=p[3],optimized=float(a[i]),bindings={'positive':p[4],'negative':p[5]},relationship='signed' if p[5] else 'direct') for i,p in enumerate(params)],fixed_shape_keys=fixed,observations=observations,metrics=metrics,history_file='history.jsonl',objective=dict(id='anatomy-orthogonal-v1',direction='minimize',unit='mean squared px loss',definition='Equal per-view regional mean squared point or crown silhouette errors, plus small parameter regularization. Commanding held out.',components=[dict(id=k,unit='squared px loss') for k in initial['components']]),provenance=dict(old['provenance'],input_model=dict(path=relative_artifact(folder,source),**fingerprint(source)),inputs=[dict(path=relative_artifact(folder,p),**fingerprint(p)) for p in [Path(__file__),*native_files,*target_dir.glob('*.target')]]),configuration=dict(objective_policy=policy,crown_sample_x=xs,render_subdivision=sub.render_levels),summary={'Initial objective':initial['value'],'Accepted objective':best['value'],'Evaluations':rec.evaluations,'Eye coupling':'Passed','Cage validation':'Passed'},started_at=rec.started_at,notes=['The crown contour is an upper envelope of evaluated skull vertices within a 5 px strip; extracted reference samples are color-thresholded and not anatomical correspondences.','The front and profile cameras are weighted equally; commanding is validation only.','Other existing shape keys frozen. Crown movement can affect facial geometry via stock targets; ears and socket use localized symmetric fitted-dependent fields.','Eye drivers preserve the baseline center-to-lid-centroid offset, not a certification of absolute anatomical placement.','Experimental target files use standard MPFB coordinates but were generated on this fitted character, not yet validated on other morph combinations.'])
+for p,v in zip(definitions,a):p['optimized']=float(v)
+manifest=dict(schema_version=2,name=folder.name,description='Focused crown, eye socket and ear-tip refinement from Orthogonal Only',status='Evaluated anatomy fit; cage and eye coupling passed',algorithm='Bounded coordinate search on evaluated mesh',references=old['references'],landmark_grid=[501,585],states=states,state_roles=roles,default_state='accepted_fit',parameters=definitions,fixed_shape_keys=fixed,observations=observations,metrics=metrics,history_file='history.jsonl',objective=dict(id='anatomy-orthogonal-v1',direction='minimize',unit='mean squared px loss',definition='Weighted per-view regional mean squared point or crown silhouette errors, plus parameter regularization. Zero-weight views are validation only.',components=[dict(id=k,unit='squared px loss') for k in initial['components']]),provenance=dict(old['provenance'],input_model=dict(path=relative_artifact(folder,source),**fingerprint(source)),inputs=[dict(path=relative_artifact(folder,p),**fingerprint(p)) for p in [Path(__file__),config_path,Path(__file__).with_name('parameters.py'),Path(__file__).with_name('observations.py'),Path(__file__).with_name('experiment.py'),*native_files,*target_dir.glob('*.target')]]),configuration=dict(objective_policy=policy,crown_sample_x=xs,crown_target_y=crown,render_subdivision=sub.render_levels),summary={'Initial objective':initial['value'],'Accepted objective':best['value'],'Evaluations':rec.evaluations,'Eye coupling':'Passed','Cage validation':'Passed'},started_at=rec.started_at,notes=['The crown contour is an upper envelope of evaluated skull vertices within a 5 px strip; extracted reference samples are color-thresholded and not anatomical correspondences.','Camera weights are '+str(policy['camera_weights'])+'; zero-weight views are validation only.','Other existing shape keys frozen. Crown movement can affect facial geometry via stock targets; ears and socket use localized symmetric fitted-dependent fields.','Eye drivers preserve the baseline center-to-lid-centroid offset, not a certification of absolute anatomical placement.','Experimental target files use standard MPFB coordinates but were generated on this fitted character, not yet validated on other morph combinations.'])
 (folder/'results.json').write_text(json.dumps(dict(sliders={n:[original_values[n],final_values[n]] for n in key_names},eye_checks=eye_checks,metrics=metrics),indent=2))
 publish(folder,manifest,artifact_root=root/'Blender')
 print('FINAL',json.dumps(dict(parameters=best['parameters'],metrics=metrics,eye_checks=eye_checks)),flush=True)

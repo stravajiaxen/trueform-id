@@ -9,7 +9,10 @@ from experiment import relative_artifact
 artifact=root/'Blender'; folder=artifact/'Head Review - Comparison'
 states={}; landmarks={}; refs=None; signature=None
 for p in sorted(artifact.glob('Head Review [0-9][0-9] */inspector.json')):
-    m=json.loads(p.read_text()); roles=m['state_roles']; initial=m['states'][roles['initial']]
+    m=json.loads(p.read_text())
+    # Only the original weighting family shares this collection's baseline.
+    if m['objective']['id']!='orbit-weighted-huber-v1': continue
+    roles=m['state_roles']; initial=m['states'][roles['initial']]
     final=m['states'].get(roles.get('final_model'),{})
     if set(final.get('renders',{}))!=set(m['references']): continue
     sig=(m['provenance']['input_model']['sha256'],[(o['id'],o['kind'],o['view'],o['target']) for o in m['observations']])
@@ -21,7 +24,7 @@ for p in sorted(artifact.glob('Head Review [0-9][0-9] */inspector.json')):
         refs={v:link(path) for v,path in m['references'].items()}
         states['initial']=state(initial,'Common starting model')
     sid='variant_'+p.parent.name.split(' ')[2]
-    states[sid]=state(final,p.parent.name[12:]+(' — check failed' if 'failed' in m['status'].lower() else ''))
+    states[sid]=state(final,p.parent.name[12:]+(' â€” check failed' if 'failed' in m['status'].lower() else ''))
     for o in m['observations']:
         if o['kind']!='image_landmark': continue
         row=landmarks.setdefault(o['id'],dict(view=o['view'],label=o['label'],target=o['target'],initial=o['measurements'][roles['initial']]))
@@ -29,5 +32,5 @@ for p in sorted(artifact.glob('Head Review [0-9][0-9] */inspector.json')):
 assert len(states)>1,'No completed states'
 folder.mkdir(exist_ok=True)
 publish(folder,dict(schema_version=1,name='Head Review - Comparison',description='Visual collection of attachment-corrected head variants; inspect individual runs for objective and validation evidence.',
-    algorithm='Comparison only — objectives differ',status='Visual comparison',references=refs,states=states,default_state=next(k for k in states if k!='initial'),landmark_grid=[501,585],landmarks=list(landmarks.values())),artifact_root=artifact)
+    algorithm='Comparison only â€” objectives differ',status='Visual comparison',references=refs,states=states,default_state=next(k for k in states if k!='initial'),landmark_grid=[501,585],landmarks=list(landmarks.values())),artifact_root=artifact)
 print('Published visual comparison with',len(states)-1,'variants')

@@ -228,7 +228,7 @@ if record:
     inputs=[source/(n+'.json') for n in ('sculpt','landmarks','rims')]+[Path(__file__),Path(__file__).with_name('orbit_evidence.py'),Path(__file__).with_name('experiment.py'),Path(__file__).with_name('native_controls.py'),out.parents[1]/'assets/check_targets.py']
     if detail: inputs.append(out.parent/'Detail Study/controls.py')
     if jaw_targets: inputs.append(out.parent/'Jaw Wrap Fit/landmarks.json')
-    inputs.append(Path(__file__).with_name('head_objective.py'))
+    inputs.extend(Path(__file__).with_name(n) for n in ('head_objective.py','parameters.py','observations.py'))
     if config_path: inputs.append(config_path)
     evidence=OrbitEvidence(out,blocks,opposites,upper,start,prior,inputs,bpy,views,scene)
     active={b.name for k in blocks for b in getattr(k,'blocks',[k])}

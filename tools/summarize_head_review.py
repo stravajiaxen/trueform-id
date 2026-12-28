@@ -8,7 +8,10 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]/'Blender'
 signature=None; baseline=None; rows=[]
 for p in sorted(root.glob('Head Review [0-9][0-9] */inspector.json')):
-    m=json.loads(p.read_text()); obs=m['observations']; fit=m['state_roles']['accepted_fit']; initial=m['state_roles']['initial']
+    m=json.loads(p.read_text())
+    # Anatomy follow-up (07) is not part of this common-input weighting study.
+    if m['objective']['id']!='orbit-weighted-huber-v1': continue
+    obs=m['observations']; fit=m['state_roles']['accepted_fit']; initial=m['state_roles']['initial']
     sig=(m['provenance']['input_model']['sha256'],[(o['id'],o['kind'],o['view'],o['target']) for o in obs])
     if signature is None: signature=sig
     assert sig==signature, 'Common input or observation set differs: '+str(p)

@@ -271,3 +271,76 @@ into shared helpers as natural opportunities arise.
   to enable legitimate cross-study comparisons and reproducibility.
 
 The existing bespoke algorithms are not changed by adopting this protocol.
+
+## Consolidated workflow adapters
+
+Study 03 uses the historical orbital response columns; Study 07 searches
+logical parameters directly on evaluated geometry. Both use the shared
+experiment manifest and recorder; the two numerical algorithms are unchanged.
+
+- `tools/parameters.py`: shape-key binding specifications, logical ID/bounds,
+  signed-exclusive and linked key expansion, read/apply/verify, and the orbital
+  column-to-logical adapter. Raw independent response columns remain in the
+  orbital solver for differentiation. Attachment drivers follow Blender
+  evaluation; this adapter is not a general rig or object transform API.
+- `tools/observations.py`: scalar and vector residuals, point/contour evidence,
+  display projection of scalar contour samples, and weighted regional means.
+  Measurement algorithms (projected vertices, ear-rim intersection, crown
+  strip envelope) stay in their model/camera adapters. A zero observation or
+  camera weight excludes it from the fit, not from the evidence. The orbital
+  robust objective remains distinct from the anatomy mean-squared objective.
+- `tools/experiment.py`: set `comparison_source` when creating a Recorder;
+  default predicted-surface fits retain historical behavior, whereas Study 07
+  compares evaluated-surface scores. Other sources remain logged.
+- `tools/head_experiments/07-anatomy.json`: the exact Study 07 camera and
+  region weights, regularization and hand-checked crown image samples.
+  Optionally pass a different JSON as the third argument to
+  `fit_head_anatomy.py` (after output directory and native targets path).
+- Inspector preserves the point-landmark overlay and also displays scalar
+  contour samples as squares, distinguishing them from fixed-vertex circles.
+- On Windows the launcher checks the running server's protocol before reusing
+  port 8765; if an old version is running, stop it and relaunch rather than
+  silently starting another server. The API remains local and read-only.
+
+### Regression verification
+
+From the root:
+
+```powershell
+python -m unittest discover -s inspector -p 'test_*.py'
+python tools/verify_workflow.py
+blender --factory-startup --disable-autoexec -b --python-exit-code 1 -P tools/verify_workflow.py -- --geometry
+```
+
+The ordinary-Python verification replays Study 03 and 07 initial and accepted
+loss components from the archived observations, weights and parameter vectors,
+and checks state/evaluation journal consistency. Local Blender verification
+opens the initial, accepted, and attachment-corrected model for each study,
+checks declared active/fixed key bindings, and checks recorded projected
+landmark and crown samples (within 0.03 px). Horizontal ear-rim samples are
+replayed from archived evidence rather than re-extracted in this verifier.
+No historical model, journal or render is rewritten. Blender verification
+requires the local scenes (not included in the public repository).
+
+See [BACKLOG.md](../BACKLOG.md) for deferred engineering work.
+
+### Consolidation verification result
+
+The pre-consolidation Study 03 and Study 07 records were replayed and their
+local Blender states checked without modification. Fresh local runs were
+performed in ignored `Blender/_verification-orthogonal` and
+`Blender/_verification-anatomy` directories. For both runs the initial,
+accepted and numerical-best logical parameter vectors and objectives matched;
+all accepted observation measurements matched within 0.00001 reference pixels.
+
+| Study | Initial objective | Accepted evaluated objective | Saved states verified |
+| --- | ---: | ---: | ---: |
+| 03 Orthogonal Only | 17974.457509 | 12811.674015 | 3 |
+| 07 Anatomy Refinement | 459.222049 | 224.726015 | 3 |
+
+The two losses have different definitions and must not be compared across
+rows. Projected landmark/crown sample checks matched all 1,383 measurements
+across six saved states to the printed precision. The fresh fits retained
+their original geometry acceptance checks; the original review models were
+not rebuilt or rerendered. When the local verification rerun folders exist,
+`python tools/verify_workflow.py --compare-reruns` repeats that comparison.

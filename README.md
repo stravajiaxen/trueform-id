@@ -23,6 +23,19 @@ profile views. The three-quarter view had zero weight in this pass. Compare
 the brow and ear silhouette there to see how the changes carry across views.
 The illustrations disagree in places, so the fit is one interpretation.
 
+## Licensing
+
+Trueform ID is open-source software licensed under
+[GPL-3.0-or-later](LICENSE). Reusable neutral-base MakeOrc geometry targets
+are dedicated under CC0-1.0, separately from their GPL-licensed generators.
+Character designs and generated models are not automatically licensed under
+the GPL just because the software was used to create them.
+
+Zoth Trueblood is a personal character shared here as a technical example;
+his character identity is not licensed for independent reuse. See
+[Licensing](LICENSING.md), [Zoth's asset rights](Blender/ZOTH_ASSET_RIGHTS.md)
+and [Third-party notices](THIRD_PARTY_NOTICES.md) for scope and provenance.
+
 ## Explore the studies
 
 With Python 3.8+ installed, run these commands from a terminal.
@@ -208,7 +221,7 @@ The second command also accepts a trailing `--draft` to write smaller draft imag
 - Compare commanding, front and side at the same framing. Prioritize the brow, cheek-to-muzzle fold, ear sweep and rear jaw. This pass combines pack targets and stock weight changes. It does not measure each pack in isolation.
 - Next, compare one region at a time with the stock overrides held fixed. Consider custom targets only for persistent gaps. The legacy optimizer in Blender/Commanding Alignment still uses its own mesh.
 - Keep reusable Blender adapters in tools and character settings inside each study. Before proposing an upstream change, reproduce it on a generic MPFB human with a minimal test and check the destination project's contribution and licensing requirements.
-- Git records code and selected parameters. Source portraits, binary models, installed assets, renders and run folders stay local. Back them up separately. The earlier experiments may depend on those local files. No upstream affiliation or redistribution license is implied.
+- Git records code, configurations, selected reference crops, experiment history and review renders. Full source portraits, binary models, installed assets, generated packs and intermediate run folders stay local. Back them up separately. Earlier experiments may depend on those local files. See [Licensing](LICENSING.md) for the different rights that apply to software, geometry and character materials.
 
 ## Mandible experiment
 

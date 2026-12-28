@@ -26,7 +26,8 @@ def fingerprint(path):
 
 class Recorder:
     """Append events immediately; state scores refer to specific evaluation IDs."""
-    def __init__(self, folder, parameter_ids):
+    def __init__(self, folder, parameter_ids, *, comparison_source="predicted_surface"):
+        self.comparison_source = comparison_source
         self.folder = Path(folder)
         self.path = self.folder / 'history.jsonl'
         self.parameter_ids = list(parameter_ids)
@@ -57,13 +58,13 @@ class Recorder:
         total = float(total)
         # Only comparable solver-objective evaluations compete for numerical best.
         best = self.best
-        if source == 'predicted_surface' and (best is None or total < best['value']):
+        if source == self.comparison_source and (best is None or total < best['value']):
             best = dict(value=total, evaluation=self.evaluations)
         row = self.event('objective_evaluation', evaluation=self.evaluations,
                          phase=phase, iteration=iteration, value=total,
                          components=components, parameters=self.vector(values),
                          source=source, best_so_far=best['value'] if best else None)
-        if source == 'predicted_surface' and best['evaluation'] == self.evaluations:
+        if source == self.comparison_source and best['evaluation'] == self.evaluations:
             self.best = row
         return row
 
@@ -73,7 +74,7 @@ class Recorder:
         feasible = False if 'failed' in statuses else True if statuses and all(s == 'passed' for s in statuses) else None
         row = self.event('validation', evaluation=score['evaluation'], phase=phase,
                          feasible=feasible, checks=checks, **fields)
-        if feasible and score['source']=='predicted_surface' and (self.best_feasible is None or score['value'] < self.best_feasible['value']):
+        if feasible and score['source']==self.comparison_source and (self.best_feasible is None or score['value'] < self.best_feasible['value']):
             self.best_feasible = score
         return row
 

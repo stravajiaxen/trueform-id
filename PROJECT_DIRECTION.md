@@ -82,6 +82,11 @@ result and edit the resulting head without changing solver code. Publish
 a small reproducible example with redistributable inputs and expected
 outputs. Document any manual preparation it still requires.
 
+Use a new, independent original character for this example, with explicitly
+open rights to reuse its design and artistic assets. Zoth is a publicly
+documented prototype, not an openly licensed character. See
+[Licensing](LICENSING.md) for the distinction.
+
 ## Where the modules should meet
 
 | Part | Responsibility | Example |
@@ -97,6 +102,24 @@ These are proposed responsibilities. The current scripts still combine
 some of them. We'll separate them where a second use case demonstrates
 what needs to vary. The [experiment protocol](inspector/OPTIMIZATION_WORKFLOW.md)
 is the starting point for exchanging results.
+
+### Repository boundaries
+
+| Layer | Current home | Intended boundary |
+| --- | --- | --- |
+| Inverse design core | `tools/experiment.py`, `tools/observations.py`, logical parts of `tools/parameters.py` | Model- and renderer-independent contracts, objective primitives and experiment recording |
+| Modeling adapters | Blender-facing `tools/` modules, `inspector/export_mesh.py`, and the shape-key bindings | Geometry evaluation, camera projection, rendering and model-specific parameter realization |
+| Anatomy extensions | `assets/` and experimental head-fitting modules | Reusable MPFB-topology controls; experimental fitted-mesh fields remain study-specific until validated on neutral geometry |
+| Inspector | `inspector/` | Display artifacts and compare evidence; legacy study mappings remain compatibility adapters |
+| Character studies | `Blender/`, `tools/head_experiments/` | Zoth's references, presets, landmarks, weights, study scripts, results and visual evidence |
+
+The target organization is a standalone core, model-family and renderer
+adapters, an Inspector, and separate character examples. The existing file
+locations are preserved for reproducibility: historical experiments and
+manifests depend on those relative paths. Extract new reusable functionality
+at the demonstrated boundaries and migrate existing code incrementally, as
+additional use cases justify it. A new openly reusable example will exercise
+these boundaries without making Zoth's identity a platform dependency.
 
 ## What editable geometry could enable
 
@@ -123,3 +146,9 @@ a regression the other misses.
 If the comparison proves useful, a small adapter for exchanging masks,
 camera conventions and per-view results would be a concrete contribution
 to discuss with the author. No integration or partnership is assumed.
+
+## Working backlog
+
+See [BACKLOG.md](BACKLOG.md) for current implementation priorities, deferred
+work and acceptance criteria. It is scoped by Zoth's needs and the next
+reproducible character study, rather than a commitment to every future feature.

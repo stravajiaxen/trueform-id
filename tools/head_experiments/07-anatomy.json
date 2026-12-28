@@ -1,0 +1,11 @@
+{
+  "camera_weights": {"front": 1, "side": 1, "commanding": 0},
+  "region_weights": {"crown": 1, "lid": 1, "ear": 1},
+  "regularization": 0.3,
+  "crown_sample_x": [170,190,210,230,250,270,290,310,330],
+  "crown_target_y": {
+    "front": [93,76,64,57,55,58,65,78,97],
+    "side": [72,64,59,57,58,62,69,80,95],
+    "commanding": [31,16,10,7,3,5,8,15,26]
+  }
+}

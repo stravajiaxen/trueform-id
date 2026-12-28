@@ -1,29 +1,17 @@
 """Adapter from the current orbital solver to the shared experiment contract."""
 from pathlib import Path
 from experiment import Recorder, fingerprint, relative_artifact
+from parameters import column_definitions
+from observations import point_observation, contour_observation, error
 
 
 class OrbitEvidence:
     def __init__(self, folder, blocks, opposites, upper, start, prior, source_files, bpy, views, scene):
         self.folder=folder
         self.blocks=blocks
-        self.groups=[]
-        paired={i for pair in opposites for i in pair}
-        for i in range(len(blocks)):
-            if i not in paired:
-                self.groups.append((i,))
-        self.groups.extend(tuple(pair) for pair in opposites)
-        self.ids=[blocks[g[-1]].name if len(g)==1 else blocks[g[-1]].name+' / '+blocks[g[0]].name for g in self.groups]
+        self.definitions,self.logical=column_definitions(blocks,opposites,upper,start,prior)
+        self.ids=[p['id'] for p in self.definitions]
         self.recorder=Recorder(folder,self.ids)
-        self.definitions=[]
-        for name,g in zip(self.ids,self.groups):
-            def names(i): return [b.name for b in getattr(blocks[i],'blocks',[blocks[i]])]
-            self.definitions.append(dict(id=name,name=name,active=True,unit='shape key weight',
-                lower=-float(upper[g[0]]) if len(g)==2 else 0.,upper=float(upper[g[-1]]),
-                initial=self.logical(start)[len(self.definitions)],
-                regularization_reference=self.logical(prior)[len(self.definitions)],
-                bindings={'negative':names(g[0]) if len(g)==2 else [],'positive':names(g[-1])},
-                relationship='signed_exclusive' if len(g)==2 else 'linked' if len(names(g[0]))>1 else 'direct'))
         self.input=Path(bpy.data.filepath).resolve()
         ref=folder.parent/'Commanding Alignment'
         self.refs={v:relative_artifact(folder,ref/('Commanding crop.png' if v=='commanding' else 'Reference - '+v+'.png')) for v in views}
@@ -35,9 +23,6 @@ class OrbitEvidence:
                 shift_x=scene.objects[v].data.shift_x,shift_y=scene.objects[v].data.shift_y) for v in views},
             render=dict(resolution=[scene.render.resolution_x,scene.render.resolution_y],percentage=scene.render.resolution_percentage,
                 pixel_aspect=[scene.render.pixel_aspect_x,scene.render.pixel_aspect_y]))
-
-    def logical(self,t):
-        return [float(t[g[-1]]-t[g[0]]) if len(g)==2 else float(t[g[0]]) for g in self.groups]
 
     def score(self,t,total,components,phase,**kwargs):
         return self.recorder.score(self.logical(t),total,components,phase,**kwargs)
@@ -71,21 +56,18 @@ class OrbitEvidence:
         observations=[]
         for i,(m,b,a) in enumerate(zip(marks,before,xy)):
             group,view,name,vertex,target,weight=m
-            observations.append(dict(id='landmark:'+str(i),kind='image_landmark',label=name,region=group,view=view,
-                vertex=int(vertex),unit='px',target=list(map(float,target)),weight=float(weight),
-                measurements={roles['initial']:b.tolist(),fit:a.tolist()}))
+            observations.append(point_observation('landmark:'+str(i),group,view,name,vertex,target,weight,
+                {roles['initial']:b.tolist(),fit:a.tolist()}))
         for name,c in curves.items():
             for i,(row,old) in enumerate(zip(c,original[name])):
-                observations.append(dict(id=f'rim:{name}:{i}',kind='horizontal_contour_sample',view='front' if name=='right' else name,
-                    region='ear',label=name,unit='px',row=float(row[0]),target=float(row[1]),
-                    weight=settings.get('rim_weights',{'side':.53,'front':.34,'right':.34,'commanding':.22})[name],
-                    measurements={roles['initial']:float(old[2]),fit:float(row[2])}))
+                weight=settings.get('rim_weights',{'side':.53,'front':.34,'right':.34,'commanding':.22})[name]
+                observations.append(contour_observation(f'rim:{name}:{i}','ear','front' if name=='right' else name,
+                    name,row[0],row[1],weight,{roles['initial']:float(old[2]),fit:float(row[2])},axis='x'))
         metrics=[dict(name=k,initial=v[0],optimized=v[1],unit='px',kind='Recorded mean error') for k,v in report['errors'].items()]
         for v in ('front','commanding','side'):
-            import math
             rows=[o for o in observations if o['kind']=='image_landmark' and o['view']==v]
             if rows:
-                a,b=[sum(math.dist(o['target'],o['measurements'][s]) for o in rows)/len(rows) for s in (roles['initial'],fit)]
+                a,b=[sum(error(o,o['measurements'][s]) for o in rows)/len(rows) for s in (roles['initial'],fit)]
                 metrics.append(dict(name=v,initial=a,optimized=b,unit='px',kind='Derived unweighted landmark mean',derived=True))
         end=rec.event('termination',phase='solver',reason='Completed five outer iterations and recovery',accepted_evaluation=accepted['evaluation'])
         manifest=dict(schema_version=2,name=self.folder.name,description='Orbital-family skin fit; attachments not finalized',

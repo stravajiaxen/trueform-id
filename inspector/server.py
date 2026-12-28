@@ -1,5 +1,5 @@
 """Read-only local artifact API for Zoth Inspector. Python 3.8+, no dependencies."""
-import argparse, hashlib, json, math, mimetypes, os, re, subprocess, threading
+import argparse, hashlib, json, math, mimetypes, os, re, subprocess, threading, sys
 from datetime import datetime
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -11,9 +11,12 @@ except ImportError:
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.path.insert(0,str(ROOT))
+from tools.observations import overlay_record
 BLENDER = ROOT / "Blender"
 CACHE = HERE / ".cache"
 VIEWS = ("commanding", "front", "side")
+SCHEMA_PROTOCOL = 3  # launcher compatibility, independent of manifest version
 # Explicit mappings established from the study comparison/render scripts and README.
 # (saved fit, baseline folder, baseline prefix, purpose, algorithm)
 LEGACY = {
@@ -57,7 +60,7 @@ def manifest_url(folder,p):
 def discover():
     parents={p.parent for p in BLENDER.rglob("results.json")}
     parents.update(p.parent for p in BLENDER.rglob("inspector.json"))
-    parents={p for p in parents if p.resolve()==p.absolute()}
+    parents={p for p in parents if p.resolve()==p.absolute() and not any(part.startswith("_verification-") for part in p.relative_to(BLENDER).parts)}
     return sorted(parents,key=lambda p: (p.name.casefold(),str(p)))
 def history(folder):
     log=folder/"fit.log"
@@ -143,6 +146,7 @@ def normalize(folder):
         if isinstance(v,dict) and pair(v.get("mae")): metrics.append(dict(name="contour "+key,initial=v["mae"][0],optimized=v["mae"][1],unit="px",kind="Contour MAE"))
     if "metrics" in m: metrics=m["metrics"]
     landmarks=[]
+    contours=[]
     for r in raw.get("points",[]):
         try: landmarks.append(dict(view=r["view"],label=r["feature"],target=[float(r["target_x"]),float(r["target_y"])],initial=r["manual"],fit=r["fit"]))
         except (KeyError,ValueError,TypeError): pass
@@ -155,7 +159,8 @@ def normalize(folder):
         if isinstance(r,list) and len(r)>=7 and all(pair(x) for x in r[4:7]): landmarks.append(dict(view=r[1],label=r[0]+": "+r[2],target=r[4],initial=r[5],fit=r[6]))
     if "landmarks" in m: landmarks=m["landmarks"]
     if v2:
-        landmarks=[dict(view=o['view'],label=o['label'],target=o['target'],**o['measurements']) for o in m.get('observations',[]) if o['kind']=='image_landmark']
+        landmarks=[overlay_record(o) for o in m.get('observations',[]) if o['kind']=='image_landmark']
+        contours=[overlay_record(o) for o in m.get('observations',[]) if o['kind'] in ('horizontal_contour_sample','crown_silhouette_sample')]
         notes.extend(m.get('notes',[]))
     # Newer fitters report by anatomical group. Derive view-level descriptive
     # distances from recorded coordinates, not from objective weights.
@@ -173,7 +178,7 @@ def normalize(folder):
         # Chart shows the actual accepted solver-step sequence. Full unfiltered
         # evaluations and validation events remain separately available.
         trace=[dict(iteration=e['iteration'],evaluation=e['evaluation'],value=e['value'],phase=e['phase'],components=e['components']) for e in events if e['kind']=='objective_evaluation' and e['phase']=='accepted_step']
-    return dict(id=ident,name=name,description=desc,algorithm=algo,date=m.get('started_at') or datetime.fromtimestamp((fp if fp.exists() else mf).stat().st_mtime).isoformat(),date_source='recorded run start' if m.get('started_at') else 'artifact modification time',status=m.get("status","Artifacts available" if any(any(s["images"].values()) for s in states.values()) else "Partial"),references=refs,states=states,default_state=default,views=list(dict.fromkeys(list(refs)+[v for s in states.values() for v in s["images"]])),metrics=metrics,parameters=params,history=trace,events=events,state_roles=m.get('state_roles',{}),objective=m.get("objective"),summary=m.get("summary",{}),landmarks=landmarks,grid=m.get("landmark_grid",[501,585] if legacy else None),diagnostics=diagnostics,notes=notes,raw=raw,manifest=m,models={k:str(p) for k,p in models.items() if p and p.is_file()},raw_url=file_url(fp))
+    return dict(id=ident,name=name,description=desc,algorithm=algo,date=m.get('started_at') or datetime.fromtimestamp((fp if fp.exists() else mf).stat().st_mtime).isoformat(),date_source='recorded run start' if m.get('started_at') else 'artifact modification time',status=m.get("status","Artifacts available" if any(any(s["images"].values()) for s in states.values()) else "Partial"),references=refs,states=states,default_state=default,views=list(dict.fromkeys(list(refs)+[v for s in states.values() for v in s["images"]])),metrics=metrics,parameters=params,history=trace,events=events,state_roles=m.get('state_roles',{}),objective=m.get("objective"),summary=m.get("summary",{}),landmarks=landmarks,contours=contours,grid=m.get("landmark_grid",[501,585] if legacy else None),diagnostics=diagnostics,notes=notes,raw=raw,manifest=m,models={k:str(p) for k,p in models.items() if p and p.is_file()},raw_url=file_url(fp))
 def list_studies():
     out=[]
     for folder in discover():
@@ -232,6 +237,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path=unquote(urlsplit(self.path).path)
         try:
+            if path=="/api/health": return self.send_json({"service":"trueform-inspector","protocol":SCHEMA_PROTOCOL,"manifest_versions":[1,2]})
             if path=="/api/studies": return self.send_json(list_studies())
             if path.startswith("/api/study/"):
                 d=get_study(path[len("/api/study/"):]); d["models"]=list(d["models"]);return self.send_json(d)
