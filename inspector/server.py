@@ -123,6 +123,7 @@ def normalize(folder):
     # Optional versioned manifest overrides legacy paths/metadata, without mutating results.
     if m:
         name=m.get("name",name); desc=m.get("description",desc); algo=m.get("algorithm",algo)
+        notes.extend(n for n in m.get("notes",[]) if isinstance(n,str))
         if "references" in m: refs={v:manifest_url(folder,p) for v,p in m["references"].items()}
         if "states" in m:
             states={};models={}
@@ -161,7 +162,6 @@ def normalize(folder):
     if v2:
         landmarks=[overlay_record(o) for o in m.get('observations',[]) if o['kind']=='image_landmark']
         contours=[overlay_record(o) for o in m.get('observations',[]) if o['kind'] in ('horizontal_contour_sample','crown_silhouette_sample')]
-        notes.extend(m.get('notes',[]))
     # Newer fitters report by anatomical group. Derive view-level descriptive
     # distances from recorded coordinates, not from objective weights.
     if legacy and "observations" in raw:
@@ -172,20 +172,25 @@ def normalize(folder):
                 metrics.append(dict(name=v,initial=means[0],optimized=means[1],unit="px",kind="Derived unweighted observation mean",derived=True))
 
     diagnostics=[{"name":p.stem,"url":file_url(p)} for p in folder.glob("*.png") if p.stem in ("Comparison","Details","Landmarks","Contours","Ears","Jaw","Muzzle","Tusk detail","Mouth","Chin estimate","Face detail")]
+    for label, path in m.get("diagnostics",{}).items():
+        url=manifest_url(folder,path)
+        if url: diagnostics.append(dict(name=label,url=url))
     default=m.get("default_state","fit" if "fit" in states else "best" if "best" in states else next(iter(states),None))
     trace=m.get('history',history(folder))
     if v2:
         # Chart shows the actual accepted solver-step sequence. Full unfiltered
         # evaluations and validation events remain separately available.
         trace=[dict(iteration=e['iteration'],evaluation=e['evaluation'],value=e['value'],phase=e['phase'],components=e['components']) for e in events if e['kind']=='objective_evaluation' and e['phase']=='accepted_step']
-    return dict(id=ident,name=name,description=desc,algorithm=algo,date=m.get('started_at') or datetime.fromtimestamp((fp if fp.exists() else mf).stat().st_mtime).isoformat(),date_source='recorded run start' if m.get('started_at') else 'artifact modification time',status=m.get("status","Artifacts available" if any(any(s["images"].values()) for s in states.values()) else "Partial"),references=refs,states=states,default_state=default,views=list(dict.fromkeys(list(refs)+[v for s in states.values() for v in s["images"]])),metrics=metrics,parameters=params,history=trace,events=events,state_roles=m.get('state_roles',{}),objective=m.get("objective"),summary=m.get("summary",{}),landmarks=landmarks,contours=contours,grid=m.get("landmark_grid",[501,585] if legacy else None),diagnostics=diagnostics,notes=notes,raw=raw,manifest=m,models={k:str(p) for k,p in models.items() if p and p.is_file()},raw_url=file_url(fp))
+    scope="body" if m.get("scope")=="body" else "head"
+    raw_url=manifest_url(folder,m["raw_result"]) if "raw_result" in m else file_url(fp)
+    return dict(id=ident,name=name,description=desc,algorithm=algo,scope=scope,model_cameras=m.get("model_cameras",{}),date=m.get('started_at') or datetime.fromtimestamp((fp if fp.exists() else mf).stat().st_mtime).isoformat(),date_source='recorded run start' if m.get('started_at') else 'artifact modification time',status=m.get("status","Artifacts available" if any(any(s["images"].values()) for s in states.values()) else "Partial"),references=refs,states=states,default_state=default,views=list(dict.fromkeys(list(refs)+[v for s in states.values() for v in s["images"]])),metrics=metrics,parameters=params,history=trace,events=events,state_roles=m.get('state_roles',{}),objective=m.get("objective"),summary=m.get("summary",{}),landmarks=landmarks,contours=contours,grid=m.get("landmark_grid",[501,585] if legacy else None),diagnostics=diagnostics,notes=notes,raw=raw,manifest=m,models={k:str(p) for k,p in models.items() if p and p.is_file()},raw_url=raw_url)
 def list_studies():
     out=[]
     for folder in discover():
         try:
             d=normalize(folder)
             state=d["states"].get(d["default_state"],{})
-            out.append(dict(id=d["id"],name=d["name"],description=d["description"],algorithm=d["algorithm"],date=d["date"],status=d["status"],thumbnail=next((p for p in state.get("images",{}).values() if p),None),metric=next((r for r in d["metrics"] if r["name"]=="all"),None)))
+            out.append(dict(id=d["id"],name=d["name"],description=d["description"],algorithm=d["algorithm"],scope=d["scope"],date=d["date"],status=d["status"],thumbnail=next((p for p in state.get("images",{}).values() if p),None),metric=next((r for r in d["metrics"] if r["name"]=="all"),None)))
         except Exception as e:
             out.append(dict(id=folder.relative_to(BLENDER).as_posix(),name=folder.name,status="Unreadable",error=str(e),date=""))
     return sorted(out,key=lambda x:x["date"],reverse=True)

@@ -1,0 +1,6889 @@
+{
+  "schema_version": 1,
+  "scope": "body",
+  "name": "Zoth Full Body \u2014 Body-First Study 01",
+  "description": "From fresh MPFB pose to a joint refinement of Zoth\u2019s body against the unarmored artwork.",
+  "algorithm": "Native MPFB shape keys with bounded, contact-checked regional refinement",
+  "status": "Release 1 body accepted",
+  "landmark_grid": [
+    768,
+    1024
+  ],
+  "references": {
+    "front": "inspector-references/front.png",
+    "right": "inspector-references/right.png",
+    "back": "inspector-references/back.png"
+  },
+  "model_cameras": {
+    "front": "Front \u00b7 camera 2",
+    "right": "Right \u00b7 camera 2",
+    "back": "Back \u00b7 camera 2"
+  },
+  "states": {
+    "pose": {
+      "label": "Shared pose",
+      "blend": "Shared pose - articulated hands.blend",
+      "renders": {
+        "front": "macro-baseline-front.png",
+        "right": "macro-baseline-right.png",
+        "back": "macro-baseline-back.png"
+      }
+    },
+    "macro": {
+      "label": "Macro fit",
+      "blend": "Macro fit.blend",
+      "renders": {
+        "front": "macro-final-front.png",
+        "right": "macro-final-right.png",
+        "back": "macro-final-back.png"
+      }
+    },
+    "segments": {
+      "label": "Segments",
+      "blend": "Segment fit.blend",
+      "renders": {
+        "front": "segment-final-front.png",
+        "right": "segment-final-right.png",
+        "back": "segment-final-back.png"
+      }
+    },
+    "torso": {
+      "label": "Torso and shoulders",
+      "blend": "Torso fit.blend",
+      "renders": {
+        "front": "torso-final-front.png",
+        "right": "torso-final-right.png",
+        "back": "torso-final-back.png"
+      }
+    },
+    "waist": {
+      "label": "Waist and pelvis",
+      "blend": "Waist and pelvis fit.blend",
+      "renders": {
+        "front": "waist-final-front.png",
+        "right": "waist-final-right.png",
+        "back": "waist-final-back.png"
+      }
+    },
+    "arms": {
+      "label": "Arms",
+      "blend": "Arm fit.blend",
+      "renders": {
+        "front": "arm-final-front.png",
+        "right": "arm-final-right.png",
+        "back": "arm-final-back.png"
+      }
+    },
+    "initial": {
+      "label": "Staged regional fit",
+      "blend": "Leg fit.blend",
+      "renders": {
+        "front": "leg-final-front.png",
+        "right": "leg-final-right.png",
+        "back": "leg-final-back.png"
+      }
+    },
+    "final": {
+      "label": "Joint body fit",
+      "blend": "Joint body fit.blend",
+      "renders": {
+        "front": "joint-final-front.png",
+        "right": "joint-final-right.png",
+        "back": "joint-final-back.png"
+      }
+    },
+    "feet": {
+      "label": "Ankles and feet",
+      "blend": "Foot fit.blend",
+      "renders": {
+        "front": "foot-final-front.png",
+        "right": "foot-final-right.png",
+        "back": "foot-final-back.png"
+      }
+    },
+    "canonical": {
+      "label": "Release 1 body",
+      "blend": "Stage 4 review/Shoulder trial.blend",
+      "renders": {
+        "front": "Stage 4 review/trial-POSE-front.png",
+        "right": "Stage 4 review/trial-POSE-right.png",
+        "back": "Stage 4 review/trial-POSE-back.png"
+      }
+    }
+  },
+  "default_state": "canonical",
+  "state_roles": {
+    "initial": "feet",
+    "final_model": "canonical"
+  },
+  "metrics": [
+    {
+      "name": "all",
+      "initial": 6.7344559675988345,
+      "optimized": 4.753364017323169,
+      "unit": "px",
+      "kind": "Body outline width MAE"
+    },
+    {
+      "name": "front",
+      "initial": 7.488497755934431,
+      "optimized": 4.502145609336757,
+      "unit": "px",
+      "kind": "Body outline width MAE"
+    },
+    {
+      "name": "right",
+      "initial": 5.622812048987582,
+      "optimized": 5.577839138140437,
+      "unit": "px",
+      "kind": "Body outline width MAE"
+    },
+    {
+      "name": "back",
+      "initial": 6.679674063550962,
+      "optimized": 4.48596097834388,
+      "unit": "px",
+      "kind": "Body outline width MAE"
+    },
+    {
+      "name": "Foot \u00b7 all",
+      "initial": 13.717838648773077,
+      "optimized": 6.399054232094754,
+      "unit": "px",
+      "kind": "Mean horizontal foot error"
+    },
+    {
+      "name": "Foot \u00b7 front",
+      "initial": 12.873079916220753,
+      "optimized": 6.42318221646012,
+      "unit": "px",
+      "kind": "Mean horizontal foot error"
+    },
+    {
+      "name": "Foot \u00b7 right",
+      "initial": 17.48295924042115,
+      "optimized": 9.685147253838783,
+      "unit": "px",
+      "kind": "Mean horizontal foot error"
+    },
+    {
+      "name": "Foot \u00b7 back",
+      "initial": 10.797476789677328,
+      "optimized": 3.0888332259853577,
+      "unit": "px",
+      "kind": "Mean horizontal foot error"
+    },
+    {
+      "name": "Joint body \u00b7 all",
+      "initial": 7.0251824598541095,
+      "optimized": 7.014954320576178,
+      "unit": "px",
+      "kind": "Mean outline-width error"
+    },
+    {
+      "name": "Joint body \u00b7 front",
+      "initial": 7.8604765941362915,
+      "optimized": 7.828011454450387,
+      "unit": "px",
+      "kind": "Mean outline-width error"
+    },
+    {
+      "name": "Joint body \u00b7 right",
+      "initial": 5.844911734595324,
+      "optimized": 5.834671811167512,
+      "unit": "px",
+      "kind": "Mean outline-width error"
+    },
+    {
+      "name": "Joint body \u00b7 back",
+      "initial": 6.932316685008906,
+      "optimized": 6.9443329587493565,
+      "unit": "px",
+      "kind": "Mean outline-width error"
+    },
+    {
+      "name": "Joint body \u00b7 torso",
+      "initial": 16.468552268524668,
+      "optimized": 16.4554019866255,
+      "unit": "px",
+      "kind": "Mean outline-width error"
+    },
+    {
+      "name": "Joint body \u00b7 waist",
+      "initial": 3.107913321268944,
+      "optimized": 3.097342773733184,
+      "unit": "px",
+      "kind": "Mean outline-width error"
+    },
+    {
+      "name": "Joint body \u00b7 arm",
+      "initial": 7.067966422502599,
+      "optimized": 7.067966422502599,
+      "unit": "px",
+      "kind": "Mean outline-width error"
+    },
+    {
+      "name": "Joint body \u00b7 leg",
+      "initial": 4.189609896108868,
+      "optimized": 4.172812620169819,
+      "unit": "px",
+      "kind": "Mean outline-width error"
+    }
+  ],
+  "landmarks": [
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "neck, left edge, row 140",
+      "target": [
+        326,
+        140
+      ],
+      "initial": [
+        318.8725485884498,
+        140
+      ],
+      "final": [
+        318.86844272770827,
+        140
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "neck, right edge, row 140",
+      "target": [
+        443,
+        140
+      ],
+      "initial": [
+        442.75516892711977,
+        140
+      ],
+      "final": [
+        442.76477985524525,
+        140
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "neck, left edge, row 150",
+      "target": [
+        309,
+        150
+      ],
+      "initial": [
+        276.0416394616484,
+        150
+      ],
+      "final": [
+        276.0416394616484,
+        150
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "neck, right edge, row 150",
+      "target": [
+        460,
+        150
+      ],
+      "initial": [
+        486.53187714859456,
+        150
+      ],
+      "final": [
+        486.53187714859456,
+        150
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "neck-to-shoulder slope, left edge, row 160",
+      "target": [
+        293,
+        160
+      ],
+      "initial": [
+        261.2432977286252,
+        160
+      ],
+      "final": [
+        261.2432977286252,
+        160
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "neck-to-shoulder slope, right edge, row 160",
+      "target": [
+        476,
+        160
+      ],
+      "initial": [
+        501.9309995023206,
+        160
+      ],
+      "final": [
+        501.9309995023206,
+        160
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "neck-to-shoulder slope, left edge, row 170",
+      "target": [
+        281,
+        170
+      ],
+      "initial": [
+        250.1229381603729,
+        170
+      ],
+      "final": [
+        250.1229381603729,
+        170
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "neck-to-shoulder slope, right edge, row 170",
+      "target": [
+        489,
+        170
+      ],
+      "initial": [
+        513.4144759532164,
+        170
+      ],
+      "final": [
+        513.4144759532164,
+        170
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper shoulder, left edge, row 185",
+      "target": [
+        250,
+        185
+      ],
+      "initial": [
+        236.83216448074404,
+        185
+      ],
+      "final": [
+        236.83216448074404,
+        185
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper shoulder, right edge, row 185",
+      "target": [
+        520,
+        185
+      ],
+      "initial": [
+        527.5886751336427,
+        185
+      ],
+      "final": [
+        527.5886751336427,
+        185
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "deltoid envelope, left edge, row 210",
+      "target": [
+        232,
+        210
+      ],
+      "initial": [
+        228.74030243952816,
+        210
+      ],
+      "final": [
+        228.74030243952816,
+        210
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "deltoid envelope, right edge, row 210",
+      "target": [
+        537,
+        210
+      ],
+      "initial": [
+        536.4474892351675,
+        210
+      ],
+      "final": [
+        536.4474892351675,
+        210
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "deltoid envelope, left edge, row 235",
+      "target": [
+        226,
+        235
+      ],
+      "initial": [
+        227.82608208551315,
+        235
+      ],
+      "final": [
+        227.82608208551315,
+        235
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "deltoid envelope, right edge, row 235",
+      "target": [
+        543,
+        235
+      ],
+      "initial": [
+        537.559558057086,
+        235
+      ],
+      "final": [
+        537.559558057086,
+        235
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "chest and arm envelope, left edge, row 253",
+      "target": [
+        227,
+        253
+      ],
+      "initial": [
+        226.76507926286874,
+        253
+      ],
+      "final": [
+        226.76507926286874,
+        253
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "chest and arm envelope, right edge, row 253",
+      "target": [
+        542,
+        253
+      ],
+      "initial": [
+        539.1559495291981,
+        253
+      ],
+      "final": [
+        539.1559495291981,
+        253
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "chest and arm envelope, left edge, row 292",
+      "target": [
+        211,
+        292
+      ],
+      "initial": [
+        221.33912537318764,
+        292
+      ],
+      "final": [
+        221.33912537318764,
+        292
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "chest and arm envelope, right edge, row 292",
+      "target": [
+        556,
+        292
+      ],
+      "initial": [
+        545.0051047445934,
+        292
+      ],
+      "final": [
+        545.0051047445934,
+        292
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "chest width, left edge, row 310",
+      "target": [
+        288,
+        310
+      ],
+      "initial": [
+        288.37928386701947,
+        310
+      ],
+      "final": [
+        288.37928386701947,
+        310
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "chest width, right edge, row 310",
+      "target": [
+        480,
+        310
+      ],
+      "initial": [
+        475.47891443637775,
+        310
+      ],
+      "final": [
+        475.47891443637775,
+        310
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower chest width, left edge, row 335",
+      "target": [
+        297,
+        335
+      ],
+      "initial": [
+        294.03548993157995,
+        335
+      ],
+      "final": [
+        294.03548993157995,
+        335
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower chest width, right edge, row 335",
+      "target": [
+        471,
+        335
+      ],
+      "initial": [
+        469.7564716935798,
+        335
+      ],
+      "final": [
+        469.7564716935798,
+        335
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper waist, left edge, row 350",
+      "target": [
+        298,
+        350
+      ],
+      "initial": [
+        297.3876597966924,
+        350
+      ],
+      "final": [
+        297.3876597966924,
+        350
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper waist, right edge, row 350",
+      "target": [
+        469,
+        350
+      ],
+      "initial": [
+        466.44813372553773,
+        350
+      ],
+      "final": [
+        466.44813372553773,
+        350
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "waist, left edge, row 365",
+      "target": [
+        297,
+        365
+      ],
+      "initial": [
+        296.2723814801845,
+        365
+      ],
+      "final": [
+        296.2723814801845,
+        365
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "waist, right edge, row 365",
+      "target": [
+        471,
+        365
+      ],
+      "initial": [
+        467.6418814191803,
+        365
+      ],
+      "final": [
+        467.6418814191803,
+        365
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "waist, left edge, row 380",
+      "target": [
+        295,
+        380
+      ],
+      "initial": [
+        293.3653703258206,
+        380
+      ],
+      "final": [
+        293.3653703258206,
+        380
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "waist, right edge, row 380",
+      "target": [
+        474,
+        380
+      ],
+      "initial": [
+        470.6916243813816,
+        380
+      ],
+      "final": [
+        470.6916243813816,
+        380
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower waist, left edge, row 398",
+      "target": [
+        296,
+        398
+      ],
+      "initial": [
+        290.97380121657733,
+        398
+      ],
+      "final": [
+        290.97380121657733,
+        398
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower waist, right edge, row 398",
+      "target": [
+        472,
+        398
+      ],
+      "initial": [
+        473.1072288757551,
+        398
+      ],
+      "final": [
+        473.1072288757551,
+        398
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower abdomen, left edge, row 410",
+      "target": [
+        294,
+        410
+      ],
+      "initial": [
+        290.48595382406006,
+        410
+      ],
+      "final": [
+        290.48950293824174,
+        410
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower abdomen, right edge, row 410",
+      "target": [
+        476,
+        410
+      ],
+      "initial": [
+        473.6705429642092,
+        410
+      ],
+      "final": [
+        473.66715597528224,
+        410
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "waistband, left edge, row 437",
+      "target": [
+        286,
+        437
+      ],
+      "initial": [
+        289.88640841484386,
+        437
+      ],
+      "final": [
+        289.97296924496754,
+        437
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "waistband, right edge, row 437",
+      "target": [
+        483,
+        437
+      ],
+      "initial": [
+        474.33232119253245,
+        437
+      ],
+      "final": [
+        474.2457199238911,
+        437
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper pelvis, left edge, row 465",
+      "target": [
+        280,
+        465
+      ],
+      "initial": [
+        278.9763252006121,
+        465
+      ],
+      "final": [
+        279.1776894692759,
+        465
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper pelvis, right edge, row 465",
+      "target": [
+        491,
+        465
+      ],
+      "initial": [
+        485.88052607465573,
+        465
+      ],
+      "final": [
+        485.67715700362567,
+        465
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "pelvis, left edge, row 481",
+      "target": [
+        276,
+        481
+      ],
+      "initial": [
+        271.87530466174,
+        481
+      ],
+      "final": [
+        272.0856942724572,
+        481
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "pelvis, right edge, row 481",
+      "target": [
+        494,
+        481
+      ],
+      "initial": [
+        493.25247290761706,
+        481
+      ],
+      "final": [
+        493.04238357532074,
+        481
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "pelvis, left edge, row 495",
+      "target": [
+        273,
+        495
+      ],
+      "initial": [
+        267.7910608859226,
+        495
+      ],
+      "final": [
+        267.924116105006,
+        495
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "pelvis, right edge, row 495",
+      "target": [
+        498,
+        495
+      ],
+      "initial": [
+        497.40406513510175,
+        495
+      ],
+      "final": [
+        497.2774455487753,
+        495
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "hip-to-thigh transition, left edge, row 510",
+      "target": [
+        269,
+        510
+      ],
+      "initial": [
+        265.38449349753904,
+        510
+      ],
+      "final": [
+        265.38771043146727,
+        510
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "hip-to-thigh transition, right edge, row 510",
+      "target": [
+        501,
+        510
+      ],
+      "initial": [
+        499.88244945642265,
+        510
+      ],
+      "final": [
+        499.88921647746787,
+        510
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "hip-to-thigh transition, left edge, row 525",
+      "target": [
+        267,
+        525
+      ],
+      "initial": [
+        264.32229269911886,
+        525
+      ],
+      "final": [
+        264.1770103346161,
+        525
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "hip-to-thigh transition, right edge, row 525",
+      "target": [
+        504,
+        525
+      ],
+      "initial": [
+        501.05973485682085,
+        525
+      ],
+      "final": [
+        501.2164475307342,
+        525
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper arm R, left edge, row 258",
+      "target": [
+        224,
+        258
+      ],
+      "initial": [
+        225.93882939015933,
+        258
+      ],
+      "final": [
+        225.93882939015933,
+        258
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper arm R, right edge, row 258",
+      "target": [
+        279,
+        258
+      ],
+      "initial": [
+        292.13827044588425,
+        258
+      ],
+      "final": [
+        292.13827044588425,
+        258
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper arm L, left edge, row 258",
+      "target": [
+        492,
+        258
+      ],
+      "initial": [
+        473.90177820474037,
+        258
+      ],
+      "final": [
+        473.90177820474037,
+        258
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper arm L, right edge, row 258",
+      "target": [
+        544,
+        258
+      ],
+      "initial": [
+        540.0638272332956,
+        258
+      ],
+      "final": [
+        540.0638272332956,
+        258
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper arm R, left edge, row 278",
+      "target": [
+        215,
+        278
+      ],
+      "initial": [
+        223.59117742737948,
+        278
+      ],
+      "final": [
+        223.59117742737948,
+        278
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper arm R, right edge, row 278",
+      "target": [
+        283,
+        278
+      ],
+      "initial": [
+        288.99040207711147,
+        278
+      ],
+      "final": [
+        288.99040207711147,
+        278
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper arm L, left edge, row 278",
+      "target": [
+        487,
+        278
+      ],
+      "initial": [
+        477.2043831096921,
+        278
+      ],
+      "final": [
+        477.2043831096921,
+        278
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper arm L, right edge, row 278",
+      "target": [
+        553,
+        278
+      ],
+      "initial": [
+        542.73347200685,
+        278
+      ],
+      "final": [
+        542.73347200685,
+        278
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper arm R, left edge, row 300",
+      "target": [
+        211,
+        300
+      ],
+      "initial": [
+        219.54722186246866,
+        300
+      ],
+      "final": [
+        219.54722186246866,
+        300
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper arm R, right edge, row 300",
+      "target": [
+        281,
+        300
+      ],
+      "initial": [
+        283.93889862164554,
+        300
+      ],
+      "final": [
+        283.93889862164554,
+        300
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper arm L, left edge, row 300",
+      "target": [
+        489,
+        300
+      ],
+      "initial": [
+        482.66826616308305,
+        300
+      ],
+      "final": [
+        482.66826616308305,
+        300
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper arm L, right edge, row 300",
+      "target": [
+        557,
+        300
+      ],
+      "initial": [
+        546.6614686779711,
+        300
+      ],
+      "final": [
+        546.6614686779711,
+        300
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "elbow R, left edge, row 330",
+      "target": [
+        205,
+        330
+      ],
+      "initial": [
+        209.09384129326773,
+        330
+      ],
+      "final": [
+        209.09384129326773,
+        330
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "elbow R, right edge, row 330",
+      "target": [
+        272,
+        330
+      ],
+      "initial": [
+        273.8865351772612,
+        330
+      ],
+      "final": [
+        273.8865351772612,
+        330
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "elbow L, left edge, row 330",
+      "target": [
+        498,
+        330
+      ],
+      "initial": [
+        493.4702464851539,
+        330
+      ],
+      "final": [
+        493.4702464851539,
+        330
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "elbow L, right edge, row 330",
+      "target": [
+        563,
+        330
+      ],
+      "initial": [
+        557.9448921369932,
+        330
+      ],
+      "final": [
+        557.9448921369932,
+        330
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forearm R, left edge, row 358",
+      "target": [
+        192,
+        358
+      ],
+      "initial": [
+        198.4917482215962,
+        358
+      ],
+      "final": [
+        198.4917482215962,
+        358
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forearm R, right edge, row 358",
+      "target": [
+        264,
+        358
+      ],
+      "initial": [
+        267.0592354452247,
+        358
+      ],
+      "final": [
+        267.0592354452247,
+        358
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forearm L, left edge, row 358",
+      "target": [
+        503,
+        358
+      ],
+      "initial": [
+        500.67585027479345,
+        358
+      ],
+      "final": [
+        500.67585027479345,
+        358
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forearm L, right edge, row 358",
+      "target": [
+        576,
+        358
+      ],
+      "initial": [
+        569.1034005651634,
+        358
+      ],
+      "final": [
+        569.1034005651634,
+        358
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forearm R, left edge, row 382",
+      "target": [
+        187,
+        382
+      ],
+      "initial": [
+        193.5157217252898,
+        382
+      ],
+      "final": [
+        193.5157217252898,
+        382
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forearm R, right edge, row 382",
+      "target": [
+        261,
+        382
+      ],
+      "initial": [
+        261.61420323997345,
+        382
+      ],
+      "final": [
+        261.61420323997345,
+        382
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forearm L, left edge, row 382",
+      "target": [
+        507,
+        382
+      ],
+      "initial": [
+        505.7828081866072,
+        382
+      ],
+      "final": [
+        505.7828081866072,
+        382
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forearm L, right edge, row 382",
+      "target": [
+        580,
+        382
+      ],
+      "initial": [
+        573.8719553799925,
+        382
+      ],
+      "final": [
+        573.8719553799925,
+        382
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forearm R, left edge, row 406",
+      "target": [
+        185,
+        406
+      ],
+      "initial": [
+        193.10613599383345,
+        406
+      ],
+      "final": [
+        193.10613599383345,
+        406
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forearm R, right edge, row 406",
+      "target": [
+        254,
+        406
+      ],
+      "initial": [
+        251.33354468850763,
+        406
+      ],
+      "final": [
+        251.33354468850763,
+        406
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forearm L, left edge, row 406",
+      "target": [
+        513,
+        406
+      ],
+      "initial": [
+        516.4124897988979,
+        406
+      ],
+      "final": [
+        516.4124897988979,
+        406
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forearm L, right edge, row 406",
+      "target": [
+        582,
+        406
+      ],
+      "initial": [
+        574.131747563077,
+        406
+      ],
+      "final": [
+        574.131747563077,
+        406
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "distal forearm R, left edge, row 430",
+      "target": [
+        185,
+        430
+      ],
+      "initial": [
+        192.0099107233042,
+        430
+      ],
+      "final": [
+        192.0099107233042,
+        430
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "distal forearm R, right edge, row 430",
+      "target": [
+        241,
+        430
+      ],
+      "initial": [
+        233.56072323166063,
+        430
+      ],
+      "final": [
+        233.56072323166063,
+        430
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "distal forearm L, left edge, row 430",
+      "target": [
+        527,
+        430
+      ],
+      "initial": [
+        533.9029398651238,
+        430
+      ],
+      "final": [
+        533.9029398651238,
+        430
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "distal forearm L, right edge, row 430",
+      "target": [
+        581,
+        430
+      ],
+      "initial": [
+        574.9682841716705,
+        430
+      ],
+      "final": [
+        574.9682841716705,
+        430
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "wrist taper R, left edge, row 458",
+      "target": [
+        185,
+        458
+      ],
+      "initial": [
+        189.04662910334525,
+        458
+      ],
+      "final": [
+        189.04662910334525,
+        458
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "wrist taper R, right edge, row 458",
+      "target": [
+        228,
+        458
+      ],
+      "initial": [
+        221.62049022081058,
+        458
+      ],
+      "final": [
+        221.62049022081058,
+        458
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "wrist taper L, left edge, row 458",
+      "target": [
+        540,
+        458
+      ],
+      "initial": [
+        545.6098297229782,
+        458
+      ],
+      "final": [
+        545.6098297229782,
+        458
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "wrist taper L, right edge, row 458",
+      "target": [
+        583,
+        458
+      ],
+      "initial": [
+        577.7733445106205,
+        458
+      ],
+      "final": [
+        577.7733445106205,
+        458
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper thigh R, left edge, row 548",
+      "target": [
+        264,
+        548
+      ],
+      "initial": [
+        261.55807077524446,
+        548
+      ],
+      "final": [
+        261.28727420123886,
+        548
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper thigh R, right edge, row 548",
+      "target": [
+        384,
+        548
+      ],
+      "initial": [
+        376.8069505441448,
+        548
+      ],
+      "final": [
+        376.8203487164107,
+        548
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper thigh L, left edge, row 548",
+      "target": [
+        386,
+        548
+      ],
+      "initial": [
+        388.42063053435095,
+        548
+      ],
+      "final": [
+        388.4069190126806,
+        548
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper thigh L, right edge, row 548",
+      "target": [
+        506,
+        548
+      ],
+      "initial": [
+        503.71541307198794,
+        548
+      ],
+      "final": [
+        503.9895341704328,
+        548
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "thigh R, left edge, row 594",
+      "target": [
+        265,
+        594
+      ],
+      "initial": [
+        260.8061317373858,
+        594
+      ],
+      "final": [
+        260.64427568429625,
+        594
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "thigh R, right edge, row 594",
+      "target": [
+        377,
+        594
+      ],
+      "initial": [
+        369.7755957123133,
+        594
+      ],
+      "final": [
+        370.0625649432631,
+        594
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "thigh L, left edge, row 594",
+      "target": [
+        393,
+        594
+      ],
+      "initial": [
+        395.7994842472158,
+        594
+      ],
+      "final": [
+        395.5122387447653,
+        594
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "thigh L, right edge, row 594",
+      "target": [
+        505,
+        594
+      ],
+      "initial": [
+        504.679193846583,
+        594
+      ],
+      "final": [
+        504.83071028188493,
+        594
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower thigh R, left edge, row 620",
+      "target": [
+        269,
+        620
+      ],
+      "initial": [
+        263.45088484773163,
+        620
+      ],
+      "final": [
+        263.4444789938142,
+        620
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower thigh R, right edge, row 620",
+      "target": [
+        369,
+        620
+      ],
+      "initial": [
+        362.18765380711284,
+        620
+      ],
+      "final": [
+        362.45437494357355,
+        620
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower thigh L, left edge, row 620",
+      "target": [
+        401,
+        620
+      ],
+      "initial": [
+        403.52010991731726,
+        620
+      ],
+      "final": [
+        403.2552322529551,
+        620
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower thigh L, right edge, row 620",
+      "target": [
+        501,
+        620
+      ],
+      "initial": [
+        502.09314876389584,
+        620
+      ],
+      "final": [
+        502.0993255844454,
+        620
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower thigh R, left edge, row 644",
+      "target": [
+        275,
+        644
+      ],
+      "initial": [
+        266.50654721960535,
+        644
+      ],
+      "final": [
+        266.50518797922825,
+        644
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower thigh R, right edge, row 644",
+      "target": [
+        360,
+        644
+      ],
+      "initial": [
+        354.28191829971195,
+        644
+      ],
+      "final": [
+        354.43530076444586,
+        644
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower thigh L, left edge, row 644",
+      "target": [
+        409,
+        644
+      ],
+      "initial": [
+        411.5783812951296,
+        644
+      ],
+      "final": [
+        411.4283556427058,
+        644
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower thigh L, right edge, row 644",
+      "target": [
+        495,
+        644
+      ],
+      "initial": [
+        499.215700948232,
+        644
+      ],
+      "final": [
+        499.21693917690857,
+        644
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "knee outline R, left edge, row 688",
+      "target": [
+        274,
+        688
+      ],
+      "initial": [
+        266.06852262565457,
+        688
+      ],
+      "final": [
+        266.06852262565457,
+        688
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "knee outline R, right edge, row 688",
+      "target": [
+        352,
+        688
+      ],
+      "initial": [
+        338.0440464550972,
+        688
+      ],
+      "final": [
+        338.0440464550972,
+        688
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "knee outline L, left edge, row 688",
+      "target": [
+        417,
+        688
+      ],
+      "initial": [
+        428.1179070943285,
+        688
+      ],
+      "final": [
+        428.1179070943285,
+        688
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "knee outline L, right edge, row 688",
+      "target": [
+        495,
+        688
+      ],
+      "initial": [
+        499.9420907486019,
+        688
+      ],
+      "final": [
+        499.9420907486019,
+        688
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper calf R, left edge, row 735",
+      "target": [
+        260,
+        735
+      ],
+      "initial": [
+        253.45641128088423,
+        735
+      ],
+      "final": [
+        253.45641128088423,
+        735
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper calf R, right edge, row 735",
+      "target": [
+        344,
+        735
+      ],
+      "initial": [
+        335.7039402825034,
+        735
+      ],
+      "final": [
+        335.7039402825034,
+        735
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper calf L, left edge, row 735",
+      "target": [
+        425,
+        735
+      ],
+      "initial": [
+        429.81767177833166,
+        735
+      ],
+      "final": [
+        429.81767177833166,
+        735
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "upper calf L, right edge, row 735",
+      "target": [
+        508,
+        735
+      ],
+      "initial": [
+        512.6574279291042,
+        735
+      ],
+      "final": [
+        512.6574279291042,
+        735
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "calf belly R, left edge, row 758",
+      "target": [
+        254,
+        758
+      ],
+      "initial": [
+        250.8605132820764,
+        758
+      ],
+      "final": [
+        250.8605132820764,
+        758
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "calf belly R, right edge, row 758",
+      "target": [
+        348,
+        758
+      ],
+      "initial": [
+        340.6873521394403,
+        758
+      ],
+      "final": [
+        340.6873521394403,
+        758
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "calf belly L, left edge, row 758",
+      "target": [
+        421,
+        758
+      ],
+      "initial": [
+        424.6841881043317,
+        758
+      ],
+      "final": [
+        424.6841881043317,
+        758
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "calf belly L, right edge, row 758",
+      "target": [
+        513,
+        758
+      ],
+      "initial": [
+        514.954452967495,
+        758
+      ],
+      "final": [
+        514.954452967495,
+        758
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "calf belly R, left edge, row 777",
+      "target": [
+        254,
+        777
+      ],
+      "initial": [
+        249.66097134729478,
+        777
+      ],
+      "final": [
+        249.66097134729478,
+        777
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "calf belly R, right edge, row 777",
+      "target": [
+        347,
+        777
+      ],
+      "initial": [
+        341.26203898093684,
+        777
+      ],
+      "final": [
+        341.26203898093684,
+        777
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "calf belly L, left edge, row 777",
+      "target": [
+        421,
+        777
+      ],
+      "initial": [
+        424.47179104615867,
+        777
+      ],
+      "final": [
+        424.47179104615867,
+        777
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "calf belly L, right edge, row 777",
+      "target": [
+        513,
+        777
+      ],
+      "initial": [
+        516.1088970215417,
+        777
+      ],
+      "final": [
+        516.1088970215417,
+        777
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "calf taper R, left edge, row 805",
+      "target": [
+        260,
+        805
+      ],
+      "initial": [
+        252.74141894160428,
+        805
+      ],
+      "final": [
+        252.74141894160428,
+        805
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "calf taper R, right edge, row 805",
+      "target": [
+        338,
+        805
+      ],
+      "initial": [
+        335.45442002259045,
+        805
+      ],
+      "final": [
+        335.45442002259045,
+        805
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "calf taper L, left edge, row 805",
+      "target": [
+        429,
+        805
+      ],
+      "initial": [
+        430.60219027465973,
+        805
+      ],
+      "final": [
+        430.60219027465973,
+        805
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "calf taper L, right edge, row 805",
+      "target": [
+        508,
+        805
+      ],
+      "initial": [
+        512.7170053581365,
+        805
+      ],
+      "final": [
+        512.7170053581365,
+        805
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower calf R, left edge, row 854",
+      "target": [
+        267,
+        854
+      ],
+      "initial": [
+        259.9943535994774,
+        854
+      ],
+      "final": [
+        259.9943535994774,
+        854
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower calf R, right edge, row 854",
+      "target": [
+        324,
+        854
+      ],
+      "initial": [
+        317.5541843103515,
+        854
+      ],
+      "final": [
+        317.5541843103515,
+        854
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower calf L, left edge, row 854",
+      "target": [
+        444,
+        854
+      ],
+      "initial": [
+        448.6440565314391,
+        854
+      ],
+      "final": [
+        448.6440565314391,
+        854
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "lower calf L, right edge, row 854",
+      "target": [
+        501,
+        854
+      ],
+      "initial": [
+        505.3336976615702,
+        854
+      ],
+      "final": [
+        505.3336976615702,
+        854
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "ankle taper R, left edge, row 900",
+      "target": [
+        272,
+        900
+      ],
+      "initial": [
+        267.2287264385688,
+        900
+      ],
+      "final": [
+        267.2287264385688,
+        900
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "ankle taper R, right edge, row 900",
+      "target": [
+        319,
+        900
+      ],
+      "initial": [
+        303.3458065185958,
+        900
+      ],
+      "final": [
+        303.3458065185958,
+        900
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "ankle taper L, left edge, row 900",
+      "target": [
+        449,
+        900
+      ],
+      "initial": [
+        462.46004792247504,
+        900
+      ],
+      "final": [
+        462.46004792247504,
+        900
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "ankle taper L, right edge, row 900",
+      "target": [
+        496,
+        900
+      ],
+      "initial": [
+        498.08647630297924,
+        900
+      ],
+      "final": [
+        498.08647630297924,
+        900
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "neck, left edge, row 150",
+      "target": [
+        314,
+        150
+      ],
+      "initial": [
+        317.02934570464606,
+        150
+      ],
+      "final": [
+        316.85485892109483,
+        150
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "neck, right edge, row 150",
+      "target": [
+        414,
+        150
+      ],
+      "initial": [
+        410.2978535774216,
+        150
+      ],
+      "final": [
+        410.5836029089648,
+        150
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "neck-to-shoulder slope, left edge, row 170",
+      "target": [
+        300,
+        170
+      ],
+      "initial": [
+        296.64017035472,
+        170
+      ],
+      "final": [
+        296.63986135211314,
+        170
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "neck-to-shoulder slope, right edge, row 170",
+      "target": [
+        408,
+        170
+      ],
+      "initial": [
+        405.9798815658394,
+        170
+      ],
+      "final": [
+        406.18243103936857,
+        170
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper shoulder depth, left edge, row 185",
+      "target": [
+        292,
+        185
+      ],
+      "initial": [
+        289.7018461671739,
+        185
+      ],
+      "final": [
+        289.7018461671739,
+        185
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper shoulder depth, right edge, row 185",
+      "target": [
+        421,
+        185
+      ],
+      "initial": [
+        408.20522611622255,
+        185
+      ],
+      "final": [
+        408.3426816305349,
+        185
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "deltoid and upper chest depth, left edge, row 210",
+      "target": [
+        283,
+        210
+      ],
+      "initial": [
+        284.3051973041923,
+        210
+      ],
+      "final": [
+        284.3051973041923,
+        210
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "deltoid and upper chest depth, right edge, row 210",
+      "target": [
+        439,
+        210
+      ],
+      "initial": [
+        435.605517022878,
+        210
+      ],
+      "final": [
+        435.605517022878,
+        210
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper chest depth, left edge, row 235",
+      "target": [
+        278,
+        235
+      ],
+      "initial": [
+        281.68196938892527,
+        235
+      ],
+      "final": [
+        281.68196938892527,
+        235
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper chest depth, right edge, row 235",
+      "target": [
+        452,
+        235
+      ],
+      "initial": [
+        453.25897932322476,
+        235
+      ],
+      "final": [
+        453.25897932322476,
+        235
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "chest depth, left edge, row 253",
+      "target": [
+        278,
+        253
+      ],
+      "initial": [
+        283.2108034731051,
+        253
+      ],
+      "final": [
+        283.2108034731051,
+        253
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "chest depth, right edge, row 253",
+      "target": [
+        457,
+        253
+      ],
+      "initial": [
+        459.10188741143526,
+        253
+      ],
+      "final": [
+        459.10188741143526,
+        253
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "chest depth, left edge, row 280",
+      "target": [
+        284,
+        280
+      ],
+      "initial": [
+        285.01813020724063,
+        280
+      ],
+      "final": [
+        285.01813020724063,
+        280
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "chest depth, right edge, row 280",
+      "target": [
+        452,
+        280
+      ],
+      "initial": [
+        461.9309324102785,
+        280
+      ],
+      "final": [
+        461.9309324102785,
+        280
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "rib cage depth, left edge, row 315",
+      "target": [
+        296,
+        315
+      ],
+      "initial": [
+        292.3330318187802,
+        315
+      ],
+      "final": [
+        292.3330318187802,
+        315
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "rib cage depth, right edge, row 315",
+      "target": [
+        455,
+        315
+      ],
+      "initial": [
+        455.06561634966516,
+        315
+      ],
+      "final": [
+        455.06561634966516,
+        315
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper abdomen depth, left edge, row 350",
+      "target": [
+        306,
+        350
+      ],
+      "initial": [
+        303.3743010540926,
+        350
+      ],
+      "final": [
+        303.3743010540926,
+        350
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper abdomen depth, right edge, row 350",
+      "target": [
+        454,
+        350
+      ],
+      "initial": [
+        454.4440666439623,
+        350
+      ],
+      "final": [
+        454.4440666439623,
+        350
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "abdomen depth, left edge, row 380",
+      "target": [
+        312,
+        380
+      ],
+      "initial": [
+        313.09227335477834,
+        380
+      ],
+      "final": [
+        313.09227335477834,
+        380
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "abdomen depth, right edge, row 380",
+      "target": [
+        453,
+        380
+      ],
+      "initial": [
+        452.99437753409336,
+        380
+      ],
+      "final": [
+        452.99437753409336,
+        380
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "abdomen depth, left edge, row 398",
+      "target": [
+        315,
+        398
+      ],
+      "initial": [
+        317.58342650012946,
+        398
+      ],
+      "final": [
+        317.58342650012946,
+        398
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "abdomen depth, right edge, row 398",
+      "target": [
+        454,
+        398
+      ],
+      "initial": [
+        453.63342469856883,
+        398
+      ],
+      "final": [
+        453.63342469856883,
+        398
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "lower abdomen depth, left edge, row 410",
+      "target": [
+        314,
+        410
+      ],
+      "initial": [
+        320.2072961874466,
+        410
+      ],
+      "final": [
+        320.0629298742492,
+        410
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "lower abdomen depth, right edge, row 410",
+      "target": [
+        453,
+        410
+      ],
+      "initial": [
+        455.34883264187124,
+        410
+      ],
+      "final": [
+        455.34883264187124,
+        410
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "waistband depth, left edge, row 437",
+      "target": [
+        301,
+        437
+      ],
+      "initial": [
+        308.40488876822695,
+        437
+      ],
+      "final": [
+        307.83598061203855,
+        437
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "waistband depth, right edge, row 437",
+      "target": [
+        450,
+        437
+      ],
+      "initial": [
+        455.89018491084346,
+        437
+      ],
+      "final": [
+        455.89018491084346,
+        437
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "gluteal depth, left edge, row 450",
+      "target": [
+        296,
+        450
+      ],
+      "initial": [
+        298.8355853342666,
+        450
+      ],
+      "final": [
+        298.4533989813814,
+        450
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "gluteal depth, right edge, row 450",
+      "target": [
+        449,
+        450
+      ],
+      "initial": [
+        454.6187106207488,
+        450
+      ],
+      "final": [
+        454.6187106207488,
+        450
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "pelvis depth, left edge, row 465",
+      "target": [
+        292,
+        465
+      ],
+      "initial": [
+        293.4631184312064,
+        465
+      ],
+      "final": [
+        293.06138692442585,
+        465
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "pelvis depth, right edge, row 465",
+      "target": [
+        450,
+        465
+      ],
+      "initial": [
+        452.36075145854585,
+        465
+      ],
+      "final": [
+        452.36075145854585,
+        465
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "pelvis depth, left edge, row 481",
+      "target": [
+        292,
+        481
+      ],
+      "initial": [
+        290.6482846588231,
+        481
+      ],
+      "final": [
+        290.4001248890978,
+        481
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "pelvis depth, right edge, row 481",
+      "target": [
+        448,
+        481
+      ],
+      "initial": [
+        446.69260039897875,
+        481
+      ],
+      "final": [
+        446.69260039897875,
+        481
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "pelvis depth, left edge, row 495",
+      "target": [
+        294,
+        495
+      ],
+      "initial": [
+        291.13652506932743,
+        495
+      ],
+      "final": [
+        291.07541651856104,
+        495
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "pelvis depth, right edge, row 495",
+      "target": [
+        447,
+        495
+      ],
+      "initial": [
+        444.329074798646,
+        495
+      ],
+      "final": [
+        444.329074798646,
+        495
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "hip-to-thigh depth, left edge, row 510",
+      "target": [
+        301,
+        510
+      ],
+      "initial": [
+        296.0880355984225,
+        510
+      ],
+      "final": [
+        296.1713868563505,
+        510
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "hip-to-thigh depth, right edge, row 510",
+      "target": [
+        447,
+        510
+      ],
+      "initial": [
+        441.16179089080094,
+        510
+      ],
+      "final": [
+        441.16179089080094,
+        510
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "hip-to-thigh depth, left edge, row 525",
+      "target": [
+        312,
+        525
+      ],
+      "initial": [
+        304.3646997817908,
+        525
+      ],
+      "final": [
+        304.4409854498482,
+        525
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "hip-to-thigh depth, right edge, row 525",
+      "target": [
+        448,
+        525
+      ],
+      "initial": [
+        442.8632701537947,
+        525
+      ],
+      "final": [
+        442.8632701537947,
+        525
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper arm depth, left edge, row 258",
+      "target": [
+        286,
+        258
+      ],
+      "initial": [
+        296.71370703542095,
+        258
+      ],
+      "final": [
+        296.71370703542095,
+        258
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper arm depth, right edge, row 258",
+      "target": [
+        387,
+        258
+      ],
+      "initial": [
+        379.99225652045305,
+        258
+      ],
+      "final": [
+        379.99225652045305,
+        258
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper arm depth, left edge, row 280",
+      "target": [
+        287,
+        280
+      ],
+      "initial": [
+        298.9979090052532,
+        280
+      ],
+      "final": [
+        298.9979090052532,
+        280
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper arm depth, right edge, row 280",
+      "target": [
+        386,
+        280
+      ],
+      "initial": [
+        382.35761182488443,
+        280
+      ],
+      "final": [
+        382.35761182488443,
+        280
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper arm depth, left edge, row 302",
+      "target": [
+        294,
+        302
+      ],
+      "initial": [
+        304.4226902316828,
+        302
+      ],
+      "final": [
+        304.4226902316828,
+        302
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper arm depth, right edge, row 302",
+      "target": [
+        381,
+        302
+      ],
+      "initial": [
+        379.9711847393669,
+        302
+      ],
+      "final": [
+        379.9711847393669,
+        302
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "elbow depth, left edge, row 330",
+      "target": [
+        305,
+        330
+      ],
+      "initial": [
+        311.66484539195994,
+        330
+      ],
+      "final": [
+        311.66484539195994,
+        330
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "elbow depth, right edge, row 330",
+      "target": [
+        372,
+        330
+      ],
+      "initial": [
+        376.2886506050567,
+        330
+      ],
+      "final": [
+        376.2886506050567,
+        330
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "forearm depth, left edge, row 355",
+      "target": [
+        306,
+        355
+      ],
+      "initial": [
+        314.35830929679963,
+        355
+      ],
+      "final": [
+        314.35830929679963,
+        355
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "forearm depth, right edge, row 355",
+      "target": [
+        383,
+        355
+      ],
+      "initial": [
+        378.5995428466748,
+        355
+      ],
+      "final": [
+        378.5995428466748,
+        355
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "forearm depth, left edge, row 380",
+      "target": [
+        310,
+        380
+      ],
+      "initial": [
+        315.2974268813901,
+        380
+      ],
+      "final": [
+        315.2974268813901,
+        380
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "forearm depth, right edge, row 380",
+      "target": [
+        389,
+        380
+      ],
+      "initial": [
+        384.76437563350015,
+        380
+      ],
+      "final": [
+        384.76437563350015,
+        380
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "forearm depth, left edge, row 405",
+      "target": [
+        319,
+        405
+      ],
+      "initial": [
+        323.4389059906429,
+        405
+      ],
+      "final": [
+        323.4389059906429,
+        405
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "forearm depth, right edge, row 405",
+      "target": [
+        394,
+        405
+      ],
+      "initial": [
+        386.43282352232734,
+        405
+      ],
+      "final": [
+        386.43282352232734,
+        405
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "distal forearm depth, left edge, row 430",
+      "target": [
+        332,
+        430
+      ],
+      "initial": [
+        338.5624583729735,
+        430
+      ],
+      "final": [
+        338.5624583729735,
+        430
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "distal forearm depth, right edge, row 430",
+      "target": [
+        399,
+        430
+      ],
+      "initial": [
+        389.20726418034644,
+        430
+      ],
+      "final": [
+        389.20726418034644,
+        430
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "wrist taper depth, left edge, row 452",
+      "target": [
+        344,
+        452
+      ],
+      "initial": [
+        351.8402505618222,
+        452
+      ],
+      "final": [
+        351.8402505618222,
+        452
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "wrist taper depth, right edge, row 452",
+      "target": [
+        402,
+        452
+      ],
+      "initial": [
+        394.76829534864777,
+        452
+      ],
+      "final": [
+        394.76829534864777,
+        452
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper thigh depth, left edge, row 548",
+      "target": [
+        313,
+        548
+      ],
+      "initial": [
+        307.20961219936186,
+        548
+      ],
+      "final": [
+        307.14501132092124,
+        548
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper thigh depth, right edge, row 548",
+      "target": [
+        448,
+        548
+      ],
+      "initial": [
+        445.49213674310425,
+        548
+      ],
+      "final": [
+        445.5161496252807,
+        548
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "thigh depth, left edge, row 594",
+      "target": [
+        311,
+        594
+      ],
+      "initial": [
+        310.648091625901,
+        594
+      ],
+      "final": [
+        310.33620136049905,
+        594
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "thigh depth, right edge, row 594",
+      "target": [
+        441,
+        594
+      ],
+      "initial": [
+        443.59860840491643,
+        594
+      ],
+      "final": [
+        443.9014666077242,
+        594
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "lower thigh depth, left edge, row 620",
+      "target": [
+        316,
+        620
+      ],
+      "initial": [
+        320.217082487087,
+        620
+      ],
+      "final": [
+        319.89403317200157,
+        620
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "lower thigh depth, right edge, row 620",
+      "target": [
+        434,
+        620
+      ],
+      "initial": [
+        433.8982101020539,
+        620
+      ],
+      "final": [
+        434.27096864206817,
+        620
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "lower thigh depth, left edge, row 644",
+      "target": [
+        321,
+        644
+      ],
+      "initial": [
+        328.01602077428356,
+        644
+      ],
+      "final": [
+        327.85804948140213,
+        644
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "lower thigh depth, right edge, row 644",
+      "target": [
+        425,
+        644
+      ],
+      "initial": [
+        423.8317490124295,
+        644
+      ],
+      "final": [
+        424.04996324614365,
+        644
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "knee outline depth, left edge, row 688",
+      "target": [
+        322,
+        688
+      ],
+      "initial": [
+        328.73884532259007,
+        688
+      ],
+      "final": [
+        328.73884532259007,
+        688
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "knee outline depth, right edge, row 688",
+      "target": [
+        413,
+        688
+      ],
+      "initial": [
+        408.6407906694489,
+        688
+      ],
+      "final": [
+        408.6636606776367,
+        688
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper calf depth, left edge, row 735",
+      "target": [
+        301,
+        735
+      ],
+      "initial": [
+        301.06543567700504,
+        735
+      ],
+      "final": [
+        301.06543567700504,
+        735
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "upper calf depth, right edge, row 735",
+      "target": [
+        395,
+        735
+      ],
+      "initial": [
+        393.9559885687666,
+        735
+      ],
+      "final": [
+        393.9559885687666,
+        735
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "calf belly depth, left edge, row 758",
+      "target": [
+        296,
+        758
+      ],
+      "initial": [
+        293.9433836931542,
+        758
+      ],
+      "final": [
+        293.9433836931542,
+        758
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "calf belly depth, right edge, row 758",
+      "target": [
+        392,
+        758
+      ],
+      "initial": [
+        391.6090411677907,
+        758
+      ],
+      "final": [
+        391.6090411677907,
+        758
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "calf belly depth, left edge, row 777",
+      "target": [
+        296,
+        777
+      ],
+      "initial": [
+        293.2542289084365,
+        777
+      ],
+      "final": [
+        293.2542289084365,
+        777
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "calf belly depth, right edge, row 777",
+      "target": [
+        391,
+        777
+      ],
+      "initial": [
+        388.8881712357476,
+        777
+      ],
+      "final": [
+        388.8881712357476,
+        777
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "calf taper depth, left edge, row 805",
+      "target": [
+        304,
+        805
+      ],
+      "initial": [
+        297.54365642105006,
+        805
+      ],
+      "final": [
+        297.54365642105006,
+        805
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "calf taper depth, right edge, row 805",
+      "target": [
+        385,
+        805
+      ],
+      "initial": [
+        383.62417106054323,
+        805
+      ],
+      "final": [
+        383.62417106054323,
+        805
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "lower calf depth, left edge, row 854",
+      "target": [
+        311,
+        854
+      ],
+      "initial": [
+        309.2725075084315,
+        854
+      ],
+      "final": [
+        309.2725075084315,
+        854
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "lower calf depth, right edge, row 854",
+      "target": [
+        377,
+        854
+      ],
+      "initial": [
+        372.36609190773237,
+        854
+      ],
+      "final": [
+        372.36609190773237,
+        854
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "ankle taper depth, left edge, row 900",
+      "target": [
+        313,
+        900
+      ],
+      "initial": [
+        315.361010741085,
+        900
+      ],
+      "final": [
+        315.361010741085,
+        900
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "ankle taper depth, right edge, row 900",
+      "target": [
+        377,
+        900
+      ],
+      "initial": [
+        366.8322339216175,
+        900
+      ],
+      "final": [
+        366.8322339216175,
+        900
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "neck, left edge, row 140",
+      "target": [
+        320,
+        140
+      ],
+      "initial": [
+        323.95802936657253,
+        140
+      ],
+      "final": [
+        323.94864449418,
+        140
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "neck, right edge, row 140",
+      "target": [
+        447,
+        140
+      ],
+      "initial": [
+        448.36473479569156,
+        140
+      ],
+      "final": [
+        448.3687420158703,
+        140
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "neck, left edge, row 150",
+      "target": [
+        305,
+        150
+      ],
+      "initial": [
+        280.38901266301934,
+        150
+      ],
+      "final": [
+        280.38901266301934,
+        150
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "neck, right edge, row 150",
+      "target": [
+        462,
+        150
+      ],
+      "initial": [
+        491.03616044456356,
+        150
+      ],
+      "final": [
+        491.03616044456356,
+        150
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "neck-to-shoulder slope, left edge, row 160",
+      "target": [
+        291,
+        160
+      ],
+      "initial": [
+        265.02020699566106,
+        160
+      ],
+      "final": [
+        265.02020699566106,
+        160
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "neck-to-shoulder slope, right edge, row 160",
+      "target": [
+        477,
+        160
+      ],
+      "initial": [
+        505.8195673472757,
+        160
+      ],
+      "final": [
+        505.8195673472757,
+        160
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "neck-to-shoulder slope, left edge, row 170",
+      "target": [
+        272,
+        170
+      ],
+      "initial": [
+        253.5384593499871,
+        170
+      ],
+      "final": [
+        253.5384593499871,
+        170
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "neck-to-shoulder slope, right edge, row 170",
+      "target": [
+        496,
+        170
+      ],
+      "initial": [
+        516.9332629562693,
+        170
+      ],
+      "final": [
+        516.9332629562693,
+        170
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper shoulder, left edge, row 185",
+      "target": [
+        247,
+        185
+      ],
+      "initial": [
+        239.37398246764,
+        185
+      ],
+      "final": [
+        239.37398246764,
+        185
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper shoulder, right edge, row 185",
+      "target": [
+        520,
+        185
+      ],
+      "initial": [
+        530.2165022766674,
+        185
+      ],
+      "final": [
+        530.2165022766674,
+        185
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "deltoid envelope, left edge, row 210",
+      "target": [
+        230,
+        210
+      ],
+      "initial": [
+        230.55794166435652,
+        210
+      ],
+      "final": [
+        230.55794166435652,
+        210
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "deltoid envelope, right edge, row 210",
+      "target": [
+        537,
+        210
+      ],
+      "initial": [
+        538.3006869389169,
+        210
+      ],
+      "final": [
+        538.3006869389169,
+        210
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "deltoid envelope, left edge, row 235",
+      "target": [
+        224,
+        235
+      ],
+      "initial": [
+        229.46546031078412,
+        235
+      ],
+      "final": [
+        229.46546031078412,
+        235
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "deltoid envelope, right edge, row 235",
+      "target": [
+        542,
+        235
+      ],
+      "initial": [
+        539.2101042445115,
+        235
+      ],
+      "final": [
+        539.2101042445115,
+        235
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "back and arm envelope, left edge, row 253",
+      "target": [
+        226,
+        253
+      ],
+      "initial": [
+        227.83621162623672,
+        253
+      ],
+      "final": [
+        227.83621162623672,
+        253
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "back and arm envelope, right edge, row 253",
+      "target": [
+        540,
+        253
+      ],
+      "initial": [
+        540.2641551798932,
+        253
+      ],
+      "final": [
+        540.2641551798932,
+        253
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "back and arm envelope, left edge, row 292",
+      "target": [
+        212,
+        292
+      ],
+      "initial": [
+        221.97839094850755,
+        292
+      ],
+      "final": [
+        221.97839094850755,
+        292
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "back and arm envelope, right edge, row 292",
+      "target": [
+        553,
+        292
+      ],
+      "initial": [
+        545.6785634875157,
+        292
+      ],
+      "final": [
+        545.6785634875157,
+        292
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper back width, left edge, row 310",
+      "target": [
+        294,
+        310
+      ],
+      "initial": [
+        291.533252133655,
+        310
+      ],
+      "final": [
+        291.533252133655,
+        310
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper back width, right edge, row 310",
+      "target": [
+        474,
+        310
+      ],
+      "initial": [
+        478.6288816942882,
+        310
+      ],
+      "final": [
+        478.6288816942882,
+        310
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower back width, left edge, row 335",
+      "target": [
+        300,
+        335
+      ],
+      "initial": [
+        297.24352104309855,
+        335
+      ],
+      "final": [
+        297.24352104309855,
+        335
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower back width, right edge, row 335",
+      "target": [
+        467,
+        335
+      ],
+      "initial": [
+        472.96573101475803,
+        335
+      ],
+      "final": [
+        472.96573101475803,
+        335
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper waist, left edge, row 350",
+      "target": [
+        301,
+        350
+      ],
+      "initial": [
+        300.5492251215631,
+        350
+      ],
+      "final": [
+        300.5492251215631,
+        350
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper waist, right edge, row 350",
+      "target": [
+        467,
+        350
+      ],
+      "initial": [
+        469.6092237733291,
+        350
+      ],
+      "final": [
+        469.6092237733291,
+        350
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "waist, left edge, row 365",
+      "target": [
+        298,
+        365
+      ],
+      "initial": [
+        299.3348070579501,
+        365
+      ],
+      "final": [
+        299.3348070579501,
+        365
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "waist, right edge, row 365",
+      "target": [
+        470,
+        365
+      ],
+      "initial": [
+        470.7217014635127,
+        365
+      ],
+      "final": [
+        470.7217014635127,
+        365
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "waist, left edge, row 380",
+      "target": [
+        297,
+        380
+      ],
+      "initial": [
+        296.2780982093694,
+        380
+      ],
+      "final": [
+        296.2780982093694,
+        380
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "waist, right edge, row 380",
+      "target": [
+        471,
+        380
+      ],
+      "initial": [
+        473.62514712798065,
+        380
+      ],
+      "final": [
+        473.62514712798065,
+        380
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower waist, left edge, row 398",
+      "target": [
+        297,
+        398
+      ],
+      "initial": [
+        293.8617636789896,
+        398
+      ],
+      "final": [
+        293.8617636789896,
+        398
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower waist, right edge, row 398",
+      "target": [
+        471,
+        398
+      ],
+      "initial": [
+        476.0117894965611,
+        398
+      ],
+      "final": [
+        476.0117894965611,
+        398
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower waist, left edge, row 410",
+      "target": [
+        293,
+        410
+      ],
+      "initial": [
+        293.2997416367905,
+        410
+      ],
+      "final": [
+        293.3031564217569,
+        410
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower waist, right edge, row 410",
+      "target": [
+        475,
+        410
+      ],
+      "initial": [
+        476.49656481678926,
+        410
+      ],
+      "final": [
+        476.49301665158447,
+        410
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "waistband, left edge, row 437",
+      "target": [
+        285,
+        437
+      ],
+      "initial": [
+        292.6180948570143,
+        437
+      ],
+      "final": [
+        292.7048724690256,
+        437
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "waistband, right edge, row 437",
+      "target": [
+        483,
+        437
+      ],
+      "initial": [
+        477.0874234380586,
+        437
+      ],
+      "final": [
+        477.00087783582086,
+        437
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper pelvis, left edge, row 465",
+      "target": [
+        278,
+        465
+      ],
+      "initial": [
+        281.0508216309862,
+        465
+      ],
+      "final": [
+        281.25443125185745,
+        465
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper pelvis, right edge, row 465",
+      "target": [
+        490,
+        465
+      ],
+      "initial": [
+        487.9876322659671,
+        465
+      ],
+      "final": [
+        487.7863172991987,
+        465
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "pelvis, left edge, row 481",
+      "target": [
+        274,
+        481
+      ],
+      "initial": [
+        273.6755964778052,
+        481
+      ],
+      "final": [
+        273.8856641356677,
+        481
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "pelvis, right edge, row 481",
+      "target": [
+        494,
+        481
+      ],
+      "initial": [
+        495.08390384839026,
+        481
+      ],
+      "final": [
+        494.87350938557034,
+        481
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "pelvis, left edge, row 495",
+      "target": [
+        270,
+        495
+      ],
+      "initial": [
+        269.53109318858736,
+        495
+      ],
+      "final": [
+        269.6573431923442,
+        495
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "pelvis, right edge, row 495",
+      "target": [
+        497,
+        495
+      ],
+      "initial": [
+        499.1669153872106,
+        495
+      ],
+      "final": [
+        499.03374820267373,
+        495
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "hip-to-thigh transition, left edge, row 510",
+      "target": [
+        267,
+        510
+      ],
+      "initial": [
+        267.0533231571511,
+        510
+      ],
+      "final": [
+        267.0460936554025,
+        510
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "hip-to-thigh transition, right edge, row 510",
+      "target": [
+        500,
+        510
+      ],
+      "initial": [
+        501.5707892257494,
+        510
+      ],
+      "final": [
+        501.5674229431777,
+        510
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "hip-to-thigh transition, left edge, row 525",
+      "target": [
+        265,
+        525
+      ],
+      "initial": [
+        265.8716978509184,
+        525
+      ],
+      "final": [
+        265.71451164553685,
+        525
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "hip-to-thigh transition, right edge, row 525",
+      "target": [
+        503,
+        525
+      ],
+      "initial": [
+        502.6286478316355,
+        525
+      ],
+      "final": [
+        502.77377078535847,
+        525
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper arm L, left edge, row 258",
+      "target": [
+        225,
+        258
+      ],
+      "initial": [
+        226.9337228484057,
+        258
+      ],
+      "final": [
+        226.9337228484057,
+        258
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper arm L, right edge, row 258",
+      "target": [
+        278,
+        258
+      ],
+      "initial": [
+        293.09256882259655,
+        258
+      ],
+      "final": [
+        293.09256882259655,
+        258
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper arm R, left edge, row 258",
+      "target": [
+        490,
+        258
+      ],
+      "initial": [
+        474.89044726011826,
+        258
+      ],
+      "final": [
+        474.89044726011826,
+        258
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper arm R, right edge, row 258",
+      "target": [
+        542,
+        258
+      ],
+      "initial": [
+        541.0897446975767,
+        258
+      ],
+      "final": [
+        541.0897446975767,
+        258
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper arm L, left edge, row 288",
+      "target": [
+        213,
+        288
+      ],
+      "initial": [
+        222.77708233807337,
+        288
+      ],
+      "final": [
+        222.77708233807337,
+        288
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper arm L, right edge, row 288",
+      "target": [
+        283,
+        288
+      ],
+      "initial": [
+        287.45744399733667,
+        288
+      ],
+      "final": [
+        287.45744399733667,
+        288
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper arm R, left edge, row 288",
+      "target": [
+        485,
+        288
+      ],
+      "initial": [
+        480.123683723427,
+        288
+      ],
+      "final": [
+        480.123683723427,
+        288
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper arm R, right edge, row 288",
+      "target": [
+        553,
+        288
+      ],
+      "initial": [
+        544.7830281842419,
+        288
+      ],
+      "final": [
+        544.7830281842419,
+        288
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper arm L, left edge, row 310",
+      "target": [
+        211,
+        310
+      ],
+      "initial": [
+        217.10948921362504,
+        310
+      ],
+      "final": [
+        217.10948921362504,
+        310
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper arm L, right edge, row 310",
+      "target": [
+        278,
+        310
+      ],
+      "initial": [
+        280.50877183667905,
+        310
+      ],
+      "final": [
+        280.50877183667905,
+        310
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper arm R, left edge, row 310",
+      "target": [
+        490,
+        310
+      ],
+      "initial": [
+        486.5928606219048,
+        310
+      ],
+      "final": [
+        486.5928606219048,
+        310
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper arm R, right edge, row 310",
+      "target": [
+        555,
+        310
+      ],
+      "initial": [
+        549.9919640088524,
+        310
+      ],
+      "final": [
+        549.9919640088524,
+        310
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "elbow L, left edge, row 330",
+      "target": [
+        203,
+        330
+      ],
+      "initial": [
+        209.0111728057144,
+        330
+      ],
+      "final": [
+        209.0111728057144,
+        330
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "elbow L, right edge, row 330",
+      "target": [
+        269,
+        330
+      ],
+      "initial": [
+        273.5025304510592,
+        330
+      ],
+      "final": [
+        273.5025304510592,
+        330
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "elbow R, left edge, row 330",
+      "target": [
+        498,
+        330
+      ],
+      "initial": [
+        493.1205005998115,
+        330
+      ],
+      "final": [
+        493.1205005998115,
+        330
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "elbow R, right edge, row 330",
+      "target": [
+        564,
+        330
+      ],
+      "initial": [
+        557.9088762369876,
+        330
+      ],
+      "final": [
+        557.9088762369876,
+        330
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "forearm L, left edge, row 358",
+      "target": [
+        191,
+        358
+      ],
+      "initial": [
+        197.84379766899087,
+        358
+      ],
+      "final": [
+        197.84379766899087,
+        358
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "forearm L, right edge, row 358",
+      "target": [
+        261,
+        358
+      ],
+      "initial": [
+        266.2942286939786,
+        358
+      ],
+      "final": [
+        266.2942286939786,
+        358
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "forearm R, left edge, row 358",
+      "target": [
+        506,
+        358
+      ],
+      "initial": [
+        499.9397790125352,
+        358
+      ],
+      "final": [
+        499.9397790125352,
+        358
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "forearm R, right edge, row 358",
+      "target": [
+        575,
+        358
+      ],
+      "initial": [
+        568.5034220248542,
+        358
+      ],
+      "final": [
+        568.5034220248542,
+        358
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "forearm L, left edge, row 382",
+      "target": [
+        188,
+        382
+      ],
+      "initial": [
+        193.09924842180513,
+        382
+      ],
+      "final": [
+        193.09924842180513,
+        382
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "forearm L, right edge, row 382",
+      "target": [
+        256,
+        382
+      ],
+      "initial": [
+        261.1710056216425,
+        382
+      ],
+      "final": [
+        261.1710056216425,
+        382
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "forearm R, left edge, row 382",
+      "target": [
+        510,
+        382
+      ],
+      "initial": [
+        505.3763756953907,
+        382
+      ],
+      "final": [
+        505.3763756953907,
+        382
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "forearm R, right edge, row 382",
+      "target": [
+        578,
+        382
+      ],
+      "initial": [
+        573.4812992304489,
+        382
+      ],
+      "final": [
+        573.4812992304489,
+        382
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "forearm L, left edge, row 406",
+      "target": [
+        186,
+        406
+      ],
+      "initial": [
+        192.8337472623531,
+        406
+      ],
+      "final": [
+        192.8337472623531,
+        406
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "forearm L, right edge, row 406",
+      "target": [
+        247,
+        406
+      ],
+      "initial": [
+        250.5244381357021,
+        406
+      ],
+      "final": [
+        250.5244381357021,
+        406
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "forearm R, left edge, row 406",
+      "target": [
+        519,
+        406
+      ],
+      "initial": [
+        515.6479849334528,
+        406
+      ],
+      "final": [
+        515.6479849334528,
+        406
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "forearm R, right edge, row 406",
+      "target": [
+        580,
+        406
+      ],
+      "initial": [
+        573.8844332250299,
+        406
+      ],
+      "final": [
+        573.8844332250299,
+        406
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "distal forearm L, left edge, row 430",
+      "target": [
+        187,
+        430
+      ],
+      "initial": [
+        191.9849561309285,
+        430
+      ],
+      "final": [
+        191.9849561309285,
+        430
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "distal forearm L, right edge, row 430",
+      "target": [
+        234,
+        430
+      ],
+      "initial": [
+        233.0235618724016,
+        430
+      ],
+      "final": [
+        233.0235618724016,
+        430
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "distal forearm R, left edge, row 430",
+      "target": [
+        533,
+        430
+      ],
+      "initial": [
+        533.4110405630553,
+        430
+      ],
+      "final": [
+        533.4110405630553,
+        430
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "distal forearm R, right edge, row 430",
+      "target": [
+        579,
+        430
+      ],
+      "initial": [
+        574.9718005755121,
+        430
+      ],
+      "final": [
+        574.9718005755121,
+        430
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "wrist taper L, left edge, row 458",
+      "target": [
+        185,
+        458
+      ],
+      "initial": [
+        189.17151610721098,
+        458
+      ],
+      "final": [
+        189.17151610721098,
+        458
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "wrist taper L, right edge, row 458",
+      "target": [
+        224,
+        458
+      ],
+      "initial": [
+        221.3200646526255,
+        458
+      ],
+      "final": [
+        221.3200646526255,
+        458
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "wrist taper R, left edge, row 458",
+      "target": [
+        543,
+        458
+      ],
+      "initial": [
+        545.3451891167365,
+        458
+      ],
+      "final": [
+        545.3451891167365,
+        458
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "wrist taper R, right edge, row 458",
+      "target": [
+        581,
+        458
+      ],
+      "initial": [
+        577.9271612097353,
+        458
+      ],
+      "final": [
+        577.9271612097353,
+        458
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper thigh L, left edge, row 548",
+      "target": [
+        263,
+        548
+      ],
+      "initial": [
+        263.2185910598482,
+        548
+      ],
+      "final": [
+        262.94433940385596,
+        548
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper thigh L, right edge, row 548",
+      "target": [
+        382,
+        548
+      ],
+      "initial": [
+        378.5187163431322,
+        548
+      ],
+      "final": [
+        378.5324580743039,
+        548
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper thigh R, left edge, row 548",
+      "target": [
+        386,
+        548
+      ],
+      "initial": [
+        390.13252019243845,
+        548
+      ],
+      "final": [
+        390.11909716736585,
+        548
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper thigh R, right edge, row 548",
+      "target": [
+        505,
+        548
+      ],
+      "initial": [
+        505.390203898869,
+        548
+      ],
+      "final": [
+        505.6609750196563,
+        548
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "thigh L, left edge, row 594",
+      "target": [
+        266,
+        594
+      ],
+      "initial": [
+        262.2417985924024,
+        594
+      ],
+      "final": [
+        262.0906216661652,
+        594
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "thigh L, right edge, row 594",
+      "target": [
+        372,
+        594
+      ],
+      "initial": [
+        371.12210772775444,
+        594
+      ],
+      "final": [
+        371.4094444562029,
+        594
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "thigh R, left edge, row 594",
+      "target": [
+        396,
+        594
+      ],
+      "initial": [
+        397.15435597272165,
+        594
+      ],
+      "final": [
+        396.86735866187485,
+        594
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "thigh R, right edge, row 594",
+      "target": [
+        502,
+        594
+      ],
+      "initial": [
+        506.12990526591466,
+        594
+      ],
+      "final": [
+        506.2919571398681,
+        594
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower thigh L, left edge, row 620",
+      "target": [
+        271,
+        620
+      ],
+      "initial": [
+        264.8230966346755,
+        620
+      ],
+      "final": [
+        264.81692462960723,
+        620
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower thigh L, right edge, row 620",
+      "target": [
+        364,
+        620
+      ],
+      "initial": [
+        363.3939131212142,
+        620
+      ],
+      "final": [
+        363.65877369999913,
+        620
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower thigh R, left edge, row 620",
+      "target": [
+        404,
+        620
+      ],
+      "initial": [
+        404.73459795492647,
+        620
+      ],
+      "final": [
+        404.46789024478005,
+        620
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower thigh R, right edge, row 620",
+      "target": [
+        497,
+        620
+      ],
+      "initial": [
+        503.4792671304363,
+        620
+      ],
+      "final": [
+        503.4856760822297,
+        620
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower thigh L, left edge, row 644",
+      "target": [
+        278,
+        644
+      ],
+      "initial": [
+        267.69092822877417,
+        644
+      ],
+      "final": [
+        267.689695742608,
+        644
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower thigh L, right edge, row 644",
+      "target": [
+        358,
+        644
+      ],
+      "initial": [
+        355.32697500089216,
+        644
+      ],
+      "final": [
+        355.476917606269,
+        644
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower thigh R, left edge, row 644",
+      "target": [
+        410,
+        644
+      ],
+      "initial": [
+        412.63333586837956,
+        644
+      ],
+      "final": [
+        412.479956947674,
+        644
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower thigh R, right edge, row 644",
+      "target": [
+        490,
+        644
+      ],
+      "initial": [
+        500.41528365569764,
+        644
+      ],
+      "final": [
+        500.4166465528596,
+        644
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "knee outline L, left edge, row 688",
+      "target": [
+        275,
+        688
+      ],
+      "initial": [
+        266.9459651322715,
+        688
+      ],
+      "final": [
+        266.9459651322715,
+        688
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "knee outline L, right edge, row 688",
+      "target": [
+        346,
+        688
+      ],
+      "initial": [
+        338.77354670337,
+        688
+      ],
+      "final": [
+        338.77354670337,
+        688
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "knee outline R, left edge, row 688",
+      "target": [
+        422,
+        688
+      ],
+      "initial": [
+        428.8574899899973,
+        688
+      ],
+      "final": [
+        428.8574899899973,
+        688
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "knee outline R, right edge, row 688",
+      "target": [
+        493,
+        688
+      ],
+      "initial": [
+        500.8369337670546,
+        688
+      ],
+      "final": [
+        500.8369337670546,
+        688
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper calf L, left edge, row 735",
+      "target": [
+        257,
+        735
+      ],
+      "initial": [
+        254.21433347304622,
+        735
+      ],
+      "final": [
+        254.21433347304622,
+        735
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper calf L, right edge, row 735",
+      "target": [
+        343,
+        735
+      ],
+      "initial": [
+        337.07177215382876,
+        735
+      ],
+      "final": [
+        337.07177215382876,
+        735
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper calf R, left edge, row 735",
+      "target": [
+        425,
+        735
+      ],
+      "initial": [
+        431.1907047411466,
+        735
+      ],
+      "final": [
+        431.1907047411466,
+        735
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "upper calf R, right edge, row 735",
+      "target": [
+        511,
+        735
+      ],
+      "initial": [
+        513.4341524951438,
+        735
+      ],
+      "final": [
+        513.4341524951438,
+        735
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "calf belly L, left edge, row 758",
+      "target": [
+        253,
+        758
+      ],
+      "initial": [
+        251.91783433235165,
+        758
+      ],
+      "final": [
+        251.91783433235165,
+        758
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "calf belly L, right edge, row 758",
+      "target": [
+        346,
+        758
+      ],
+      "initial": [
+        342.19937896739265,
+        758
+      ],
+      "final": [
+        342.19937896739265,
+        758
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "calf belly R, left edge, row 758",
+      "target": [
+        421,
+        758
+      ],
+      "initial": [
+        426.2012997023155,
+        758
+      ],
+      "final": [
+        426.2012997023155,
+        758
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "calf belly R, right edge, row 758",
+      "target": [
+        514,
+        758
+      ],
+      "initial": [
+        516.0296573219089,
+        758
+      ],
+      "final": [
+        516.0296573219089,
+        758
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "calf belly L, left edge, row 777",
+      "target": [
+        255,
+        777
+      ],
+      "initial": [
+        250.7582995104665,
+        777
+      ],
+      "final": [
+        250.7582995104665,
+        777
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "calf belly L, right edge, row 777",
+      "target": [
+        345,
+        777
+      ],
+      "initial": [
+        342.4036616613517,
+        777
+      ],
+      "final": [
+        342.4036616613517,
+        777
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "calf belly R, left edge, row 777",
+      "target": [
+        423,
+        777
+      ],
+      "initial": [
+        425.6191246386445,
+        777
+      ],
+      "final": [
+        425.6191246386445,
+        777
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "calf belly R, right edge, row 777",
+      "target": [
+        513,
+        777
+      ],
+      "initial": [
+        517.2241025195415,
+        777
+      ],
+      "final": [
+        517.2241025195415,
+        777
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "calf taper L, left edge, row 805",
+      "target": [
+        259,
+        805
+      ],
+      "initial": [
+        254.14913068391385,
+        805
+      ],
+      "final": [
+        254.14913068391385,
+        805
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "calf taper L, right edge, row 805",
+      "target": [
+        333,
+        805
+      ],
+      "initial": [
+        336.2624727122282,
+        805
+      ],
+      "final": [
+        336.2624727122282,
+        805
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "calf taper R, left edge, row 805",
+      "target": [
+        435,
+        805
+      ],
+      "initial": [
+        431.415852883806,
+        805
+      ],
+      "final": [
+        431.415852883806,
+        805
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "calf taper R, right edge, row 805",
+      "target": [
+        508,
+        805
+      ],
+      "initial": [
+        514.1425817580449,
+        805
+      ],
+      "final": [
+        514.1425817580449,
+        805
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower calf L, left edge, row 854",
+      "target": [
+        266,
+        854
+      ],
+      "initial": [
+        261.52022710904436,
+        854
+      ],
+      "final": [
+        261.52022710904436,
+        854
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower calf L, right edge, row 854",
+      "target": [
+        320,
+        854
+      ],
+      "initial": [
+        318.20399104873013,
+        854
+      ],
+      "final": [
+        318.20399104873013,
+        854
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower calf R, left edge, row 854",
+      "target": [
+        447,
+        854
+      ],
+      "initial": [
+        449.2989156677415,
+        854
+      ],
+      "final": [
+        449.2989156677415,
+        854
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "lower calf R, right edge, row 854",
+      "target": [
+        502,
+        854
+      ],
+      "initial": [
+        506.8777229461324,
+        854
+      ],
+      "final": [
+        506.8777229461324,
+        854
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "ankle taper L, left edge, row 900",
+      "target": [
+        269,
+        900
+      ],
+      "initial": [
+        268.75418673114245,
+        900
+      ],
+      "final": [
+        268.75418673114245,
+        900
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "ankle taper L, right edge, row 900",
+      "target": [
+        315,
+        900
+      ],
+      "initial": [
+        304.3773084847052,
+        900
+      ],
+      "final": [
+        304.3773084847052,
+        900
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "ankle taper R, left edge, row 900",
+      "target": [
+        453,
+        900
+      ],
+      "initial": [
+        463.49969411007254,
+        900
+      ],
+      "final": [
+        463.49969411007254,
+        900
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "ankle taper R, right edge, row 900",
+      "target": [
+        499,
+        900
+      ],
+      "initial": [
+        499.63004500005474,
+        900
+      ],
+      "final": [
+        499.63004500005474,
+        900
+      ]
+    },
+    {
+      "kind": "image_landmark",
+      "view": "front",
+      "label": "Ankle center R",
+      "target": [
+        292,
+        939
+      ],
+      "final": [
+        288.785209432156,
+        952.4764744039023
+      ],
+      "feet": [
+        288.785209432156,
+        952.4764744039023
+      ]
+    },
+    {
+      "kind": "image_landmark",
+      "view": "front",
+      "label": "Ankle center L",
+      "target": [
+        475,
+        939
+      ],
+      "final": [
+        476.78647467915283,
+        951.0230869013442
+      ],
+      "feet": [
+        476.78647467915283,
+        951.0230869013442
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "ankle width R, left edge, row 909",
+      "target": [
+        270,
+        909
+      ],
+      "final": [
+        268.652508054167,
+        909
+      ],
+      "feet": [
+        263.9038565882838,
+        909
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "ankle width R, right edge, row 909",
+      "target": [
+        320,
+        909
+      ],
+      "final": [
+        301.9165515506995,
+        909
+      ],
+      "feet": [
+        311.758041167305,
+        909
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "ankle width L, left edge, row 909",
+      "target": [
+        447,
+        909
+      ],
+      "final": [
+        463.8903998138889,
+        909
+      ],
+      "feet": [
+        453.63472891043176,
+        909
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "ankle width L, right edge, row 909",
+      "target": [
+        498,
+        909
+      ],
+      "final": [
+        496.8299677996735,
+        909
+      ],
+      "feet": [
+        501.66718340046776,
+        909
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "instep width R, left edge, row 948",
+      "target": [
+        266,
+        948
+      ],
+      "final": [
+        267.61700229114086,
+        948
+      ],
+      "feet": [
+        257.9701214134177,
+        948
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "instep width R, right edge, row 948",
+      "target": [
+        322,
+        948
+      ],
+      "final": [
+        303.6262204481286,
+        948
+      ],
+      "feet": [
+        313.8852656086864,
+        948
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "instep width L, left edge, row 948",
+      "target": [
+        446,
+        948
+      ],
+      "final": [
+        461.87505835724335,
+        948
+      ],
+      "feet": [
+        451.81898079434524,
+        948
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "instep width L, right edge, row 948",
+      "target": [
+        503,
+        948
+      ],
+      "final": [
+        497.8971427569841,
+        948
+      ],
+      "feet": [
+        507.62947404751554,
+        948
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forefoot width R, left edge, row 974",
+      "target": [
+        249,
+        974
+      ],
+      "final": [
+        263.0697140751157,
+        974
+      ],
+      "feet": [
+        254.93321249079617,
+        974
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forefoot width R, right edge, row 974",
+      "target": [
+        324,
+        974
+      ],
+      "final": [
+        305.354859007722,
+        974
+      ],
+      "feet": [
+        314.9067525007849,
+        974
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forefoot width L, left edge, row 974",
+      "target": [
+        444,
+        974
+      ],
+      "final": [
+        459.52838239739793,
+        974
+      ],
+      "feet": [
+        450.35060986279126,
+        974
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "forefoot width L, right edge, row 974",
+      "target": [
+        519,
+        974
+      ],
+      "final": [
+        503.69935971809286,
+        974
+      ],
+      "feet": [
+        512.0294986680171,
+        974
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "toe fan width R, left edge, row 983",
+      "target": [
+        241,
+        983
+      ],
+      "final": [
+        255.30355986760958,
+        983
+      ],
+      "feet": [
+        244.45370373365876,
+        983
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "toe fan width R, right edge, row 983",
+      "target": [
+        326,
+        983
+      ],
+      "final": [
+        306.02220972296595,
+        983
+      ],
+      "feet": [
+        315.9113475769546,
+        983
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "toe fan width L, left edge, row 983",
+      "target": [
+        443,
+        983
+      ],
+      "final": [
+        458.8251205188462,
+        983
+      ],
+      "feet": [
+        449.6470463298893,
+        983
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "front",
+      "label": "toe fan width L, right edge, row 983",
+      "target": [
+        526,
+        983
+      ],
+      "final": [
+        512.1411396032769,
+        983
+      ],
+      "feet": [
+        522.9991405830843,
+        983
+      ]
+    },
+    {
+      "kind": "image_landmark",
+      "view": "right",
+      "label": "Ankle center R",
+      "target": [
+        350,
+        942
+      ],
+      "final": [
+        341.9823599596468,
+        952.4024681430348
+      ],
+      "feet": [
+        341.9823599596468,
+        952.4024681430348
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "ankle depth R, left edge, row 909",
+      "target": [
+        312,
+        909
+      ],
+      "final": [
+        315.4988826177347,
+        909
+      ],
+      "feet": [
+        310.42311898476504,
+        909
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "ankle depth R, right edge, row 909",
+      "target": [
+        380,
+        909
+      ],
+      "final": [
+        366.80724675956634,
+        909
+      ],
+      "feet": [
+        372.2969821313658,
+        909
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "ankle and instep depth R, left edge, row 935",
+      "target": [
+        307,
+        935
+      ],
+      "final": [
+        313.76739371828796,
+        935
+      ],
+      "feet": [
+        306.7860624392053,
+        935
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "ankle and instep depth R, right edge, row 935",
+      "target": [
+        393,
+        935
+      ],
+      "final": [
+        370.30354394503297,
+        935
+      ],
+      "feet": [
+        378.1591734819695,
+        935
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "rearfoot and arch depth R, left edge, row 956",
+      "target": [
+        303,
+        956
+      ],
+      "final": [
+        307.99583419956076,
+        956
+      ],
+      "feet": [
+        301.207767254194,
+        956
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "rearfoot and arch depth R, right edge, row 956",
+      "target": [
+        427,
+        956
+      ],
+      "final": [
+        387.90640992549714,
+        956
+      ],
+      "feet": [
+        399.5728481169494,
+        956
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "heel-to-toe breadth near the floor R, left edge, row 978",
+      "target": [
+        303,
+        978
+      ],
+      "final": [
+        305.7745486843177,
+        978
+      ],
+      "feet": [
+        299.0042349687222,
+        978
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "right",
+      "label": "heel-to-toe breadth near the floor R, right edge, row 978",
+      "target": [
+        482,
+        978
+      ],
+      "final": [
+        428.9300703854028,
+        978
+      ],
+      "feet": [
+        449.7749300908587,
+        978
+      ]
+    },
+    {
+      "kind": "image_landmark",
+      "view": "right",
+      "label": "Right heel outline end",
+      "target": [
+        304,
+        975
+      ],
+      "final": [
+        305.2816988279685,
+        970.8234567941122
+      ],
+      "feet": [
+        298.59335846123247,
+        970.266574239052
+      ]
+    },
+    {
+      "kind": "image_landmark",
+      "view": "right",
+      "label": "Right toe outline end",
+      "target": [
+        482,
+        978
+      ],
+      "final": [
+        454.5414946281589,
+        991.6826162964514
+      ],
+      "feet": [
+        480.33005153234984,
+        991.3777245362988
+      ]
+    },
+    {
+      "kind": "image_landmark",
+      "view": "back",
+      "label": "Ankle center L",
+      "target": [
+        291,
+        938
+      ],
+      "final": [
+        290.03823565285023,
+        951.0091817680703
+      ],
+      "feet": [
+        290.03823565285023,
+        951.0091817680703
+      ]
+    },
+    {
+      "kind": "image_landmark",
+      "view": "back",
+      "label": "Ankle center R",
+      "target": [
+        478,
+        938
+      ],
+      "final": [
+        478.0516913714523,
+        952.5135931241048
+      ],
+      "feet": [
+        478.0516913714523,
+        952.5135931241048
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "ankle width L, left edge, row 909",
+      "target": [
+        268,
+        909
+      ],
+      "final": [
+        270.00647519613415,
+        909
+      ],
+      "feet": [
+        265.1667639846915,
+        909
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "ankle width L, right edge, row 909",
+      "target": [
+        316,
+        909
+      ],
+      "final": [
+        302.94438075885046,
+        909
+      ],
+      "feet": [
+        313.20371996720235,
+        909
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "ankle width R, left edge, row 909",
+      "target": [
+        451,
+        909
+      ],
+      "final": [
+        464.9263357191439,
+        909
+      ],
+      "feet": [
+        455.0907205630591,
+        909
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "ankle width R, right edge, row 909",
+      "target": [
+        500,
+        909
+      ],
+      "final": [
+        498.2037305526293,
+        909
+      ],
+      "feet": [
+        502.9457577899739,
+        909
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "heel collar width L, left edge, row 949",
+      "target": [
+        262,
+        949
+      ],
+      "final": [
+        268.8689704762794,
+        949
+      ],
+      "feet": [
+        259.05152704632553,
+        949
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "heel collar width L, right edge, row 949",
+      "target": [
+        317,
+        949
+      ],
+      "final": [
+        305.0017563531534,
+        949
+      ],
+      "feet": [
+        315.00566903274074,
+        949
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "heel collar width R, left edge, row 949",
+      "target": [
+        450,
+        949
+      ],
+      "final": [
+        463.1586006457592,
+        949
+      ],
+      "feet": [
+        452.9649446134962,
+        949
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "heel collar width R, right edge, row 949",
+      "target": [
+        508,
+        949
+      ],
+      "final": [
+        499.2827357946721,
+        949
+      ],
+      "feet": [
+        509.01032650474565,
+        949
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "heel and forefoot spread L, left edge, row 974",
+      "target": [
+        249,
+        974
+      ],
+      "final": [
+        263.10567229497343,
+        974
+      ],
+      "feet": [
+        254.76840658044225,
+        974
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "heel and forefoot spread L, right edge, row 974",
+      "target": [
+        319,
+        974
+      ],
+      "final": [
+        307.29315781135523,
+        974
+      ],
+      "feet": [
+        316.4709606683924,
+        974
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "heel and forefoot spread R, left edge, row 974",
+      "target": [
+        449,
+        974
+      ],
+      "final": [
+        461.4790713560494,
+        974
+      ],
+      "feet": [
+        451.925350532352,
+        974
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "heel and forefoot spread R, right edge, row 974",
+      "target": [
+        520,
+        974
+      ],
+      "final": [
+        503.7363326045916,
+        974
+      ],
+      "feet": [
+        511.85950972612346,
+        974
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "heel and forefoot spread L, left edge, row 984",
+      "target": [
+        244,
+        984
+      ],
+      "final": [
+        253.572854508571,
+        984
+      ],
+      "feet": [
+        242.1035660915044,
+        984
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "heel and forefoot spread L, right edge, row 984",
+      "target": [
+        321,
+        984
+      ],
+      "final": [
+        308.0414799223269,
+        984
+      ],
+      "feet": [
+        317.0773475174905,
+        984
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "heel and forefoot spread R, left edge, row 984",
+      "target": [
+        448,
+        984
+      ],
+      "final": [
+        460.76123741195744,
+        984
+      ],
+      "feet": [
+        450.61548405083676,
+        984
+      ]
+    },
+    {
+      "kind": "horizontal_contour_sample",
+      "view": "back",
+      "label": "heel and forefoot spread R, right edge, row 984",
+      "target": [
+        524,
+        984
+      ],
+      "final": [
+        512.6160151764517,
+        984
+      ],
+      "feet": [
+        523.9605949846692,
+        984
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "pectoral muscle",
+      "initial": 0.4990510046482086,
+      "optimized": 0.499051,
+      "lower": 0.27905100464820864,
+      "upper": 0.7190510046482086
+    },
+    {
+      "name": "dorsal muscle",
+      "initial": -0.6000000238418579,
+      "optimized": -0.6,
+      "lower": -0.6,
+      "upper": -0.38000002384185794
+    },
+    {
+      "name": "torso depth",
+      "initial": 0.18962599337100983,
+      "optimized": 0.189626,
+      "lower": -0.030374006628990174,
+      "upper": 0.4096259933710098
+    },
+    {
+      "name": "shoulder distance",
+      "initial": 0.13594600558280945,
+      "optimized": 0.135946,
+      "lower": -0.08405399441719055,
+      "upper": 0.34
+    },
+    {
+      "name": "deltoid muscle",
+      "initial": -0.699999988079071,
+      "optimized": -0.7,
+      "lower": -0.7,
+      "upper": -0.47999998807907107
+    },
+    {
+      "name": "neck width",
+      "initial": -0.02727999910712242,
+      "optimized": -0.02728,
+      "lower": -0.24727999910712242,
+      "upper": 0.19272000089287758
+    },
+    {
+      "name": "neck depth",
+      "initial": 0.5553810000419617,
+      "optimized": 0.600381,
+      "lower": 0.3353810000419617,
+      "upper": 0.7
+    },
+    {
+      "name": "nape depth",
+      "initial": -0.221437007188797,
+      "optimized": -0.266437,
+      "lower": -0.44143700718879697,
+      "upper": -0.001437007188796996
+    },
+    {
+      "name": "neck height",
+      "initial": -0.022012999281287193,
+      "optimized": -0.022013,
+      "lower": -0.2420129992812872,
+      "upper": 0.1979870007187128
+    },
+    {
+      "name": "V-shape",
+      "initial": -0.1430799961090088,
+      "optimized": -0.14308,
+      "lower": -0.35,
+      "upper": 0.07692000389099121
+    },
+    {
+      "name": "chest circumference",
+      "initial": 0.5293290019035339,
+      "optimized": 0.529329,
+      "lower": 0.30932900190353396,
+      "upper": 0.6
+    },
+    {
+      "name": "waist circumference",
+      "initial": -0.1238349974155426,
+      "optimized": -0.123835,
+      "lower": -0.3438349974155426,
+      "upper": 0.0961650025844574
+    },
+    {
+      "name": "stomach tone",
+      "initial": -0.30103999376296997,
+      "optimized": -0.30104,
+      "lower": -0.5210399937629699,
+      "upper": -0.08103999376296997
+    },
+    {
+      "name": "hip width",
+      "initial": 0.01594500057399273,
+      "optimized": 0.015945,
+      "lower": -0.20405499942600727,
+      "upper": 0.23594500057399273
+    },
+    {
+      "name": "hip depth",
+      "initial": 0.3415609896183014,
+      "optimized": 0.341561,
+      "lower": 0.12156098961830139,
+      "upper": 0.5615609896183014
+    },
+    {
+      "name": "hip circumference",
+      "initial": 0.6720240116119385,
+      "optimized": 0.672024,
+      "lower": 0.4520240116119385,
+      "upper": 0.8
+    },
+    {
+      "name": "glute volume",
+      "initial": -0.699999988079071,
+      "optimized": -0.7,
+      "lower": -0.7,
+      "upper": -0.47999998807907107
+    },
+    {
+      "name": "pelvis tone",
+      "initial": 0.25804901123046875,
+      "optimized": 0.303049,
+      "lower": 0.03804901123046875,
+      "upper": 0.4780490112304687
+    },
+    {
+      "name": "hip front/back offset",
+      "initial": -0.003963000141084194,
+      "optimized": -0.003963,
+      "lower": -0.2239630001410842,
+      "upper": 0.2160369998589158
+    },
+    {
+      "name": "upper-arm muscle",
+      "initial": -0.047557998448610306,
+      "optimized": -0.047558,
+      "lower": -0.2675579984486103,
+      "upper": 0.1724420015513897
+    },
+    {
+      "name": "upper-arm width",
+      "initial": 0.0,
+      "optimized": 0.0,
+      "lower": -0.22,
+      "upper": 0.22
+    },
+    {
+      "name": "upper-arm depth",
+      "initial": 0.14499999582767487,
+      "optimized": 0.145,
+      "lower": -0.07500000417232514,
+      "upper": 0.36499999582767484
+    },
+    {
+      "name": "upper-arm circumference",
+      "initial": 0.01966799981892109,
+      "optimized": 0.019668,
+      "lower": -0.2003320001810789,
+      "upper": 0.2396679998189211
+    },
+    {
+      "name": "forearm muscle",
+      "initial": 1.0,
+      "optimized": 1.0,
+      "lower": 0.78,
+      "upper": 1.0
+    },
+    {
+      "name": "forearm width",
+      "initial": 0.0027570000384002924,
+      "optimized": 0.002757,
+      "lower": -0.2172429999615997,
+      "upper": 0.2227570000384003
+    },
+    {
+      "name": "forearm depth",
+      "initial": 0.75,
+      "optimized": 0.75,
+      "lower": 0.53,
+      "upper": 0.75
+    },
+    {
+      "name": "thigh muscle",
+      "initial": 0.3319390118122101,
+      "optimized": 0.376939,
+      "lower": 0.11193901181221008,
+      "upper": 0.5519390118122101
+    },
+    {
+      "name": "thigh width",
+      "initial": -0.40167200565338135,
+      "optimized": -0.401672,
+      "lower": -0.6216720056533813,
+      "upper": -0.18167200565338135
+    },
+    {
+      "name": "thigh depth",
+      "initial": 0.75,
+      "optimized": 0.75,
+      "lower": 0.53,
+      "upper": 0.75
+    },
+    {
+      "name": "thigh circumference",
+      "initial": 0.07704100012779236,
+      "optimized": 0.077041,
+      "lower": -0.14295899987220764,
+      "upper": 0.29704100012779233
+    },
+    {
+      "name": "calf muscle",
+      "initial": 1.0,
+      "optimized": 1.0,
+      "lower": 0.78,
+      "upper": 1.0
+    },
+    {
+      "name": "calf width",
+      "initial": 0.20306700468063354,
+      "optimized": 0.203067,
+      "lower": -0.016932995319366456,
+      "upper": 0.4230670046806335
+    },
+    {
+      "name": "calf depth",
+      "initial": 0.08439400047063828,
+      "optimized": 0.084394,
+      "lower": -0.13560599952936173,
+      "upper": 0.30439400047063825
+    },
+    {
+      "name": "calf circumference",
+      "initial": -0.2513830065727234,
+      "optimized": -0.251383,
+      "lower": -0.47138300657272336,
+      "upper": -0.03138300657272339
+    },
+    {
+      "name": "foot width",
+      "initial": 0.0,
+      "optimized": 1.0,
+      "lower": -0.45,
+      "upper": 1.0
+    },
+    {
+      "name": "foot depth",
+      "initial": 0.0,
+      "optimized": 1.0,
+      "lower": -0.45,
+      "upper": 1.0
+    },
+    {
+      "name": "ankle circumference",
+      "initial": 0.0,
+      "optimized": 0.364125,
+      "lower": -0.45,
+      "upper": 0.75
+    },
+    {
+      "name": "foot front/back position",
+      "initial": 0.0,
+      "optimized": 0.035189,
+      "lower": -0.22,
+      "upper": 0.22
+    },
+    {
+      "name": "left sole trim",
+      "initial": 0.0,
+      "optimized": 0.012114,
+      "lower": -0.09,
+      "upper": 0.09
+    },
+    {
+      "name": "right sole trim",
+      "initial": 0.0,
+      "optimized": 0.01278,
+      "lower": -0.09,
+      "upper": 0.09
+    },
+    {
+      "name": "Shoulder slope and cap",
+      "initial": 0.0,
+      "optimized": 1.0,
+      "lower": 0.0,
+      "upper": 1.0
+    }
+  ],
+  "summary": {
+    "Outline rows": 163,
+    "Regional controls tested": 34,
+    "Sole shifts (Blender units)": 0.0,
+    "Control-mesh crossings": 188,
+    "Ankle and foot observations": 47,
+    "Foot support drift (Blender units)": 2.421438694000244e-08
+  },
+  "diagnostics": {
+    "Ankle and foot comparison": "foot-comparison.jpg",
+    "Ankle and foot landmarks": "foot-outline-review.jpg",
+    "Joint fit comparison": "joint-comparison.jpg",
+    "Knee and ankle alignment": "segment-alignment.jpg",
+    "Torso and shoulders": "torso-comparison.jpg",
+    "Waist and pelvis": "waist-comparison.jpg",
+    "Upper arms and forearms": "arm-comparison.jpg",
+    "Thighs and calves": "leg-comparison.jpg",
+    "Shoulder review": "Stage 4 review/Shoulders.jpg"
+  },
+  "raw_result": "Stage 4 review/shoulder.json",
+  "notes": [
+    "The accepted body adds Shoulder slope and cap at 1.0 to Foot fit. Earlier metrics describe their own stages.",
+    "The full-body scene carries the body-first head placeholder. The accepted Study 07 head remains a separate likeness benchmark."
+  ]
+}

@@ -58,6 +58,8 @@ def publish(folder,manifest,artifact_root=None):
     # Require references and declared model artifacts to exist. In-progress states
     # should omit unavailable paths, so they remain honestly discoverable.
     paths=list(manifest.get("references",{}).values())
+    paths.extend(manifest.get("diagnostics",{}).values())
+    if manifest.get("raw_result"): paths.append(manifest["raw_result"])
     for state in manifest["states"].values():
         paths.extend(state.get("renders",{}).values())
         if state.get("blend"): paths.append(state["blend"])

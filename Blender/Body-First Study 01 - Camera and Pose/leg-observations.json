@@ -1,0 +1,46 @@
+{
+  "image_size": [768, 1024],
+  "shorts_relative_weight": 0.85,
+  "convention": "Top-left reference pixels. Rows are [region, y, left x, right x, uncertainty px, leg, shorts]. R and L are anatomical. The right profile observes the near leg. Fabric edges are measured directly and receive a modest weight reduction.",
+  "views": {
+    "front": [
+      ["upper thigh R", 548, 264, 384, 9, "leg.R", true], ["upper thigh L", 548, 386, 506, 9, "leg.L", true],
+      ["thigh R", 594, 265, 377, 9, "leg.R", true], ["thigh L", 594, 393, 505, 9, "leg.L", true],
+      ["lower thigh R", 620, 269, 369, 9, "leg.R", true], ["lower thigh L", 620, 401, 501, 9, "leg.L", true],
+      ["lower thigh R", 644, 275, 360, 9, "leg.R", false], ["lower thigh L", 644, 409, 495, 9, "leg.L", false],
+      ["knee outline R", 688, 274, 352, 12, "leg.R", false], ["knee outline L", 688, 417, 495, 12, "leg.L", false],
+      ["upper calf R", 735, 260, 344, 9, "leg.R", false], ["upper calf L", 735, 425, 508, 9, "leg.L", false],
+      ["calf belly R", 758, 254, 348, 8, "leg.R", false], ["calf belly L", 758, 421, 513, 8, "leg.L", false],
+      ["calf belly R", 777, 254, 347, 8, "leg.R", false], ["calf belly L", 777, 421, 513, 8, "leg.L", false],
+      ["calf taper R", 805, 260, 338, 9, "leg.R", false], ["calf taper L", 805, 429, 508, 9, "leg.L", false],
+      ["lower calf R", 854, 267, 324, 9, "leg.R", false], ["lower calf L", 854, 444, 501, 9, "leg.L", false],
+      ["ankle taper R", 900, 272, 319, 10, "leg.R", false], ["ankle taper L", 900, 449, 496, 10, "leg.L", false]
+    ],
+    "right": [
+      ["upper thigh depth", 548, 313, 448, 12, "leg.R", true],
+      ["thigh depth", 594, 311, 441, 11, "leg.R", true],
+      ["lower thigh depth", 620, 316, 434, 11, "leg.R", true],
+      ["lower thigh depth", 644, 321, 425, 10, "leg.R", false],
+      ["knee outline depth", 688, 322, 413, 13, "leg.R", false],
+      ["upper calf depth", 735, 301, 395, 10, "leg.R", false],
+      ["calf belly depth", 758, 296, 392, 9, "leg.R", false],
+      ["calf belly depth", 777, 296, 391, 9, "leg.R", false],
+      ["calf taper depth", 805, 304, 385, 10, "leg.R", false],
+      ["lower calf depth", 854, 311, 377, 10, "leg.R", false],
+      ["ankle taper depth", 900, 313, 377, 11, "leg.R", false]
+    ],
+    "back": [
+      ["upper thigh L", 548, 263, 382, 9, "leg.L", true], ["upper thigh R", 548, 386, 505, 9, "leg.R", true],
+      ["thigh L", 594, 266, 372, 9, "leg.L", true], ["thigh R", 594, 396, 502, 9, "leg.R", true],
+      ["lower thigh L", 620, 271, 364, 9, "leg.L", false], ["lower thigh R", 620, 404, 497, 9, "leg.R", false],
+      ["lower thigh L", 644, 278, 358, 9, "leg.L", false], ["lower thigh R", 644, 410, 490, 9, "leg.R", false],
+      ["knee outline L", 688, 275, 346, 12, "leg.L", false], ["knee outline R", 688, 422, 493, 12, "leg.R", false],
+      ["upper calf L", 735, 257, 343, 9, "leg.L", false], ["upper calf R", 735, 425, 511, 9, "leg.R", false],
+      ["calf belly L", 758, 253, 346, 8, "leg.L", false], ["calf belly R", 758, 421, 514, 8, "leg.R", false],
+      ["calf belly L", 777, 255, 345, 8, "leg.L", false], ["calf belly R", 777, 423, 513, 8, "leg.R", false],
+      ["calf taper L", 805, 259, 333, 9, "leg.L", false], ["calf taper R", 805, 435, 508, 9, "leg.R", false],
+      ["lower calf L", 854, 266, 320, 9, "leg.L", false], ["lower calf R", 854, 447, 502, 9, "leg.R", false],
+      ["ankle taper L", 900, 269, 315, 10, "leg.L", false], ["ankle taper R", 900, 453, 499, 10, "leg.R", false]
+    ]
+  }
+}

@@ -3,12 +3,39 @@
 Trueform ID has two goals. The first is to make a display miniature that
 Zoth Trueblood's player recognizes as his character. The second is to let
 someone else bring their own character references and fit an editable
-humanoid head without rewriting the optimizer.
+humanoid character without rewriting the optimizer.
 
 Zoth comes first. We'll build reusable pieces as we need them, then test
-our assumptions on a second face. The milestones below describe intended
+our assumptions on a second character. The milestones below describe intended
 work. The [study notes](README.md#zoth-trueblood-head-studies) document
 what has actually been tried.
+
+## Canonical fitting workflow
+
+Follow this order for full characters. See the [backlog and Zoth audit](BACKLOG.md#zoth-workflow-audit)
+for the current checkpoint. A focused experiment can branch from any saved
+stage. Record its parent and review it before promoting it to the main fit.
+
+| Stage | What changes | Evidence and checks before moving on |
+| --- | --- | --- |
+| 1. Cameras | Start from a neutral rigged human with documented base macros. Fit orientation, scale and framing per unarmored view. | Use front, right and back. Anchor on the midline, crown, neck, pelvis and floor. Exclude limb positions from the initial angle estimate. Record projection assumptions and ambiguity. |
+| 2. Shared pose | Fit spine, head, shoulders, arms, elbows, forearm twist, wrists, hands, hips, knees and feet across all views. | Keep shape fixed. Favor segment directions over lengths, discount occluded joints and check ground contact. Recalibrate once with pose fixed, then freeze the cameras. |
+| 3. Macro build | Fit global controls such as muscle, weight, proportions and height against unarmored outlines and landmarks. | Refit the rig as needed. Isolate small pose corrections and rescore with fixed cameras. Record bounds and tradeoffs by view. |
+| 4. Body | Establish segment lengths, then fit torso and shoulders, waist and pelvis, arms, legs, hands, feet and transitions. | Preserve the macro baseline. Reconcile interacting regions within bounds. Check the latest complete body in rest and posed states, including three-quarter inspection, contact and earlier regional fits. Save the accepted editable body. |
+| 5. Head | Calibrate separate close-up cameras. Fit skull proportions, facial regions and attachments, then reconcile them together. | Use headshots for likeness and body views for overall scale. Preserve the accepted body, pose and body cameras. Measure protected geometry and review the neck boundary explicitly. |
+| 6. Equipment | Fit modular armor and accessories to accepted anatomy using equipped views. | Check silhouette, movement and clearances in the display pose. Keep equipment and print adjustments separate from anatomy. |
+
+For **every pass**, name the question, input checkpoint, references, uncertain
+observations, active controls, bounds and locks. Save an editable candidate,
+settings and comparable before/after evidence by region and view. Report
+regressions, geometry checks, manual edits and unresolved conflicts. Record
+the review decision and rationale separately from solver selection. If an
+earlier stage changes, recheck dependent results against the new baseline.
+
+Keep character-specific picks, weights and artistic choices identifiable.
+Before adding another regional script, check whether an existing fitter can
+use different inputs. Record reusable behavior and any remaining hard-coded
+assumptions. Preserve study paths and historical results during this work.
 
 ## Why inverse design?
 
@@ -41,13 +68,13 @@ assets outside this repository.
 
 ### 1. Make improvement visible
 
-Start each experiment with an accepted head and a specific question.
+Start each experiment with a named checkpoint and a specific question.
 For example, can we improve the ear tips in profile without changing the
 expression in the three-quarter portrait?
 
 - Save the baseline, cameras, active controls, bounds, weights and software
   versions with each run. Record manual adjustments separately.
-- Show before-and-after overlays and errors by view and facial region.
+- Show before-and-after overlays and errors by view and anatomical region.
   Flag regressions even when the combined score improves.
 - Compare candidates under the same cameras. If camera calibration changes,
   show its effect separately so a camera move cannot pass for a better jaw.
@@ -59,17 +86,17 @@ zero weight during that refinement, so we can inspect how the changes
 carried over. Earlier work used the same portrait, which limits what this
 comparison tells us about performance on unseen images.
 
-### 2. Print Zoth's head
+### 2. Review Zoth's body and head
 
-Use a head-only test print at the intended display scale to judge the
-silhouette, eyes, tusks and expression under real lighting. Check the
-export for open surfaces, intersections and fragile details. Keep any
-thickening or support-related edits in a separate print version so they
-don't silently become anatomical assumptions in later fits.
+Review the latest unarmored body before continuing regional face work.
+Use Head Review 07 as an independent likeness benchmark and optional source
+of starting values. Keep its saved model intact. Fit equipment after the
+integrated character is accepted.
 
-Once the head reads as Zoth, the greataxe and military insignia are the
-next priorities. A conventional armored body is enough for the first
-display piece. Pose and assembly can change to accommodate printing.
+A head-only test print can proceed independently. Check the silhouette,
+eyes, tusks and expression under real lighting, and inspect the export
+for open surfaces, intersections and fragile details. Keep fabrication
+changes in a separate print version.
 
 ### 3. Fit a second character
 
@@ -78,7 +105,7 @@ views, annotations and controls through configuration. Track every place
 the code assumes Zoth's anatomy, file layout or camera setup.
 
 The test is whether another contributor can run the fit, inspect the
-result and edit the resulting head without changing solver code. Publish
+result and edit the resulting character without changing solver code. Publish
 a small reproducible example with redistributable inputs and expected
 outputs. Document any manual preparation it still requires.
 
@@ -130,8 +157,8 @@ teeth and tusks for collisions across the motion. A successful neutral
 pose alone tells us little about how the face will deform.
 
 If that works across multiple heads, expression transfer and rig adaptation
-become worthwhile directions to explore. Extending the approach to full
-bodies or other anthropomorphic characters would require new anatomy
+become worthwhile directions to explore. Extending the approach beyond
+humanoid characters would require new anatomy
 models and validation examples.
 
 ## A collaboration experiment

@@ -1,0 +1,42 @@
+{
+  "image_size": [768, 1024],
+  "convention": "Rows are [region, image y, left x, right x, edge uncertainty px, selection]. The front/back neck excludes the head and lower beard silhouette. The right-view posterior upper-body edge includes the visible shoulder and arm where they overlap.",
+  "views": {
+    "front": [
+      ["neck", 140, 326, 443, 12, "span"],
+      ["neck", 150, 309, 460, 10, "span"],
+      ["neck-to-shoulder slope", 160, 293, 476, 9, "span"],
+      ["neck-to-shoulder slope", 170, 281, 489, 10, "span"],
+      ["upper shoulder", 185, 250, 520, 10, "span"],
+      ["deltoid envelope", 210, 232, 537, 10, "span"],
+      ["deltoid envelope", 235, 226, 543, 10, "span"],
+      ["chest and arm envelope", 253, 227, 542, 18, "span"],
+      ["chest and arm envelope", 292, 211, 556, 18, "span"],
+      ["chest width", 310, 288, 480, 11, "interval"],
+      ["lower chest width", 335, 297, 471, 14, "interval"]
+    ],
+    "right": [
+      ["neck", 150, 314, 414, 11, "span"],
+      ["neck-to-shoulder slope", 170, 300, 408, 10, "span"],
+      ["upper shoulder depth", 185, 292, 421, 11, "span"],
+      ["deltoid and upper chest depth", 210, 283, 439, 11, "span"],
+      ["upper chest depth", 235, 278, 452, 11, "span"],
+      ["chest depth", 253, 278, 457, 9, "span"],
+      ["chest depth", 280, 284, 452, 10, "span"],
+      ["rib cage depth", 315, 296, 455, 14, "span"]
+    ],
+    "back": [
+      ["neck", 140, 320, 447, 12, "span"],
+      ["neck", 150, 305, 462, 10, "span"],
+      ["neck-to-shoulder slope", 160, 291, 477, 9, "span"],
+      ["neck-to-shoulder slope", 170, 272, 496, 10, "span"],
+      ["upper shoulder", 185, 247, 520, 10, "span"],
+      ["deltoid envelope", 210, 230, 537, 10, "span"],
+      ["deltoid envelope", 235, 224, 542, 10, "span"],
+      ["back and arm envelope", 253, 226, 540, 18, "span"],
+      ["back and arm envelope", 292, 212, 553, 18, "span"],
+      ["upper back width", 310, 294, 474, 11, "interval"],
+      ["lower back width", 335, 300, 467, 14, "interval"]
+    ]
+  }
+}

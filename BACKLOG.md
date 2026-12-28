@@ -5,15 +5,156 @@ This is the working backlog for the architecture described in
 Zoth is the first use case; we prioritize demonstrated needs rather than
 building general abstractions speculatively.
 
-## Next: Zoth and reproducibility
+## Character workflow
+
+1. Create a 2D concept that establishes the character's identity, role and equipment.
+2. Iterate on the artwork until the defining features feel right.
+3. Use the approved references to generate an editable 3D starting point. Automate as much of the fit as practical and record where an artist intervened.
+4. Refine the result in Blender. Test whether additional tools make specific edits easier.
+
+Release 1 tackles step 3 for Zoth. Release 2 tests how much of that process
+transfers to another character. Release 3 explores how people enter the
+workflow and refine the result.
+
+## Release 1 — Zoth's full model
+
+Build an editable, modular full-body model for the display piece. Follow the
+[canonical fitting workflow](PROJECT_DIRECTION.md#canonical-fitting-workflow).
+Keep the original Head Review 07 intact as a separate likeness benchmark.
+
+| Epic | Acceptance criterion |
+| --- | --- |
+| 1A. Body and build | Approve one editable unarmored body in rest and shared pose. Record proportions, calibrated cameras, evidence across all three views, three-quarter inspection and remaining compromises. |
+| 1B. Head and likeness | Fit the face on the approved body. Review close-ups, overall head scale, neck continuity and attachments. Verify body preservation before accepting the integrated character. |
+| 2. Armor | Fit a modular donor armor kit to the body. Keep the main plates, cape, and tabard independently editable, and check fit and clearances in the display pose. Record the source and license for each reused asset. |
+| 3. Misty Step Greataxe | Adapt an existing double-bladed axe to match the reference silhouette. Keep the head and haft editable, and check the grip, gauntlet clearance, and attachment in the display pose. |
+| 4. Heraldry and Insignia | Create a reusable House Trueblood tree for the armor, cloth, and axe. Resolve the Second Lieutenant rank and any unit marks, keep them editable as distinct elements, and check that the relief details read at print scale. |
+
+### Zoth reference priorities
+
+Use only the front, right and back version 02 unarmored body studies for
+stages 1-4. Treat shorts, sandals and hidden joints as uncertain. Use the
+canonical head close-ups for stage 5. Reserve the upright armored front
+(Draft 02) and right side (01) for equipment and assembled silhouette review.
+Record conflicts and choose physical display scale separately.
+
+## Zoth workflow audit
+
+**Current handoff** is [Stage 5 head proportions](Blender/Body-First%20Study%2002%20-%20Head%20Proportions/README.md).
+The [Stage 4 shoulder trial](Blender/Body-First%20Study%2001%20-%20Camera%20and%20Pose/STAGE_4_REVIEW.md)
+is the accepted Release 1 body with Shoulder slope and cap set to 1.
+Preserve that scene and use the integrated Release 1 checkpoint for facial work.
+The Blender review remeasured Foot fit and the separate shoulder candidate
+across 163 rows. Mean absolute width errors improved from 7.49 / 5.62 / 6.68
+to 4.50 / 5.58 / 4.49 px. No new body intersection pairs appeared. Keep
+the original foot scene and skull experiment intact pending approval.
+
+Earlier stage entries summarize saved records. Errors are in the respective
+study image pixels, with triples in front / right / back order.
+
+### Body-First Study 01 - Camera and Pose
+
+Evidence lives under `Blender/Body-First Study 01 - Camera and Pose/`.
+
+| Stage and evidence | What ran | Remaining checks |
+| --- | --- | --- |
+| 1. Cameras, `README.md` and `fit-results.json` | Neutral MPFB base, three orthographic views, central anchors, no limb angle constraints. Second pass after posing used weak ankle framing. | Near-nominal angles reflect the priors. Keep them fixed unless a separate calibration test justifies a change. |
+| 2. Pose, same notes and `hand-fit-results.json` | One rig across views. Mean landmark distances fell from 63.5 / 53.7 / 65.0 to 14.1 / 13.9 / 16.9 after pose and recalibration. Separate finger articulation followed. | Far-side depth relies on symmetry. Review finger separation and distinguish hand pose from hand proportions. |
+| 3. Build, `MACRO_PASS.md` | Two macro fits around a pose correction. Mean absolute width errors fell from 19.0 / 30.7 / 16.8 to 9.9 / 17.1 / 10.1. | Weight reached 1.0. The second pass improved profile width while giving up some front accuracy. |
+| 4A. Lengths, `SEGMENT_FIT.md` | Segment fit and pose recheck reduced mean joint errors to 6.3 / 10.4 / 7.1. | Thigh length nearly reached its lower bound. Recheck inferred knee and ankle picks, especially the roughly 15 px profile knee offset. |
+| 4B-C. Trunk, `TORSO_FIT.md`, `WAIST_FIT.md` | Profile chest and pelvic widths improved. | At the torso pass the upper shoulder slope was 58 / 55 px too wide in front / back. Recheck this and the narrow waistband on the latest model. |
+| 4D-E. Limbs, `ARM_FIT.md`, `LEG_FIT.md` | Sampled widths improved in all views. Forearm and calf muscle reached 1.0. | Inspect wrist taper, upper-arm depth, lower calf transition and ankle shape after the foot changes. |
+| 4. Reconciliation, `JOINT_FIT.md` | Bounded search over 34 controls and 163 rows changed four controls. Objective fell from 88.946 to 88.857. Back width error rose from 6.932 to 6.944. | This ran **before** feet. The scoped test found 188 existing intersection pairs and zero new ones. Inspect relevant contacts before approval. |
+| 4. Feet, `FOOT_FIT.md` | Horizontal error fell from 12.87 / 17.48 / 10.80 to 6.42 / 9.69 / 3.09. Sole support was retained. | Width and depth reached 1.0. Sandals obscure the instep. See the Stage 4 review for the post-foot comparison and hand limitations. |
+
+**Provenance checks.** The neutral scene and three unarmored images match
+the recorded SHA-256 values. Each recorded input hash from segment through
+foot matches its preceding scene. Camera matrices and scales match across
+macro, segment, torso, waist, arm, leg, joint and foot records. Hand and
+macro result files lack equivalent input-scene hashes. Record these on
+future runs and retain the historical files.
+
+### Body-First Study 02 - Head Proportions
+
+The Release 1 replay applied all six values from Calibrated Macro Pass
+to the accepted shoulder body. Close-up measurements and cameras matched
+the earlier pass exactly. The recorded protected body displacement was zero with no
+new scoped cage crossings or normal reversals. Front/profile crown errors
+fell from 10.8 / 25.7 to 4.5 / 16.2 px, while eye and nose errors rose
+from 7.1 / 8.5 to 7.8 / 8.3 px. Skull depth at the back reached its bound.
+Regional likeness, attachments and final head reconciliation remain open.
+Stage 6 equipment is deferred.
+
+### Next work in order
+
+1. Review the rear skull projection and narrow nape against the profile.
+   Leave the accepted shoulders and body cameras locked.
+2. Fit regional facial features and attachments on the integrated checkpoint,
+   reconcile likeness, then verify body preservation again.
+3. Track thumb-base and upper-arm intersections for the display pose and
+   axe grip. Verify contact clearance before printing.
+4. Begin equipment only after integrated character approval.
+
+For reuse, compare the existing `fit_fixed_region.py` arm and leg passes
+before writing another solver. Record what varies by character or region
+and where the shared experiment protocol lacks evidence. Leave the current
+study layout intact.
+
+## Release 2 — Zoth variants and a second character
+
+| Epic | Acceptance criterion |
+| --- | --- |
+| 1. Zoth poses and expressions | Try new poses and expressions using the Release 1 model. Check that Zoth remains recognizable and review armor clearance, axe grip, and contact between the lips, teeth, and tusks where relevant. |
+| 2. Second character pilot | Run the workflow on an independent original character with substantially different facial proportions. Identify which steps work through configuration and which still require code changes or manual preparation. Provide a small reproducible example with baseline and expected results. Clear and license the character design, references, presets, annotations, and example outputs for broad reuse, preferably under CC0-1.0 where rights permit. |
+
+For the second character, repeat the path from approved artwork to an
+editable 3D baseline. Include a different body build and report separately
+what transferred for the head, body and any equipment attempted.
+
+### Regional muscle definition
+
+Develop and validate controls for trapezius slope, rounded deltoid caps and
+muscle separation on Zoth and a second build. Measure internal landmarks
+and surface relief alongside silhouettes. Test rest and raised-arm poses,
+joint clearance and preservation of accepted proportions. The Stage 4
+corrective is a character-specific example.
+
+### Reference consistency and staged head fitting
+
+- **Check the reference set before fitting.** When multiple images are supplied, compare their shared landmarks across head close-ups, unarmored views and equipped views. Account for viewing angle, perspective, pose and occlusion. Flag remaining conflicts by region, such as head proportions that differ between a close-up and a full-body view. Record which image governs each region and which observations need reduced weight or exclusion. Resolve identity-critical conflicts before optimizing.
+- **Test a staged head fit.** Calibrate the head comparison cameras on stable landmarks. Fit the overall skull shape, then the ears, nose, eyes and eyelids, mouth and jaw, and facial hair. Open the relevant parameter group for each pass and record effects on regions already fitted. Finish with a bounded joint refinement over selected head parameters to reconcile their interactions. Review the result against the canonical close-ups and save an accepted head with cameras, parameters and per-region evidence.
+- **Test the body-to-head handoff.** Repeat stages 1-4 with the second character's unarmored views. Verify that stage 5 preserves the accepted body and record any character-specific code changes or manual intervention.
+
+## Release 3 — Workflow accessibility and Inspector
+
+| Epic | Acceptance criterion |
+| --- | --- |
+| 1. Workflow accessibility | Use the Release 2 pilot to identify and address setup and onboarding friction. Verify that a new user can install the dependencies, run the example, and review its output using the documented workflow. |
+| 2. Inspector expansion | Explore the Inspector as a possible entry point for the workflow. Prototype starting or opening a study, selecting its inputs, and reaching the existing review views. Use that prototype to decide how much of the workflow the Inspector should own. |
+| 3. AI and programmatic access | Prototype an AI skill that lets a Blender artist use individual fitting and review tools alongside manual sculpting. Test a request to refit one region while preserving a sculpt elsewhere. Verify the artist can inspect and undo the changes. Decide whether existing scripts suffice or a small SDK would help. |
+
+### Product experiments
+
+- **User acceptance.** Invite creators who already use AI artwork to bring a character they know. Observe whether they can get a recognizable 3D starting point, what they correct and whether they choose to keep editing it. Record preparation effort and reasons for abandoning the result.
+- **One-image entry.** Compare a supplied reference set with a single three-quarter image of the same character. Try reusable prompts to generate head close-ups, unarmored views and equipped turnarounds. Track invented or lost identity details against the creator's intent. Keep generated views distinguishable from supplied evidence and offer optional review, replacement or regeneration before fitting.
+- **Refinement in Blender.** Compare a specific edit in Blender alone with an assisted workflow, such as widening the shoulders while preserving the face and chest. Try regional fitting, locks and multi-view feedback. Compare time, effort and unintended changes before deciding whether the feature belongs in Blender, the Inspector or neither.
+
+## Release 4 — Automated reference annotation
+
+Test whether computer vision can replace most manual annotation while
+preserving the quality of the editable 3D fit.
+
+| Epic | Acceptance criterion |
+| --- | --- |
+| 1. Detect landmarks and silhouettes | Detect facial and body landmarks and segment the character in each reference view. Map visible points and contours to the observations used by the existing fitter. Flag uncertain or unsupported features such as tusks and pointed ear tips for correction. |
+| 2. Validate the fit across views | Apply the Release 2 consistency checks. On Zoth and the second character, compare automated and manual annotations using the same fitting setup. Report fit quality by region and view, corrections needed and preparation time saved. |
+
+## Supporting work
 
 | Item | Priority | Acceptance criterion |
 | --- | --- | --- |
 | Dependency setup and publishing review | Next | Verify reproducible installation of Blender/MPFB and external assets, review staged files for unintended artifacts, and publish the consolidation and licensing changes. The source and asset licensing decisions are recorded in [LICENSING.md](LICENSING.md). |
 | Head-only print trial | When ready to print | Export a separate print variant; document scale, slicer checks, fragile features and geometry concessions; compare physical likeness. Preserve accepted anatomy. |
-| Unarmored master body | Next modeling stage | Establish Zoth's canonical proportions and preserve Study 07 head; retain editable neutral geometry and record artistic choices. |
-| Greataxe, armor and military insignia | Next modeling stage | Fit practical modular armor to the body, model signature weapon and rank/unit marks; validate pose, attachment and assembly separately. |
-| Second character pilot and openly reusable example | After first display milestone | Design an independent original character with no connection to Zoth's identity, with a substantially different face. Explicitly clear and license the character design, references, presets, annotations and example outputs for broad reuse (prefer CC0-1.0 where rights permit). Provide a small reproducible workflow, baseline and expected results; identify assumptions requiring code changes rather than configuration. |
 
 ## Deferred platform work
 
@@ -26,8 +167,8 @@ building general abstractions speculatively.
 | Rich parameter trajectory visualization | A study requires debugging convergence or bounds. Show accepted vs rejected points, logical parameter groups, source-specific objective and geometric feasibility; distinguish predicted from measured scores. |
 | Cross-study comparison dashboard | Several experiments have truly comparable evidence. Match cameras, reference hashes, units, targets and objective identity before ranking; offer Pareto/regression views and explicit holdouts. |
 | Comprehensive printability framework | Physical-print workflow demands it. Separate anatomical from fabrication constraints; evaluate watertightness, normal consistency, intersections, wall thickness, fragile features, clearance, support and slicer evidence. |
-| Rig adaptation and expression transfer | Neutral heads are reproducible. Verify joint/pivot adaptation, lid closure, mouth movement, lip/tusk/teeth contacts and mesh behavior across stances and shapes. |
-| Anthropomorphic models beyond humanoid heads | Adopt a distinct anatomy adapter and reference/visibility conventions; demonstrate second-family geometry and validation before promising general inverse design. |
+| Generalize rig adaptation and expression transfer | The Release 2 studies demonstrate a need to reuse rig or expression controls across characters. Verify joint/pivot adaptation, lid closure, mouth movement, lip/tusk/teeth contacts, and mesh behavior across stances and shapes. |
+| Models beyond humanoid characters | Adopt a distinct anatomy adapter and reference/visibility conventions; demonstrate second-family geometry and validation before promising general inverse design. |
 | Calibration and uncertainty | Reference inconsistencies dominate. Separate camera calibration from anatomy, support visibility/confidence and multiple plausible outputs, and evaluate held-out evidence without calling previously used views unseen. |
 | Independent Trueform interoperability experiment | Author interest and compatible terms. Compare the same camera/mask/candidate inputs; propose a small exchange adapter only after demonstrating value. No partnership is assumed. |
 | Public contributor and CI workflow | More contributors or reproducible examples. Add setup matrices, fixture runs, automated checks, contribution guidelines and a lightweight issue/project board as appropriate. |

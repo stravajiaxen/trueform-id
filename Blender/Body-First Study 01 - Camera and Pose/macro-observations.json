@@ -1,0 +1,66 @@
+{
+  "image_size": [768, 1024],
+  "knee_ankle_review": {
+    "method": "Knee: use the patellar or popliteal level and medial/lateral contours to infer the joint center. The side knee axis lies behind the patellar contour. Ankle: use the center near the malleoli where the narrow leg opens into the foot, above the sandal hardware. Back and profile estimates have reduced confidence.",
+    "front": {
+      "knee.R": [298, 690, 17], "knee.L": [471, 690, 17],
+      "ankle.R": [292, 939, 15], "ankle.L": [475, 939, 15]
+    },
+    "right": {
+      "knee.R": [359, 689, 20], "ankle.R": [350, 942, 18]
+    },
+    "back": {
+      "knee.L": [296, 691, 20], "knee.R": [472, 691, 20],
+      "ankle.L": [291, 938, 17], "ankle.R": [478, 938, 17]
+    }
+  },
+  "outline_convention": "Rows are [region, y, left x, right x, edge uncertainty px, selection]. 'span' is the outer envelope, 'interval' is the separated segment nearest the annotated center. Inspect the exposed outer silhouette; shorts and potentially occluded sections carry more uncertainty.",
+  "outline_rows": {
+    "front": [
+      ["shoulder envelope", 185, 250, 520, 12, "span"],
+      ["shoulder envelope", 222, 227, 541, 10, "span"],
+      ["upper arm R", 310, 210, 277, 11, "interval"],
+      ["upper arm L", 310, 492, 558, 11, "interval"],
+      ["chest", 310, 288, 480, 11, "interval"],
+      ["waist", 355, 299, 469, 9, "interval"],
+      ["waist", 408, 294, 476, 10, "interval"],
+      ["forearm R", 380, 188, 260, 10, "interval"],
+      ["forearm L", 380, 506, 580, 10, "interval"],
+      ["pelvis under shorts", 466, 280, 490, 14, "interval"],
+      ["thigh R", 644, 275, 361, 11, "interval"],
+      ["thigh L", 644, 409, 495, 11, "interval"],
+      ["calf R", 766, 254, 347, 9, "interval"],
+      ["calf L", 766, 421, 513, 9, "interval"],
+      ["lower calf R", 848, 267, 325, 10, "interval"],
+      ["lower calf L", 848, 443, 501, 10, "interval"]
+    ],
+    "right": [
+      ["shoulder depth", 185, 292, 421, 14, "span"],
+      ["chest depth", 253, 278, 457, 14, "span"],
+      ["rib cage and arm depth", 315, 297, 454, 18, "span"],
+      ["abdomen and arm depth", 401, 313, 453, 18, "span"],
+      ["pelvis under shorts", 467, 292, 450, 15, "span"],
+      ["thigh depth", 645, 322, 424, 12, "span"],
+      ["calf depth", 766, 296, 392, 10, "span"],
+      ["lower calf depth", 848, 311, 377, 12, "span"]
+    ],
+    "back": [
+      ["shoulder envelope", 185, 247, 520, 12, "span"],
+      ["shoulder envelope", 222, 226, 540, 10, "span"],
+      ["upper arm L", 310, 211, 278, 11, "interval"],
+      ["upper arm R", 310, 490, 555, 11, "interval"],
+      ["back", 310, 294, 474, 11, "interval"],
+      ["waist", 355, 300, 468, 9, "interval"],
+      ["waist", 408, 293, 475, 10, "interval"],
+      ["forearm L", 380, 188, 257, 10, "interval"],
+      ["forearm R", 380, 510, 578, 10, "interval"],
+      ["pelvis under shorts", 466, 278, 490, 14, "interval"],
+      ["thigh L", 644, 277, 358, 11, "interval"],
+      ["thigh R", 644, 410, 491, 11, "interval"],
+      ["calf L", 766, 253, 346, 9, "interval"],
+      ["calf R", 766, 423, 514, 9, "interval"],
+      ["lower calf L", 848, 266, 322, 10, "interval"],
+      ["lower calf R", 848, 447, 502, 10, "interval"]
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "image_size": [768, 1024],
+  "shorts_relative_weight": 0.85,
+  "convention": "Top-left reference pixels. Rows are [region, y, left x, right x, uncertainty px, selection, shorts]. Shorts silhouettes are measured directly. Core selects the central torso or both leg openings while excluding separated arms or hands.",
+  "views": {
+    "front": [
+      ["upper waist", 350, 298, 469, 10, "interval", false],
+      ["waist", 365, 297, 471, 10, "interval", false],
+      ["waist", 380, 295, 474, 10, "interval", false],
+      ["lower waist", 398, 296, 472, 10, "interval", false],
+      ["lower abdomen", 410, 294, 476, 10, "interval", false],
+      ["waistband", 437, 286, 483, 10, "core", true],
+      ["upper pelvis", 465, 280, 491, 10, "core", true],
+      ["pelvis", 481, 276, 494, 10, "core", true],
+      ["pelvis", 495, 273, 498, 10, "core", true],
+      ["hip-to-thigh transition", 510, 269, 501, 11, "core", true],
+      ["hip-to-thigh transition", 525, 267, 504, 11, "core", true]
+    ],
+    "right": [
+      ["upper abdomen depth", 350, 306, 454, 12, "span", false],
+      ["abdomen depth", 380, 312, 453, 10, "span", false],
+      ["abdomen depth", 398, 315, 454, 10, "span", false],
+      ["lower abdomen depth", 410, 314, 453, 10, "span", false],
+      ["waistband depth", 437, 301, 450, 10, "span", true],
+      ["gluteal depth", 450, 296, 449, 10, "span", true],
+      ["pelvis depth", 465, 292, 450, 10, "span", true],
+      ["pelvis depth", 481, 292, 448, 10, "span", true],
+      ["pelvis depth", 495, 294, 447, 10, "span", true],
+      ["hip-to-thigh depth", 510, 301, 447, 11, "span", true],
+      ["hip-to-thigh depth", 525, 312, 448, 12, "span", true]
+    ],
+    "back": [
+      ["upper waist", 350, 301, 467, 10, "interval", false],
+      ["waist", 365, 298, 470, 10, "interval", false],
+      ["waist", 380, 297, 471, 10, "interval", false],
+      ["lower waist", 398, 297, 471, 10, "interval", false],
+      ["lower waist", 410, 293, 475, 10, "interval", false],
+      ["waistband", 437, 285, 483, 10, "core", true],
+      ["upper pelvis", 465, 278, 490, 10, "core", true],
+      ["pelvis", 481, 274, 494, 10, "core", true],
+      ["pelvis", 495, 270, 497, 10, "core", true],
+      ["hip-to-thigh transition", 510, 267, 500, 11, "core", true],
+      ["hip-to-thigh transition", 525, 265, 503, 11, "core", true]
+    ]
+  }
+}

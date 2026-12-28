@@ -1,0 +1,274 @@
+{
+  "summary": {
+    "Initial objective": 877.8913784327542,
+    "Accepted objective": 547.0560810204332,
+    "Evaluations": 2,
+    "Protected body max movement": 0.0
+  },
+  "parameters": {
+    "Skull width": -0.15000000000000002,
+    "Skull height": -0.30000000000000004,
+    "Skull depth": -0.1,
+    "Back of skull depth": 0.8,
+    "Forehead height": 0.0,
+    "Skull shape": 0.0
+  },
+  "validation": {
+    "body_max_delta": 0.0,
+    "new_cage_crossings": 0,
+    "cage_normal_reversals": 0,
+    "body_crown_framing": true
+  },
+  "body_crown": {
+    "initial": {
+      "front": 11.517439856199076,
+      "right": 11.274547144203325,
+      "back": 11.46876406683134
+    },
+    "accepted_fit": {
+      "front": 14.610537437964695,
+      "right": 14.40096421535577,
+      "back": 14.561362466381524
+    },
+    "target": {
+      "front": 12,
+      "right": 12,
+      "back": 12
+    }
+  },
+  "head_metrics": [
+    {
+      "name": "front",
+      "kind": "Crown samples",
+      "unit": "px",
+      "initial": 10.836479988538485,
+      "optimized": 4.488411619044857
+    },
+    {
+      "name": "front",
+      "kind": "Eye and nose landmarks",
+      "unit": "px",
+      "initial": 7.0938963937850055,
+      "optimized": 7.750561354242153
+    },
+    {
+      "name": "side",
+      "kind": "Crown samples",
+      "unit": "px",
+      "initial": 25.665442109479198,
+      "optimized": 16.181076560284865
+    },
+    {
+      "name": "side",
+      "kind": "Eye and nose landmarks",
+      "unit": "px",
+      "initial": 8.537895234911577,
+      "optimized": 8.323213676595227
+    },
+    {
+      "name": "commanding",
+      "kind": "Crown samples",
+      "unit": "px",
+      "initial": 41.798137764898506,
+      "optimized": 30.420572255949537
+    },
+    {
+      "name": "commanding",
+      "kind": "Eye and nose landmarks",
+      "unit": "px",
+      "initial": 13.289004314920694,
+      "optimized": 12.520743602797967
+    }
+  ],
+  "head_cameras": {
+    "front": {
+      "matrix_world": [
+        [
+          0.9971833229064941,
+          -0.0015462187584489584,
+          -0.07498664408922195,
+          -0.08505456894636154
+        ],
+        [
+          -0.07482406497001648,
+          0.04843265563249588,
+          -0.9960198402404785,
+          -1.1869341135025024
+        ],
+        [
+          0.005171867087483406,
+          0.9988252520561218,
+          0.04818053916096687,
+          1.6075702905654907
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ortho_scale": 0.42402148246765137,
+      "pan_px": [
+        -0.5423781706011255,
+        -60.56024187353569
+      ]
+    },
+    "side": {
+      "matrix_world": [
+        [
+          0.22051654756069183,
+          0.12010138481855392,
+          -0.967960774898529,
+          -1.1046276092529297
+        ],
+        [
+          -0.9748527407646179,
+          -0.005585337523370981,
+          -0.22277967631816864,
+          -0.32708054780960083
+        ],
+        [
+          -0.03216253221035004,
+          0.9927459359169006,
+          0.11584950983524323,
+          1.6827915906906128
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ortho_scale": 0.39835140109062195,
+      "pan_px": [
+        -36.231203480831766,
+        -66.60377071321773
+      ]
+    },
+    "commanding": {
+      "matrix_world": [
+        [
+          0.8125869631767273,
+          0.056265074759721756,
+          -0.5801177620887756,
+          -0.6544826626777649
+        ],
+        [
+          -0.5826737880706787,
+          0.05465453118085861,
+          -0.8108662366867065,
+          -0.9836796522140503
+        ],
+        [
+          -0.01391738560050726,
+          0.996918797492981,
+          0.07719573378562927,
+          1.6464486122131348
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ortho_scale": 0.30383551120758057,
+      "pan_px": [
+        -32.773224335584814,
+        -104.93314345163844
+      ]
+    }
+  },
+  "registration_scale": 0.9656180988932606,
+  "registration_rms": 0.0057990323759223965,
+  "provenance": {
+    "input_model": {
+      "path": "../../Body-First Study 01 - Camera and Pose/Stage 4 review/Shoulder trial.blend",
+      "name": "Shoulder trial.blend",
+      "sha256": "0a399c231043fe67a9feac6f8a737a17294d97088802cad99d7e98ad4cbafa2f",
+      "bytes": 6469434
+    },
+    "head_camera_model": {
+      "path": "../../Head Review 07 - Anatomy Refinement/Zoth review head.blend",
+      "name": "Zoth review head.blend",
+      "sha256": "6d820f16250d76aa3f1c24bd5a702205f441a79b05dfb16d5949d4c36cd536cb",
+      "bytes": 11275264
+    },
+    "head_landmarks": {
+      "path": "../../Head Review 07 - Anatomy Refinement/inspector.json",
+      "name": "inspector.json",
+      "sha256": "5482ae1449a1ec6f659afdc412ee61b7c874a9db681b116e7e3e5b879ea1f114",
+      "bytes": 198356
+    },
+    "targets": [
+      {
+        "name": "head-scale-horiz-incr.target.gz",
+        "sha256": "671542640aec14d1740c1263deb0e274f3044edec761e6d4171329f0419be084",
+        "bytes": 21695
+      },
+      {
+        "name": "head-scale-horiz-decr.target.gz",
+        "sha256": "ddec139b27d1f9b7a90f6474450c56897a4e417334af083e87e988fdf94ca343",
+        "bytes": 21427
+      },
+      {
+        "name": "head-scale-vert-incr.target.gz",
+        "sha256": "be8b270ec67817578128396433d6e8ab9d530c9d81ea21db92cd1b9627a8110b",
+        "bytes": 19171
+      },
+      {
+        "name": "head-scale-vert-decr.target.gz",
+        "sha256": "64e86d59a469eeeb0201026880bcd6ebb0cbd590a74b179f58efa879b3772f6c",
+        "bytes": 19252
+      },
+      {
+        "name": "head-scale-depth-incr.target.gz",
+        "sha256": "2e7eb5bf8cf73c780ff66610cb15d97a2496c5c2855612bbf6c6f8fcf36c7ddd",
+        "bytes": 14650
+      },
+      {
+        "name": "head-scale-depth-decr.target.gz",
+        "sha256": "2bc2c4906b12000800c10e938bcab102814a33c2db0fbe021b3bba1be4c356bf",
+        "bytes": 14718
+      },
+      {
+        "name": "head-back-scale-depth-incr.target.gz",
+        "sha256": "2d37e5cc84c8431a98e1ff4ce66d725207b303aaacb0c97f52f3721ec234d0dd",
+        "bytes": 2052
+      },
+      {
+        "name": "head-back-scale-depth-decr.target.gz",
+        "sha256": "86a1c69526aae30b4c307366d9e13157f9f2d5541b18205fbef2072b2bbf5470",
+        "bytes": 2119
+      },
+      {
+        "name": "forehead-scale-vert-incr.target.gz",
+        "sha256": "af68b78524f49e4b02976ff0006cb27db55d680c02fc1345945043de42a48bd0",
+        "bytes": 1497
+      },
+      {
+        "name": "forehead-scale-vert-decr.target.gz",
+        "sha256": "fae28eab9836b529c8a9a8a46ec2aae4181791239ac0d5737f525591e0eafaaf",
+        "bytes": 1580
+      },
+      {
+        "name": "head-square.target.gz",
+        "sha256": "94b484ae145970e5368706d4f42711f50e18fcbf7d9f1ee800572c3fa69f855a",
+        "bytes": 3350
+      },
+      {
+        "name": "head-round.target.gz",
+        "sha256": "9c5661568155231f4c5f13b0d332c09b0c27452cafc02f5685ff4d7c69010f50",
+        "bytes": 8351
+      }
+    ],
+    "preset": {
+      "path": "../release1-skull.json",
+      "name": "release1-skull.json",
+      "sha256": "a88703a6f0a15cac8562ed9ef2b29ac9915167835433fba4e7e91561fa6add3e",
+      "bytes": 191
+    }
+  }
+}

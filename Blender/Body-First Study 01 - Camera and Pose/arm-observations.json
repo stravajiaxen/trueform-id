@@ -1,0 +1,57 @@
+{
+  "image_size": [768, 1024],
+  "convention": "Top-left reference pixels. Rows are [region, y, left x, right x, uncertainty px, arm]. R and L are anatomical. Profile rows use the visible near arm with lower confidence for internal edges shared with the torso.",
+  "views": {
+    "front": [
+      ["upper arm R", 258, 224, 279, 12, "arm.R"],
+      ["upper arm L", 258, 492, 544, 12, "arm.L"],
+      ["upper arm R", 278, 215, 283, 9, "arm.R"],
+      ["upper arm L", 278, 487, 553, 9, "arm.L"],
+      ["upper arm R", 300, 211, 281, 8, "arm.R"],
+      ["upper arm L", 300, 489, 557, 8, "arm.L"],
+      ["elbow R", 330, 205, 272, 10, "arm.R"],
+      ["elbow L", 330, 498, 563, 10, "arm.L"],
+      ["forearm R", 358, 192, 264, 8, "arm.R"],
+      ["forearm L", 358, 503, 576, 8, "arm.L"],
+      ["forearm R", 382, 187, 261, 8, "arm.R"],
+      ["forearm L", 382, 507, 580, 8, "arm.L"],
+      ["forearm R", 406, 185, 254, 8, "arm.R"],
+      ["forearm L", 406, 513, 582, 8, "arm.L"],
+      ["distal forearm R", 430, 185, 241, 8, "arm.R"],
+      ["distal forearm L", 430, 527, 581, 8, "arm.L"],
+      ["wrist taper R", 458, 185, 228, 10, "arm.R"],
+      ["wrist taper L", 458, 540, 583, 10, "arm.L"]
+    ],
+    "right": [
+      ["upper arm depth", 258, 286, 387, 18, "arm.R"],
+      ["upper arm depth", 280, 287, 386, 15, "arm.R"],
+      ["upper arm depth", 302, 294, 381, 14, "arm.R"],
+      ["elbow depth", 330, 305, 372, 14, "arm.R"],
+      ["forearm depth", 355, 306, 383, 12, "arm.R"],
+      ["forearm depth", 380, 310, 389, 12, "arm.R"],
+      ["forearm depth", 405, 319, 394, 12, "arm.R"],
+      ["distal forearm depth", 430, 332, 399, 12, "arm.R"],
+      ["wrist taper depth", 452, 344, 402, 13, "arm.R"]
+    ],
+    "back": [
+      ["upper arm L", 258, 225, 278, 12, "arm.L"],
+      ["upper arm R", 258, 490, 542, 12, "arm.R"],
+      ["upper arm L", 288, 213, 283, 9, "arm.L"],
+      ["upper arm R", 288, 485, 553, 9, "arm.R"],
+      ["upper arm L", 310, 211, 278, 8, "arm.L"],
+      ["upper arm R", 310, 490, 555, 8, "arm.R"],
+      ["elbow L", 330, 203, 269, 10, "arm.L"],
+      ["elbow R", 330, 498, 564, 10, "arm.R"],
+      ["forearm L", 358, 191, 261, 8, "arm.L"],
+      ["forearm R", 358, 506, 575, 8, "arm.R"],
+      ["forearm L", 382, 188, 256, 8, "arm.L"],
+      ["forearm R", 382, 510, 578, 8, "arm.R"],
+      ["forearm L", 406, 186, 247, 8, "arm.L"],
+      ["forearm R", 406, 519, 580, 8, "arm.R"],
+      ["distal forearm L", 430, 187, 234, 8, "arm.L"],
+      ["distal forearm R", 430, 533, 579, 8, "arm.R"],
+      ["wrist taper L", 458, 185, 224, 10, "arm.L"],
+      ["wrist taper R", 458, 543, 581, 10, "arm.R"]
+    ]
+  }
+}

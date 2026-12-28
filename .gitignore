@@ -2,6 +2,7 @@
 /*
 !/.gitignore
 !/README.md
+!/AGENTS.md
 !/PROJECT_DIRECTION.md
 !/LICENSE
 !/LICENSING.md
@@ -101,6 +102,18 @@ inspector/__pycache__/
 !Blender/Head Review 0*/history.jsonl
 !Blender/Workflow Pilot/history.jsonl
 !Blender/Workflow Pilot/*.png
+!Blender/Body-First Study 01 - Camera and Pose/landmarks.json
+!Blender/Body-First Study 01 - Camera and Pose/macro-observations.json
+!Blender/Body-First Study 01 - Camera and Pose/torso-observations.json
+!Blender/Body-First Study 01 - Camera and Pose/waist-observations.json
+!Blender/Body-First Study 01 - Camera and Pose/arm-observations.json
+!Blender/Body-First Study 01 - Camera and Pose/leg-observations.json
+!Blender/Body-First Study 01 - Camera and Pose/foot-observations.json
+!Blender/Body-First Study 02 - Head Proportions/release1-skull.json
+!Blender/Body-First Study 02 - Head Proportions/Release 1/
+!Blender/Body-First Study 02 - Head Proportions/Release 1/results.json
+!Blender/Body-First Study 02 - Head Proportions/Release 1/Head proportions comparison.jpg
+!Blender/Body-First Study 02 - Head Proportions/Release 1/Neck review.jpg
 
 # Local consolidation reruns, not public study examples.
 Blender/_verification-*/

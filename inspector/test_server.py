@@ -48,6 +48,35 @@ class ExistingStudies(unittest.TestCase):
             self.assertEqual((p.parent/"mesh.bin").stat().st_size,d["vertices"]*48)
 
 class ManifestCompatibility(unittest.TestCase):
+    def test_body_manifest_stage_metadata(self):
+        old=server.BLENDER
+        try:
+            with tempfile.TemporaryDirectory() as t:
+                server.BLENDER=Path(t).resolve()
+                folder=server.BLENDER/"Body";folder.mkdir()
+                for filename in ("front.png","right.png","back.png","final.blend","details.json","review.jpg"):
+                    (folder/filename).touch()
+                manifest={
+                    "schema_version":1,"scope":"body","landmark_grid":[768,1024],
+                    "references":{view:view+".png" for view in ("front","right","back")},
+                    "model_cameras":{"front":"Front · camera 2"},
+                    "states":{"final":{"label":"Joint body fit","blend":"final.blend"}},
+                    "default_state":"final","notes":["Fixed cameras"],
+                    "diagnostics":{"Outline review":"review.jpg"},"raw_result":"details.json",
+                }
+                publish(folder,manifest)
+                study=server.get_study("Body")
+                self.assertEqual(study["scope"],"body")
+                self.assertEqual(server.list_studies()[0]["scope"],"body")
+                self.assertEqual(study["grid"],[768,1024])
+                self.assertEqual(study["views"],["front","right","back"])
+                self.assertEqual(study["model_cameras"]["front"],"Front · camera 2")
+                self.assertEqual(study["notes"],["Fixed cameras"])
+                self.assertEqual(study["raw_url"],"/artifact/Body/details.json")
+                self.assertEqual(study["diagnostics"],[{"name":"Outline review","url":"/artifact/Body/review.jpg"}])
+                self.assertIn("final",study["models"])
+        finally:server.BLENDER=old
+
     def test_new_and_malformed(self):
         old=server.BLENDER
         try:

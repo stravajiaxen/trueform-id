@@ -1,0 +1,34 @@
+{
+  "image_size": [768, 1024],
+  "convention": "Top-left pixels. Anatomical R/L. Ankle centers are low-confidence diagnostic picks compared with the fixed rig pivots. Foot picks use visible skin and approximate skin edges under the sandal straps. The added sandal sole and cast shadow are excluded.",
+  "views": {
+    "front": {
+      "ankles": {"R": [292, 939, 15], "L": [475, 939, 15]},
+      "rows": [
+        ["ankle width", "R", 909, 270, 320, 7], ["ankle width", "L", 909, 447, 498, 7],
+        ["instep width", "R", 948, 266, 322, 9], ["instep width", "L", 948, 446, 503, 9],
+        ["forefoot width", "R", 974, 249, 324, 7], ["forefoot width", "L", 974, 444, 519, 7],
+        ["toe fan width", "R", 983, 241, 326, 7], ["toe fan width", "L", 983, 443, 526, 7]
+      ]
+    },
+    "right": {
+      "ankles": {"R": [350, 942, 18]},
+      "endpoints": {"heel": [304, 975, 9], "toe": [482, 978, 7]},
+      "rows": [
+        ["ankle depth", "R", 909, 312, 380, 8],
+        ["ankle and instep depth", "R", 935, 307, 393, 10],
+        ["rearfoot and arch depth", "R", 956, 303, 427, 11],
+        ["heel-to-toe breadth near the floor", "R", 978, 303, 482, 8]
+      ]
+    },
+    "back": {
+      "ankles": {"L": [291, 938, 17], "R": [478, 938, 17]},
+      "rows": [
+        ["ankle width", "L", 909, 268, 316, 7], ["ankle width", "R", 909, 451, 500, 7],
+        ["heel collar width", "L", 949, 262, 317, 10], ["heel collar width", "R", 949, 450, 508, 10],
+        ["heel and forefoot spread", "L", 974, 249, 319, 8], ["heel and forefoot spread", "R", 974, 449, 520, 8],
+        ["heel and forefoot spread", "L", 984, 244, 321, 8], ["heel and forefoot spread", "R", 984, 448, 524, 8]
+      ]
+    }
+  }
+}

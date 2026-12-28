@@ -1,6 +1,6 @@
 # Zoth Inspector
 
-Local, read-only engineering workbench for Zoth's parametric head studies. The
+Local, read-only engineering workbench for Zoth's parametric head and body studies. The
 artifact directory remains the source of truth. No npm, pip, database, cloud
 service, authentication, or internet connection is needed.
 
@@ -27,6 +27,11 @@ network or use it with untrusted blend files.
 
 ## Inspection workflow
 
+- Choose **Full body** in the study filter for Zoth's Body-First Study 01. The
+  stage buttons switch between the saved pose, macro, segment, regional and
+  joint fits. Click a view for the full-height reference comparison and optional
+  outline observations. **3D Model** opens the corresponding Blender geometry
+  and offers the calibrated front, right and back cameras.
 - Select any discovered study. Search by name or change sort order. Refresh
   scans the configured root again and rereads the selected study.
 - Comparison defaults to a saved fitted result (or an explicitly declared
@@ -117,9 +122,10 @@ and structured validation evidence without a study-specific adapter. The
 state renderer publishes verified calibrated images without saving the source
 blend. A run with a manifest can
 declare arbitrary views, parameters, baseline/best/final states, checkpoint
-renders and objective metadata. The current viewer handles the existing
-501:585 image grid best; a future unrelated model with a different reference
-aspect should extend the detailed comparison grid sizing. The manifest is
+renders and objective metadata. The comparison aspect follows the declared
+reference grid, including the 768 × 1024 full-body views. A body manifest can
+declare named Blender cameras for each comparison view and link diagnostic
+images and measurement files. The manifest is
 optional for legacy studies and required for reliable state/model mapping
 for new study families.
 

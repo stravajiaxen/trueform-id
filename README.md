@@ -1,10 +1,14 @@
 # Trueform ID
 
-**Inverse design for editable character heads in Blender**
+**Inverse design for editable humanoid characters in Blender**
 
-How much of a character's likeness can we recover from three illustrations?
-Trueform ID starts with a parametric head, projects it into each reference
-view, and adjusts facial controls to reduce the differences. The result
+Start with the [body-first workflow](PROJECT_DIRECTION.md#canonical-fitting-workflow)
+and [current Zoth audit](BACKLOG.md#zoth-workflow-audit). The head studies
+below document earlier likeness experiments.
+
+How much of a character's likeness can we recover from illustrations?
+Trueform ID projects a parametric model into each reference view and
+adjusts selected controls to reduce the differences. The result
 retains editable controls, so an artist can keep shaping the character after
 the solver stops.
 
@@ -63,8 +67,8 @@ intermediate optimizer snapshots are excluded.
   against the same references. The [experiment protocol](inspector/OPTIMIZATION_WORKFLOW.md)
   describes how runs are recorded.
 
-Read [Project direction](PROJECT_DIRECTION.md) for the path from Zoth's
-first test print to a reusable humanoid fitting workflow, how we'll test
+Read [Project direction](PROJECT_DIRECTION.md) for the reusable humanoid
+fitting workflow, how we'll test
 whether it generalizes, and where rigging and collaboration could fit.
 
 ## Zoth Trueblood head studies
