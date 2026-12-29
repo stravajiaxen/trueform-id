@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "scope": "body",
+  "name": "Zoth | Texture Study 01",
+  "description": "Compare Study 08 with five-view skin projection and painted shorts.",
+  "algorithm": "UV projection with depth checks and local lighting correction",
+  "status": "Appearance experiment",
+  "landmark_grid": [
+    768,
+    1024
+  ],
+  "references": {
+    "front": "../Body-First Study 01 - Camera and Pose/inspector-references/front.png",
+    "right": "../Body-First Study 01 - Camera and Pose/inspector-references/right.png",
+    "back": "../Body-First Study 01 - Camera and Pose/inspector-references/back.png"
+  },
+  "model_cameras": {
+    "front": "Front \u00b7 camera 2",
+    "right": "Right \u00b7 camera 2",
+    "back": "Back \u00b7 camera 2"
+  },
+  "states": {
+    "fit": {
+      "label": "Projected skin",
+      "blend": "Zoth - Projected.blend",
+      "renders": {
+        "front": "Front body.png",
+        "right": "Right body.png",
+        "back": "Back body.png"
+      }
+    },
+    "original": {
+      "label": "Study 08 hands",
+      "blend": "../Body-First Study 08 - Hands/Unarmored Zoth.blend",
+      "renders": {
+        "front": "../Body-First Study 08 - Hands/Front body.png",
+        "right": "../Body-First Study 08 - Hands/Right body.png",
+        "back": "../Body-First Study 08 - Hands/Back body.png"
+      }
+    }
+  },
+  "default_state": "fit",
+  "diagnostics": {
+    "Portraits": "Portraits.jpg",
+    "Relighting": "Light test.jpg",
+    "Rest": "Rest.png",
+    "Fingers": "Hand.png",
+    "Projection weights": "Confidence.png",
+    "Comparison": "Comparison.jpg"
+  },
+  "summary": {
+    "Atlas": "3072 \u00d7 3072",
+    "Source cameras": 5
+  },
+  "notes": [
+    "The three-quarter portrait is held out. The profile is shared by both sides.",
+    "Shorts are painted. Skin behind occlusions is inferred."
+  ]
+}

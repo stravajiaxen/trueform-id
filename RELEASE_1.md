@@ -12,9 +12,11 @@ to find the latest checkpoint. The numbers below give priority order.
 
 ## Current checkpoint
 
-Steps 1–5 are complete for the display pose. Review the
-[assembled Study 07 candidate](Blender/Body-First%20Study%2007%20-%20Beard/README.md)
-at [step 6](#6-approve-unarmored-zoth) before starting equipment.
+Step 6 passed on 2026-12-29. The reviewer approved the fuller fingers
+of Study 08 C and the fitted coloration of Texture Study 02 trial 2.
+The [packed olive scene](Blender/Texture%20Study%2002/Fitted/Zoth%20-%20Olive.blend)
+is the approved unarmored parent. Preserve Study 07 and the shoulder baseline.
+Review [Armor Study 01](Blender/Armor%20Study%2001/README.md) next.
 The starting point below records the inputs to the skull experiment.
 
 ## Starting point
@@ -94,11 +96,11 @@ Preserve historical study paths. Carry demonstrated needs into
 
 ## 8. Fit armor and equipment
 
-Use equipped artwork for the assembled silhouette. Keep plates, cape,
-tabard, Misty Step greataxe, House Trueblood heraldry and rank insignia
-independently editable. Record asset sources and licenses. Check the grip,
-gauntlets, thumb bases, upper arms and armor clearances in the display pose.
-Keep print-specific changes in a separate version.
+Equip the default MakeHuman kit with the approved body and pose fixed.
+Record source and license, check the wrists, upper arms and boots, and
+export a separate solid prototype for slicer review. Keep the Misty Step
+grip check separate. The prototype can be unarmed. Bespoke plate shapes,
+cape, tabard and insignia move to [Release 2](RELEASE_2.md).
 
 **Release review.** Demonstrate both editable checkpoints, unarmored and
 equipped. Show the character against the approved views, disclose unresolved

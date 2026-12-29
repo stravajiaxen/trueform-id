@@ -120,6 +120,11 @@ inspector/__pycache__/
 !Blender/Body-First Study 04 - Regional Face/outline.json
 !Blender/Body-First Study 06 - Eyes and Tusks/profile.json
 !Blender/Body-First Study 07 - Beard/recipe.json
+!Blender/Texture Study 02/recipes.json
+!Blender/Texture Study 02/regions.json
+!Blender/Texture Study 02/history.json
+!Blender/Texture Study 02/validation.json
+!Blender/Texture Study 02/trials.json
 
 # Local consolidation reruns, not public study examples.
 Blender/_verification-*/

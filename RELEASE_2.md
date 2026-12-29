@@ -8,6 +8,20 @@ Use Zoth as a regression case throughout.
 Choose the second character early so its differences can inform the
 experiments below. Run the complete pilot after testing the parts.
 
+## First follow-up — Fit Zoth's armor from the artwork
+
+Start from the approved unarmored parent. Keep the Release 1 kit as a
+comparison and fallback. Calibrate equipped cameras for upright front
+Draft 02 and right 01. Mark visible plate edges, cloth boundaries and
+attachment landmarks. Treat hidden surfaces as explicit design choices.
+
+Optimize placement, dimensions and overlap of editable armor parts against
+those observations with anatomy and pose fixed. Compare silhouette and
+landmark errors per view against the default kit. Check clearance and
+grip separately. Review the asymmetric cape, tabard, House Trueblood
+tree, rank and unit marks at print scale. Preserve editable geometry
+and regenerate the print copy after approval.
+
 ## 1. Make optional physical features independent
 
 Start with an editable bald human with standard ears and no facial hair,

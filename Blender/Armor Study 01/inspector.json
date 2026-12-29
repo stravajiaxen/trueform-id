@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "scope": "body",
+  "name": "Zoth | Armor Study 01",
+  "description": "Compare the approved body with the default Jupiter7 kit.",
+  "algorithm": "MPFB clothing fit and rig transfer",
+  "status": "Prototype review",
+  "landmark_grid": [
+    768,
+    1024
+  ],
+  "references": {
+    "front": "../Texture Study 02/Fitted/Front body.png",
+    "right": "../Texture Study 02/Fitted/Right body.png",
+    "back": "../Texture Study 02/Fitted/Back body.png"
+  },
+  "model_cameras": {
+    "front": "Front \u00b7 camera 2",
+    "right": "Right \u00b7 camera 2",
+    "back": "Back \u00b7 camera 2"
+  },
+  "default_state": "fit",
+  "states": {
+    "fit": {
+      "label": "Default armor",
+      "blend": "Default armor.blend",
+      "renders": {
+        "front": "Front.png",
+        "right": "Right.png",
+        "back": "Back.png"
+      }
+    },
+    "original": {
+      "label": "Approved unarmored",
+      "blend": "../Texture Study 02/Fitted/Zoth - Olive.blend",
+      "renders": {
+        "front": "../Texture Study 02/Fitted/Front body.png",
+        "right": "../Texture Study 02/Fitted/Right body.png",
+        "back": "../Texture Study 02/Fitted/Back body.png"
+      }
+    }
+  },
+  "diagnostics": {
+    "STL preview": "Prototype.png"
+  },
+  "notes": [
+    "Check cuffs, boots and upper arms. The STL uses a solid beard and base."
+  ]
+}

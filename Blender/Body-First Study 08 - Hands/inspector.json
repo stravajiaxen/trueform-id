@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "scope": "body",
+  "name": "Unarmored Zoth | Body-First Study 08",
+  "description": "Review hand size against the previous assembly and the original artwork.",
+  "algorithm": "Bounded hand silhouette fit and downstream replay",
+  "status": "Release 1 review candidate",
+  "landmark_grid": [
+    768,
+    1024
+  ],
+  "references": {
+    "front": "../Body-First Study 01 - Camera and Pose/inspector-references/front.png",
+    "right": "../Body-First Study 01 - Camera and Pose/inspector-references/right.png",
+    "back": "../Body-First Study 01 - Camera and Pose/inspector-references/back.png"
+  },
+  "model_cameras": {
+    "front": "Front \u00b7 camera 2",
+    "right": "Right \u00b7 camera 2",
+    "back": "Back \u00b7 camera 2"
+  },
+  "states": {
+    "fit": {
+      "label": "Study 08 hands",
+      "blend": "Unarmored Zoth.blend",
+      "renders": {
+        "front": "Front body.png",
+        "right": "Right body.png",
+        "back": "Back body.png"
+      }
+    },
+    "original": {
+      "label": "Study 07 original",
+      "blend": "../Body-First Study 07 - Beard/Unarmored Zoth.blend",
+      "renders": {
+        "front": "../Body-First Study 07 - Beard/Front body.png",
+        "right": "../Body-First Study 07 - Beard/Right body.png",
+        "back": "../Body-First Study 07 - Beard/Back body.png"
+      }
+    }
+  },
+  "default_state": "fit",
+  "diagnostics": {
+    "Hand comparison": "Hands.jpg",
+    "Before and after": "Before and after.jpg",
+    "Rest pose": "Rest.png",
+    "Three-quarter body": "C-posed.png",
+    "Prior portrait comparison": "../Body-First Study 07 - Beard/Portraits.jpg"
+  },
+  "summary": {
+    "Hand width MAE": "7.58 px",
+    "New cage intersections": 0,
+    "Editable strands": 86808
+  },
+  "notes": [
+    "The three-quarter body view precedes head fitting. The portrait sheet is from Study 07.",
+    "The hands key is editable in Blender. Grip and gauntlet clearances remain open."
+  ]
+}

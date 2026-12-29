@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scope": "body",
+  "name": "Zoth | Texture Study 02",
+  "description": "Compare automatically fitted skin to Study 01 under fixed lighting.",
+  "algorithm": "Robust patch optimization in CIELAB",
+  "status": "Appearance experiment",
+  "landmark_grid": [
+    768,
+    1024
+  ],
+  "references": {
+    "front": "../Body-First Study 01 - Camera and Pose/inspector-references/front.png",
+    "right": "../Body-First Study 01 - Camera and Pose/inspector-references/right.png",
+    "back": "../Body-First Study 01 - Camera and Pose/inspector-references/back.png"
+  },
+  "model_cameras": {
+    "front": "Front \u00b7 camera 2",
+    "right": "Right \u00b7 camera 2",
+    "back": "Back \u00b7 camera 2"
+  },
+  "states": {
+    "fit": {
+      "label": "Inverse fit",
+      "blend": "Fitted/Zoth - Olive.blend",
+      "renders": {
+        "front": "Fitted/Front body.png",
+        "right": "Fitted/Right body.png",
+        "back": "Fitted/Back body.png"
+      }
+    },
+    "original": {
+      "label": "Study 01",
+      "blend": "../Texture Study 01/Zoth - Projected.blend",
+      "renders": {
+        "front": "../Texture Study 01/Front body.png",
+        "right": "../Texture Study 01/Right body.png",
+        "back": "../Texture Study 01/Back body.png"
+      }
+    },
+    "balanced": {
+      "label": "Manual olive",
+      "blend": "Balanced/Zoth - Olive.blend",
+      "renders": {
+        "front": "Balanced/Front body.png",
+        "right": "Balanced/Right body.png",
+        "back": "Balanced/Back body.png"
+      }
+    },
+    "warm": {
+      "label": "Deeper olive",
+      "blend": "Warm/Zoth - Olive.blend",
+      "renders": {
+        "front": "Warm/Front body.png",
+        "right": "Warm/Right body.png",
+        "back": "Warm/Back body.png"
+      }
+    },
+    "strong": {
+      "label": "Strong green",
+      "blend": "Strong/Zoth - Olive.blend",
+      "renders": {
+        "front": "Strong/Front body.png",
+        "right": "Strong/Right body.png",
+        "back": "Strong/Back body.png"
+      }
+    }
+  },
+  "default_state": "fit",
+  "diagnostics": {
+    "Portraits": "Portraits.jpg",
+    "Body": "Comparison.jpg",
+    "Relighting": "Light test.jpg",
+    "Hand": "Fitted/Hand.png",
+    "Rest": "Fitted/Rest.png",
+    "Variants": "Options.jpg"
+  },
+  "summary": {
+    "Atlas": "3072 \u00d7 3072",
+    "Source cameras": 5
+  },
+  "notes": [
+    "Only front face and front body patches informed the gain fit. Profile, right and back check transfer.",
+    "The original projection already used all five images."
+  ]
+}

@@ -28,9 +28,9 @@ Keep the original Head Review 07 intact as a separate likeness benchmark.
 | --- | --- |
 | 1A. Body and build | Approve one editable unarmored body in rest and shared pose. Record proportions, calibrated cameras, evidence across all three views, three-quarter inspection and remaining compromises. |
 | 1B. Head and likeness | Fit the face on the approved body. Review close-ups, overall head scale, neck continuity and attachments. Verify body preservation before accepting the integrated character. |
-| 2. Armor | Fit a modular donor armor kit to the body. Keep the main plates, cape, and tabard independently editable, and check fit and clearances in the display pose. Record the source and license for each reused asset. |
+| 2. Armor | Equip a licensed default kit on the approved rig. Review fit and a separate solid print prototype. Image matching is deferred to Release 2. |
 | 3. Misty Step Greataxe | Adapt an existing double-bladed axe to match the reference silhouette. Keep the head and haft editable, and check the grip, gauntlet clearance, and attachment in the display pose. |
-| 4. Heraldry and Insignia | Create a reusable House Trueblood tree for the armor, cloth, and axe. Resolve the Second Lieutenant rank and any unit marks, keep them editable as distinct elements, and check that the relief details read at print scale. |
+| 4. Print prototype | Check exported dimensions, manifold geometry, support needs and fragile details at the selected scale. |
 
 ### Zoth reference priorities
 
@@ -42,8 +42,10 @@ Record conflicts and choose physical display scale separately.
 
 ## Zoth workflow audit
 
-**Current handoff** is [unarmored review](RELEASE_1.md#6-approve-unarmored-zoth)
-of the [Body-First Study 07 candidate](Blender/Body-First%20Study%2007%20-%20Beard/README.md).
+**Current handoff** is [Armor Study 01](Blender/Armor%20Study%2001/README.md).
+On 2026-12-29 the reviewer approved Study 08 C (fuller fingers) and
+Texture Study 02 trial 2 (coloration). Step 6 passed. Use the packed
+olive scene as the unarmored equipment parent. Armor and printing await review.
 The [Stage 4 shoulder trial](Blender/Body-First%20Study%2001%20-%20Camera%20and%20Pose/STAGE_4_REVIEW.md)
 is the accepted Release 1 body with Shoulder slope and cap set to 1.
 Preserve that scene and the starting skull. Study 05 remains the skin-only baseline.
@@ -127,13 +129,38 @@ Review `Blender/Body-First Study 07 - Beard/Unarmored Zoth.blend` in
 The beard has 86,808 editable strands. Study 06 meshes remain unchanged
 in rest and pose. Retain the independent Head Review 07 likeness benchmark.
 
+### Body-First Study 08 - Hands
+
+The reviewer retained the beard for now and flagged small hands. Stage 4
+reopened on a separate branch of the accepted shoulder body. The [replayed assembly](Blender/Body-First%20Study%2008%20-%20Hands/README.md)
+is approved with candidate C. Hand span error across 70 rows fell from 17.57 to 12.27 px with uniform
+enlargement and 7.58 px with regional fitting. The reviewer accepted the regional fit. All three earlier body view means improved. Existing posed
+contacts remain. Replaying the original and revised bodies preserved the
+rig, cameras, facial fit, eyes, tusks and beard. The revised assembly
+returns to Study 07 geometry with the hands key off. Keep Study 07 and
+the accepted shoulder baseline for comparison.
+
+### Texture Study 01
+
+[Five-view color test](Blender/Texture%20Study%2001/README.md) branches from
+the Study 08 assembly. Geometry and camera checks passed. Review the neck,
+temples, shoulder highlights and hands under changed lighting. This appearance
+experiment leaves step 6 and the fitting checkpoints unchanged.
+
+### Texture Study 02
+
+[Inverse skin color fit](Blender/Texture%20Study%2002/README.md) uses
+Study 01's projection and the same lighting. The solver selected trial 2
+on front patches. The reviewer accepted the palette for Zoth. Check a second character before
+claiming transfer.
+
 ### Next work in order
 
-1. Decide whether to accept the first assembled character. Review the
-   cheek line, chin silhouette, tusk clearance and whole-body proportions.
-2. Track thumb-base and upper-arm intersections for the display pose and
-   axe grip. Verify contact clearance before printing.
-3. Begin equipment only after integrated character approval.
+1. Review the equipped copy and its separate unarmed STL in a slicer.
+   Check the base, supports, fingers, ears and tusks. Physical printing is unverified.
+2. Track thumb-base and upper-arm contacts for the display pose and
+   Misty Step grip. Recheck clearance after adding the axe.
+3. Start Release 2 with bespoke armor from the equipped images.
 
 For reuse, compare the existing `fit_fixed_region.py` arm and leg passes
 before writing another solver. Record what varies by character or region
@@ -147,6 +174,7 @@ refinement experiments and the independent character pilot.
 
 | Epic | Acceptance criterion |
 | --- | --- |
+| 0. Bespoke armor and heraldry | Optimize editable plates and cloth against front and right artwork. Compare with the Release 1 kit and review the tree, rank and unit marks at print scale. |
 | 1. Zoth poses and expressions | Try new poses and expressions using the Release 1 model. Check that Zoth remains recognizable and review armor clearance, axe grip, and contact between the lips, teeth, and tusks where relevant. |
 | 2. Second character pilot | Run the workflow on an independent original character with substantially different facial proportions. Identify which steps work through configuration and which still require code changes or manual preparation. Provide a small reproducible example with baseline and expected results. Clear and license the character design, references, presets, annotations, and example outputs for broad reuse, preferably under CC0-1.0 where rights permit. |
 

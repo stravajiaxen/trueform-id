@@ -23,7 +23,7 @@ stage. Record its parent and review it before promoting it to the main fit.
 | 3. Macro build | Fit global controls such as muscle, weight, proportions and height against unarmored outlines and landmarks. | Refit the rig as needed. Isolate small pose corrections and rescore with fixed cameras. Record bounds and tradeoffs by view. |
 | 4. Body | Establish segment lengths, then fit torso and shoulders, waist and pelvis, arms, legs, hands, feet and transitions. | Preserve the macro baseline. Reconcile interacting regions within bounds. Check the latest complete body in rest and posed states, including three-quarter inspection, contact and earlier regional fits. Save the accepted editable body. |
 | 5. Head | Calibrate separate close-up cameras. Fit skull proportions, facial regions and attachments, then reconcile them together. | Use headshots for likeness and body views for overall scale. Preserve the accepted body, pose and body cameras. Measure protected geometry and review the neck boundary explicitly. |
-| 6. Equipment | Fit modular armor and accessories to accepted anatomy using equipped views. | Check silhouette, movement and clearances in the display pose. Keep equipment and print adjustments separate from anatomy. |
+| 6. Equipment | Release 1 equips a licensed default kit on accepted anatomy via MPFB. Release 2 optimizes bespoke armor from equipped views. | Check coverage, pose, contacts and print clearance. Keep the rigged kit, approved anatomy and print derivative separate. |
 
 For **every pass**, name the question, input checkpoint, references, uncertain
 observations, active controls, bounds and locks. Save an editable candidate,
@@ -33,6 +33,13 @@ the review decision and rationale separately from solver selection. If an
 earlier stage changes, recheck dependent results against the new baseline.
 
 Keep character-specific picks, weights and artistic choices identifiable.
+For an appearance experiment, branch from a saved textured character and
+freeze the fit, lights and color management. Use the [inverse skin color
+workflow](Blender/Texture%20Study%2002/README.md) to fit reference colors,
+keep validation views separate and record any artistic palette overrides
+independently. Rebuild projection and masks when the geometry, UVs or source
+cameras change.
+
 Before adding another regional script, check whether an existing fitter can
 use different inputs. Record reusable behavior and any remaining hard-coded
 assumptions. Preserve study paths and historical results during this work.
@@ -88,7 +95,8 @@ comparison tells us about performance on unseen images.
 
 ### 2. Review Zoth's body and head
 
-Review the latest unarmored body before continuing regional face work.
+Study 08 C and Texture Study 02 trial 2 are approved for Release 1.
+Use the [default armor workflow](Blender/Armor%20Study%2001/README.md) for the prototype.
 Use Head Review 07 as an independent likeness benchmark and optional source
 of starting values. Keep its saved model intact. Fit equipment after the
 integrated character is accepted.
