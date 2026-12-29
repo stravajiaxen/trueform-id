@@ -45,7 +45,9 @@ Record conflicts and choose physical display scale separately.
 **Current handoff** is [Armor Study 01](Blender/Armor%20Study%2001/README.md).
 On 2026-12-29 the reviewer approved Study 08 C (fuller fingers) and
 Texture Study 02 trial 2 (coloration). Step 6 passed. Use the packed
-olive scene as the unarmored equipment parent. Armor and printing await review.
+olive scene as the unarmored equipment parent. [Release 1 Step 7](RELEASE_1.md#7-document-the-repeatable-workflow)
+now documents the replay, including the Step 8 prototype built ahead of
+the write-up. Armor and printing await review.
 The [Stage 4 shoulder trial](Blender/Body-First%20Study%2001%20-%20Camera%20and%20Pose/STAGE_4_REVIEW.md)
 is the accepted Release 1 body with Shoulder slope and cap set to 1.
 Preserve that scene and the starting skull. Study 05 remains the skin-only baseline.

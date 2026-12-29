@@ -2,9 +2,11 @@
 
 **Inverse design for editable humanoid characters in Blender**
 
-Start with the [body-first workflow](PROJECT_DIRECTION.md#canonical-fitting-workflow)
-and [current Zoth audit](BACKLOG.md#zoth-workflow-audit). The head studies
-below document earlier likeness experiments.
+Follow [Zoth from illustrations to the approved model](RELEASE_1.md#7-document-the-repeatable-workflow)
+for the Release 1 replay and handoff. The [fitting stages](PROJECT_DIRECTION.md#canonical-fitting-workflow)
+describe the general method. The [study audit](BACKLOG.md#zoth-workflow-audit)
+tracks the evidence and remaining work. The head studies below document
+earlier likeness experiments.
 
 How much of a character's likeness can we recover from illustrations?
 Trueform ID projects a parametric model into each reference view and
