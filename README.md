@@ -2,6 +2,16 @@
 
 **Inverse design for editable humanoid characters in Blender**
 
+## Release roadmap
+
+| Release | Status | Goal |
+| --- | --- | --- |
+| [1. Zoth Trueblood](RELEASE_1.md) | Functionally complete | Produce an editable character and unarmed print prototypes. |
+| [1.5. Character website](RELEASE_1_5.md) | Next | Create a character, organize artwork, start a fit and save equipment sets and poses. |
+| [2. Reuse across characters](RELEASE_2.md) | Planned | Fit custom equipment and test the workflow on a second character. |
+| 3. Workflow accessibility | Planned | Test setup, Inspector, assisted editing and posing with artists. |
+| 4. Automated annotation | Planned | Compare automated observations with manual fits. |
+
 Follow [Zoth from illustrations to the approved model](RELEASE_1.md#7-document-the-repeatable-workflow)
 for the Release 1 replay and handoff. The [fitting stages](PROJECT_DIRECTION.md#canonical-fitting-workflow)
 describe the general method. The [study audit](BACKLOG.md#zoth-workflow-audit)

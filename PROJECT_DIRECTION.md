@@ -5,6 +5,12 @@ Zoth Trueblood's player recognizes as his character. The second is to let
 someone else bring their own character references and fit an editable
 humanoid character without rewriting the optimizer.
 
+Release 1 tackles step 3 for Zoth. [Release 1.5](RELEASE_1_5.md) gives
+creators a website to manage characters and start the workflow. Release 2
+tests how much of the fit transfers to another character. Release 3 tests
+the workflow with artists and expands editing and review. Release 4 tests
+automated annotation.
+
 Zoth comes first. We'll build reusable pieces as we need them, then test
 our assumptions on a second character. The milestones below describe intended
 work. The [study notes](README.md#zoth-trueblood-head-studies) document

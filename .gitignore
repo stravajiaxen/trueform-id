@@ -129,3 +129,4 @@ inspector/__pycache__/
 # Local consolidation reruns, not public study examples.
 Blender/_verification-*/
 !/BACKLOG.md
+!/RELEASE_1_5.md

@@ -5,7 +5,7 @@ editable foundation for another humanoid. Test what transfers through
 configuration, what needs an artist and what still requires code changes.
 Use Zoth as a regression case throughout.
 
-Choose the second character early so its differences can inform the
+**After the [character website](RELEASE_1_5.md).** Choose the second character early so its differences can inform the
 experiments below. Run the complete pilot after testing the parts.
 
 ## First follow-up — Fit Zoth's armor from the artwork
