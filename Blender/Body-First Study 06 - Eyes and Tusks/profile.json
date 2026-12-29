@@ -1,0 +1,72 @@
+{
+  "sides": {
+    "R": {
+      "sign": -1,
+      "eye": "Preview eye.001",
+      "helper": "helper-r-eye",
+      "margins": [
+        1,
+        44,
+        7,
+        36,
+        57
+      ],
+      "corner": [
+        500,
+        501
+      ],
+      "tusk": "Mandibular tusk.R",
+      "targets": {
+        "front": [
+          193,
+          275
+        ],
+        "side": [
+          336,
+          272
+        ],
+        "commanding": [
+          291,
+          289
+        ]
+      }
+    },
+    "L": {
+      "sign": 1,
+      "eye": "Preview eye",
+      "helper": "helper-l-eye",
+      "margins": [
+        6785,
+        6828,
+        6791,
+        6820,
+        6841
+      ],
+      "corner": [
+        7249,
+        7250
+      ],
+      "tusk": "Mandibular tusk.L",
+      "targets": {
+        "front": [
+          315,
+          275
+        ],
+        "commanding": [
+          438,
+          301
+        ]
+      }
+    }
+  },
+  "weights": {
+    "front": 1,
+    "side": 1,
+    "commanding": 0.22
+  },
+  "radius_factor": 1.1,
+  "lid_inset_mm": 1.4,
+  "tusk_scale": 0.92,
+  "rake": -0.035,
+  "segments": 48
+}

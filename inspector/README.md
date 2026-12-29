@@ -105,8 +105,10 @@ a compact typed-array format plus camera/bounds metadata. It never saves the
 blend. This is a deliberately small, dependency-free equivalent to a mesh
 viewer transport, not a general-purpose glTF exporter. It includes actual
 saved geometry, not a reconstruction from slider values. Packed textures,
-procedural shader appearance, hair/volume effects and non-mesh primitives
-are not reproduced. Large meshes may take a minute to export and tens of MB
+procedural shader appearance and volume effects are omitted. Hair curves
+with radii use sampled two-sided ribbons with a flat material color. Use
+the portraits for full density. Append `&view=3d` to a study link to open
+the model directly. Large meshes may take a minute to export and tens of MB
 to load; export runs asynchronously. A source-file stat and exporter version
 key invalidate the cache when changed. The .cache directory is disposable
 and ignored by Git.

@@ -42,15 +42,15 @@ Record conflicts and choose physical display scale separately.
 
 ## Zoth workflow audit
 
-**Current handoff** is the [bounded skull experiment](RELEASE_1.md#1-diagnose-the-skull-and-improve-the-fitting-objective)
-on the local Study 04 regional face candidate.
+**Current handoff** is [unarmored review](RELEASE_1.md#6-approve-unarmored-zoth)
+of the [Body-First Study 07 candidate](Blender/Body-First%20Study%2007%20-%20Beard/README.md).
 The [Stage 4 shoulder trial](Blender/Body-First%20Study%2001%20-%20Camera%20and%20Pose/STAGE_4_REVIEW.md)
 is the accepted Release 1 body with Shoulder slope and cap set to 1.
-Preserve that scene and the starting skull. The new fitted heads are candidates.
+Preserve that scene and the starting skull. Study 05 remains the skin-only baseline.
 The Blender review remeasured Foot fit and the separate shoulder candidate
 across 163 rows. Mean absolute width errors improved from 7.49 / 5.62 / 6.68
 to 4.50 / 5.58 / 4.49 px. No new body intersection pairs appeared. Keep
-the original foot scene and skull experiment intact pending approval.
+the original foot scene and skull experiment intact for comparison.
 
 Earlier stage entries summarize saved records. Errors are in the respective
 study image pixels, with triples in front / right / back order.
@@ -104,16 +104,36 @@ at 0.22 weight. Its crown and ear contour still merit separate review.
 The candidate is `Regional/Regional face.blend`. It retains the accepted
 body and has no eyes, tusks or beard attached yet.
 
+### Body-First Study 05 - Skull
+
+Use `Blender/Body-First Study 05 - Skull/Transition/Transition.blend` as the
+Release 1 skin foundation. The reversible Vault and nape key rounds the
+profile and reduces visible nape error from 10.62 to 1.97 px. All 217
+facial landmarks are unchanged. Keep the upper posterior neck exception
+local to this key. The contour-only run failed geometry checks.
+
+### Body-First Study 06 - Eyes and Tusks
+
+The attachment baseline is `Blender/Body-First Study 06 - Eyes and Tusks/Eyes and tusks.blend`.
+Study 07 eyes and tusks follow the eye and jaw bones. The Study 05 skin
+is unchanged in rest and pose. Preserve the mouth-corner contact and
+exposed tusk clearance during beard fitting. Inspect the far tusk in
+profile and both tips in three-quarter view. Motion remains untested.
+
+### Body-First Study 07 - Beard
+
+Review `Blender/Body-First Study 07 - Beard/Unarmored Zoth.blend` in
+[Inspector](http://127.0.0.1:8765/?study=Body-First%20Study%2007%20-%20Beard&view=3d).
+The beard has 86,808 editable strands. Study 06 meshes remain unchanged
+in rest and pose. Retain the independent Head Review 07 likeness benchmark.
+
 ### Next work in order
 
-1. Diagnose the vault and nape, test contour and continuity measures, and
-   compare reference choices and neck transition constraints. Approve the
-   underlying anatomy when it is a convincing editable foundation.
-2. Fit eyes, tusks and beard on the selected skin. Recheck lid coupling,
-   contact and body preservation before accepting the integrated character.
-3. Track thumb-base and upper-arm intersections for the display pose and
+1. Decide whether to accept the first assembled character. Review the
+   cheek line, chin silhouette, tusk clearance and whole-body proportions.
+2. Track thumb-base and upper-arm intersections for the display pose and
    axe grip. Verify contact clearance before printing.
-4. Begin equipment only after integrated character approval.
+3. Begin equipment only after integrated character approval.
 
 For reuse, compare the existing `fit_fixed_region.py` arm and leg passes
 before writing another solver. Record what varies by character or region

@@ -27,49 +27,70 @@ def read(name):
     return json.loads((source/(name+".json")).read_text())
 
 scene=bpy.context.scene
-head=scene.objects["Zoth MPFB"]
+body_fit="--body-fit" in sys.argv
+if body_fit:
+    assert full_head and not record
+    from parameters import ShapeKeyBindings
+    camera_before=scene.camera
+    resolution_before=scene.render.resolution_x,scene.render.resolution_y
+    scene.render.resolution_x,scene.render.resolution_y=501,585
+head=scene.objects["Body-first MPFB base" if body_fit else "Zoth MPFB"]
 keys=head.data.shape_keys.key_blocks
 sculpt=read("sculpt")
-blocks=[keys[n] for n in list(sculpt)+[
-    "Brow_ridge_projection","Brow_upper_fullness","Brow_outer_sweep","Brow_inner_press",
-    "Brow_center_furrow","eyebrows-trans-forward","eyebrows-trans-down","eyebrows-angle-down",
-    "Helix_inset","Helix_sweep","Helix_lower","Ear_apex","Ear_root_pitch","Ear_rim_turn"]]
-for name in ["ear-trans-up","ear-trans-backward","ear-rot-backward","ear-flap-incr","ear-wing-incr",
-             "ear-scale-incr","ear-scale-depth-incr","eye-height1-decr","eye-height2-decr",
-             "eye-corner1-up","eye-corner2-down","eye-bag-incr",
-             "cheek-trans-up","cheek-bones-incr","cheek-volume-decr","cheek-inner-decr"]:
-    blocks.append(Group([keys[s+"-"+name] for s in ("l","r")]))
-opposites=[]
-if detail:
-    sys.path.insert(0,str(out.parent/"Detail Study"))
-    from controls import controls
-    # Keep one response column per direction, but fit each pair as one slider.
-    lookup={k.name:i for i,k in enumerate(blocks)}
-    def register(group):
-        key=group[0].name
-        if key not in lookup:
-            lookup[key]=len(blocks)
-            blocks.append(Group(group))
-        return lookup[key]
-    for control in controls().values():
-        pos=register(control.positive)
-        if control.negative:
-            opposites.append((register(control.negative),pos))
-    for name in ["Nose_tip_projection","Nose_tip_lift","Nose_wing_flare",
-                 "Muzzle_cheek_fold","Muzzle_side_fullness","Lip_lower_roll","Lip_cushion",
-                 "Lip_corner_lift","Chin_forward","Chin_length","mindfront_ear_details","elvs_flap_ears_3"]:
-        register([keys[name]])
-    for name in ["nose-point","nose-scale-depth","mouth-lowerlip-volume","chin-prominent"]:
-        ends=["down","up"] if name=="nose-point" else ["decr","incr"]
-        opposites.append(tuple(register([keys[name+"-"+end]]) for end in ends))
-    if jaw_fit:
-        # Hold the previous upper-face fit fixed during the lower-face pass.
-        keep=[i for i,k in enumerate(blocks) if k.name.lower().startswith(
-            ("jaw","mandible","masseter","chin","mouth","lip","muzzle"))]
-        remap={old:new for new,old in enumerate(keep)}
-        blocks=[blocks[i] for i in keep]
-        opposites=[(remap[i],remap[j]) for i,j in opposites if i in remap and j in remap]
-    print("Controls",len(blocks)-len(opposites),flush=True)
+if body_fit:
+    # Reuse the archived endpoint groups without depending on donor scene text blocks.
+    definitions=json.loads((out.parent/"Head Review 03 - Orthogonal Only"/"inspector.json").read_text(encoding="utf8"))["parameters"]
+    bindings=ShapeKeyBindings(definitions,keys)
+    bindings.read()
+    blocks,opposites=[],[]
+    for param in definitions:
+        for sign in ("positive","negative"):
+            names=param["bindings"][sign]
+            if names:
+                blocks.append(Group([keys[n] for n in names]))
+                if sign=="negative":
+                    opposites.append((len(blocks)-1,len(blocks)-2))
+else:
+    blocks=[keys[n] for n in list(sculpt)+[
+        "Brow_ridge_projection","Brow_upper_fullness","Brow_outer_sweep","Brow_inner_press",
+        "Brow_center_furrow","eyebrows-trans-forward","eyebrows-trans-down","eyebrows-angle-down",
+        "Helix_inset","Helix_sweep","Helix_lower","Ear_apex","Ear_root_pitch","Ear_rim_turn"]]
+    for name in ["ear-trans-up","ear-trans-backward","ear-rot-backward","ear-flap-incr","ear-wing-incr",
+                 "ear-scale-incr","ear-scale-depth-incr","eye-height1-decr","eye-height2-decr",
+                 "eye-corner1-up","eye-corner2-down","eye-bag-incr",
+                 "cheek-trans-up","cheek-bones-incr","cheek-volume-decr","cheek-inner-decr"]:
+        blocks.append(Group([keys[s+"-"+name] for s in ("l","r")]))
+    opposites=[]
+    if detail:
+        sys.path.insert(0,str(out.parent/"Detail Study"))
+        from controls import controls
+        # Keep one response column per direction, but fit each pair as one slider.
+        lookup={k.name:i for i,k in enumerate(blocks)}
+        def register(group):
+            key=group[0].name
+            if key not in lookup:
+                lookup[key]=len(blocks)
+                blocks.append(Group(group))
+            return lookup[key]
+        for control in controls().values():
+            pos=register(control.positive)
+            if control.negative:
+                opposites.append((register(control.negative),pos))
+        for name in ["Nose_tip_projection","Nose_tip_lift","Nose_wing_flare",
+                     "Muzzle_cheek_fold","Muzzle_side_fullness","Lip_lower_roll","Lip_cushion",
+                     "Lip_corner_lift","Chin_forward","Chin_length","mindfront_ear_details","elvs_flap_ears_3"]:
+            register([keys[name]])
+        for name in ["nose-point","nose-scale-depth","mouth-lowerlip-volume","chin-prominent"]:
+            ends=["down","up"] if name=="nose-point" else ["decr","incr"]
+            opposites.append(tuple(register([keys[name+"-"+end]]) for end in ends))
+        if jaw_fit:
+            # Hold the previous upper-face fit fixed during the lower-face pass.
+            keep=[i for i,k in enumerate(blocks) if k.name.lower().startswith(
+                ("jaw","mandible","masseter","chin","mouth","lip","muzzle"))]
+            remap={old:new for new,old in enumerate(keep)}
+            blocks=[blocks[i] for i in keep]
+            opposites=[(remap[i],remap[j]) for i,j in opposites if i in remap and j in remap]
+        print("Controls",len(blocks)-len(opposites),flush=True)
 upper=np.ones(len(blocks))
 if extended:
     assert Path(bpy.data.filepath).resolve()==out.parent/"Jaw Wrap Fit/Zoth jaw fit.blend"
@@ -83,7 +104,7 @@ if full_head:
 start=np.array([k.value for k in blocks])
 if full_head: assert np.all(start>=-1e-6) and np.all(start<=upper+1e-6), 'Input values outside declared optimizer bounds'
 prior=start.copy() if detail else np.array([sculpt.get(k.name,k.value) for k in blocks])
-sub=head.modifiers["Review subdivision"]
+sub=head.modifiers["Head review subdivision" if body_fit else "Review subdivision"]
 oldlevel=sub.levels
 sub.levels=sub.render_levels
 basis=np.array([v.co[:] for v in head.data.vertices])
@@ -102,6 +123,8 @@ def evaluate(values):
 mask=head.data.attributes.new("Temporary ear mask","FLOAT","POINT")
 for i in range(5413,5771):
     x,y,z=basis[i]
+    if body_fit:
+        z-=.8186111  # MPFB floor origin vs historical centered origin
     if x<-.059 and .676<z<.75:
         mask.data[i].value=-1
         mask.data[mirror(i)].value=1
@@ -114,7 +137,7 @@ edge=edge.reshape(-1,2)
 edges=[edge[(m[edge]*side>.53).all(axis=1)] for side in [-1,1]]
 views=["front","commanding","side"]
 def uv(v,p):
-    q=world_to_camera_view(scene,scene.objects[v],head.matrix_world@Vector(p))
+    q=world_to_camera_view(scene,scene.objects["Head close-up · "+v if body_fit else v],head.matrix_world@Vector(p))
     return np.array([501*q.x,585*(1-q.y)])
 def camera(v):
     origin=uv(v,[0,0,0])
@@ -280,6 +303,13 @@ for iteration in range(5):
 sys.path.insert(0,str(out.parents[1]/"assets"))
 from check_targets import crossings,normals
 def mix(t):
+    if body_fit:
+        sub.show_viewport=False
+        mesh=evaluate(t)
+        pts=np.empty((len(mesh.vertices),3),dtype="f")
+        mesh.vertices.foreach_get("co",pts.ravel())
+        sub.show_viewport=True
+        return pts.astype(float)
     evaluate(t)
     tmp=head.shape_key_add(name="Verify",from_mix=True)
     pts=np.array([v.co[:] for v in tmp.data])
@@ -287,6 +317,8 @@ def mix(t):
     return pts
 head.data.calc_loop_triangles()
 faces=np.array([t.vertices[:] for t in head.data.loop_triangles if max(t.vertices)<13380])
+if body_fit:
+    faces=faces[(basis[faces,2]>1.37).any(axis=1)]
 a=mix(start)
 old=crossings(a,faces)
 if evidence:
@@ -391,10 +423,17 @@ print(report["errors"])
 (out/"results.json").write_text(json.dumps(report,indent=2)+"\n")
 sub.levels=oldlevel
 head.active_shape_key_index=0
-scene.camera=scene.objects["commanding"]
+if body_fit:
+    bindings.read()
+    scene.camera=camera_before
+    scene.render.resolution_x,scene.render.resolution_y=resolution_before
+else:
+    scene.camera=scene.objects["commanding"]
 scene.render.filepath="//commanding.png"
 scene["Study"]=out.name
 dest=out/("Zoth extended wrap.blend" if extended else "Zoth jaw fit.blend" if jaw_fit else "Zoth detail fit.blend" if detail else "Zoth orbital.blend")
+if body_fit:
+    dest=out/"Full head.blend"
 bpy.ops.wm.save_as_mainfile(filepath=str(dest))
 if evidence:
     evidence.finish(initial_score,solver_start_score,final_solver_score,accepted_score,actual_score,chosen,dest,report,marks,before,xy,curves,original,pairs,penalty,fixed,

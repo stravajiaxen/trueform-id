@@ -1,0 +1,39 @@
+{
+  "coverage": {
+    "density": 1,
+    "band": [[184,218,237],[210,217,249],[245,213,254],[278,200,278],[316,201,306],[342,207,326],[360,220,342],[379,265,360]],
+    "feather": 14,
+    "min_width": 0.036,
+    "per_area": 2900000,
+    "seed": 474,
+    "chin_band": 0.004
+  },
+  "style": {
+    "seed": 474,
+    "side_length": 0.01,
+    "chin_length": 0.027,
+    "width": 0.029,
+    "depth": 0.065,
+    "height": 0.071,
+    "growth": [
+      0,
+      -0.13,
+      -1
+    ],
+    "convergence": 8.5,
+    "lift": 0.22, "outward": 0.20,
+    "wave": 0.025,
+    "volume": 0.52,
+    "embed": 0.00036,
+    "radius": [
+      0.000088,
+      0.000164
+    ]
+  },
+  "clearance": 0.00045,
+  "obstacles": [
+    "Mandibular tusk.R",
+    "Mandibular tusk.L"
+  ],
+  "material": "Umber | beard"
+}

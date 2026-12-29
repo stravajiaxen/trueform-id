@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "body",
+  "name": "Unarmored Zoth | Body-First Study 07",
+  "description": "First assembled unarmored character. Review pose and proportions against the body views. Open the portrait sheet to inspect facial hair and tusks.",
+  "algorithm": "Surface anchors and procedural hair curves",
+  "status": "Release 1 review candidate",
+  "landmark_grid": [
+    768,
+    1024
+  ],
+  "references": {
+    "front": "../Body-First Study 01 - Camera and Pose/inspector-references/front.png",
+    "right": "../Body-First Study 01 - Camera and Pose/inspector-references/right.png",
+    "back": "../Body-First Study 01 - Camera and Pose/inspector-references/back.png"
+  },
+  "model_cameras": {
+    "front": "Front \u00b7 camera 2",
+    "right": "Right \u00b7 camera 2",
+    "back": "Back \u00b7 camera 2"
+  },
+  "states": {
+    "fit": {
+      "label": "Unarmored Zoth",
+      "blend": "Unarmored Zoth.blend",
+      "renders": {
+        "front": "Front body.png",
+        "right": "Right body.png",
+        "back": "Back body.png"
+      }
+    }
+  },
+  "default_state": "fit",
+  "diagnostics": {
+    "Portrait comparisons": "Portraits.jpg",
+    "Rest pose": "Rest.png",
+    "Front portrait": "front.png",
+    "Profile portrait": "side.png",
+    "Three-quarter portrait": "commanding.png"
+  },
+  "summary": {
+    "Editable strands": 86808,
+    "Tusk crossings": 0,
+    "Skin drift": "0 mm"
+  },
+  "notes": [
+    "Use Material colors for the 3D beard preview. The viewer samples strands as ribbons. Portraits show the complete groom.",
+    "Display pose and rest checked. Expression motion and fabrication remain separate work."
+  ]
+}

@@ -10,10 +10,17 @@ Use the [fitting stages](PROJECT_DIRECTION.md#canonical-fitting-workflow)
 to run each experiment and the [study audit](BACKLOG.md#zoth-workflow-audit)
 to find the latest checkpoint. The numbers below give priority order.
 
+## Current checkpoint
+
+Steps 1–5 are complete for the display pose. Review the
+[assembled Study 07 candidate](Blender/Body-First%20Study%2007%20-%20Beard/README.md)
+at [step 6](#6-approve-unarmored-zoth) before starting equipment.
+The starting point below records the inputs to the skull experiment.
+
 ## Starting point
 
 Keep the accepted shoulder body and its neutral and posed states intact.
-Start the next experiment from the local Body-First Study 04 candidate
+The skull experiment started from the local Body-First Study 04 candidate
 at `Blender/Body-First Study 04 - Regional Face/Regional/Regional face.blend`.
 Keep the profile trial and Head Review 07 as independent comparisons.
 

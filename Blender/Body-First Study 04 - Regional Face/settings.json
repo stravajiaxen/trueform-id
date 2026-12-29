@@ -1,0 +1,114 @@
+{
+  "source": "Body-First Study 03 - Full Head",
+  "input": "Zoth profile trial.blend",
+  "views": {
+    "front": 1,
+    "side": 1,
+    "commanding": 0
+  },
+  "radii": {
+    "lid": 0.011,
+    "crease": 0.016,
+    "cheek": 0.021,
+    "nose": 0.016,
+    "mouth": 0.016,
+    "corner": 0.013,
+    "jaw": 0.025,
+    "ear": 0.015,
+    "rim": 0.014,
+    "crown": 0.034,
+    "posterior": 0.029
+  },
+  "weights": {
+    "lid": 1.2,
+    "crease": 1,
+    "cheek": 1,
+    "nose": 2,
+    "mouth": 1.4,
+    "corner": 1,
+    "jaw": 1,
+    "ear": 1,
+    "rim": 0.42,
+    "crown": 0.65,
+    "posterior": 1.3
+  },
+  "passes": {
+    "Vault": [
+      "posterior",
+      "crown"
+    ],
+    "Ears": [
+      "ear",
+      "rim"
+    ],
+    "Brow and lids": [
+      "lid",
+      "crease"
+    ],
+    "Cheeks and nose": [
+      "cheek",
+      "nose"
+    ],
+    "Muzzle and jaw": [
+      "mouth",
+      "corner",
+      "jaw"
+    ],
+    "Reconcile": [
+      "lid",
+      "crease",
+      "cheek",
+      "nose",
+      "mouth",
+      "corner",
+      "jaw",
+      "ear",
+      "rim",
+      "posterior",
+      "crown"
+    ]
+  },
+  "posterior": [
+    [
+      80,
+      156
+    ],
+    [
+      90,
+      144
+    ],
+    [
+      100,
+      134
+    ],
+    [
+      110,
+      127
+    ],
+    [
+      120,
+      120
+    ],
+    [
+      130,
+      115
+    ],
+    [
+      140,
+      111
+    ]
+  ],
+  "protect": 1.25,
+  "huber_px": 9,
+  "ridge": 620,
+  "limit": 0.009,
+  "steps": [
+    1,
+    0.65,
+    0.35,
+    0.16,
+    0.07
+  ],
+  "body_top": 12,
+  "body_weight": 15
+}
