@@ -18,6 +18,8 @@ workflow and refine the result.
 
 ## Release 1 — Zoth's full model
 
+See [Release 1 priorities](RELEASE_1.md) for the sequence and stopping criteria.
+
 Build an editable, modular full-body model for the display piece. Follow the
 [canonical fitting workflow](PROJECT_DIRECTION.md#canonical-fitting-workflow).
 Keep the original Head Review 07 intact as a separate likeness benchmark.
@@ -40,10 +42,11 @@ Record conflicts and choose physical display scale separately.
 
 ## Zoth workflow audit
 
-**Current handoff** is [Stage 5 head proportions](Blender/Body-First%20Study%2002%20-%20Head%20Proportions/README.md).
+**Current handoff** is the [bounded skull experiment](RELEASE_1.md#1-diagnose-the-skull-and-improve-the-fitting-objective)
+on the local Study 04 regional face candidate.
 The [Stage 4 shoulder trial](Blender/Body-First%20Study%2001%20-%20Camera%20and%20Pose/STAGE_4_REVIEW.md)
 is the accepted Release 1 body with Shoulder slope and cap set to 1.
-Preserve that scene and use the integrated Release 1 checkpoint for facial work.
+Preserve that scene and the starting skull. The new fitted heads are candidates.
 The Blender review remeasured Foot fit and the separate shoulder candidate
 across 163 rows. Mean absolute width errors improved from 7.49 / 5.62 / 6.68
 to 4.50 / 5.58 / 4.49 px. No new body intersection pairs appeared. Keep
@@ -85,12 +88,29 @@ from 7.1 / 8.5 to 7.8 / 8.3 px. Skull depth at the back reached its bound.
 Regional likeness, attachments and final head reconciliation remain open.
 Stage 6 equipment is deferred.
 
+### Body-First Study 03 - Full Head
+
+Reused all 85 facial controls and the orthogonal solver, then adapted Study 07
+anatomy refinement. The profile trial reduces rear projection at a cost to the
+front crown. Both candidates average 10.05 px over 217 landmarks against
+9.15 px for Study 07. Neither includes attachments. The approved body is unchanged.
+
+### Body-First Study 04 - Regional Face
+
+The profile trial is the chosen starting point. Six editable adjustments
+reduced mean error over the same 217 landmarks from 10.05 to 8.07 px.
+Study 07 averaged 9.15 px. The selected run used the three-quarter image
+at 0.22 weight. Its crown and ear contour still merit separate review.
+The candidate is `Regional/Regional face.blend`. It retains the accepted
+body and has no eyes, tusks or beard attached yet.
+
 ### Next work in order
 
-1. Review the rear skull projection and narrow nape against the profile.
-   Leave the accepted shoulders and body cameras locked.
-2. Fit regional facial features and attachments on the integrated checkpoint,
-   reconcile likeness, then verify body preservation again.
+1. Diagnose the vault and nape, test contour and continuity measures, and
+   compare reference choices and neck transition constraints. Approve the
+   underlying anatomy when it is a convincing editable foundation.
+2. Fit eyes, tusks and beard on the selected skin. Recheck lid coupling,
+   contact and body preservation before accepting the integrated character.
 3. Track thumb-base and upper-arm intersections for the display pose and
    axe grip. Verify contact clearance before printing.
 4. Begin equipment only after integrated character approval.
@@ -102,6 +122,9 @@ study layout intact.
 
 ## Release 2 — Zoth variants and a second character
 
+See [Release 2 priorities](RELEASE_2.md) for feature composition,
+refinement experiments and the independent character pilot.
+
 | Epic | Acceptance criterion |
 | --- | --- |
 | 1. Zoth poses and expressions | Try new poses and expressions using the Release 1 model. Check that Zoth remains recognizable and review armor clearance, axe grip, and contact between the lips, teeth, and tusks where relevant. |
@@ -110,6 +133,29 @@ study layout intact.
 For the second character, repeat the path from approved artwork to an
 editable 3D baseline. Include a different body build and report separately
 what transferred for the head, body and any equipment attempted.
+
+### Optional physical features and refinement
+
+Start with an editable bald human with standard ears and no facial hair,
+eyebrows or eyelashes. Enable features independently. A feature may reshape
+existing anatomy (pointed ears), add geometry (tusks) or grow from a
+surface (beard, brows, lashes). Reuse a feature across characters.
+
+- **Character presets.** A preset can require or suggest features and
+  supply starting values and plausible ranges for shared controls such as
+  skull proportions. Allow character overrides. Keep species names out of
+  the solver. Distinguish a feature required for a character from one
+  that happens to be visible in a given image.
+- **Fitting and review.** Each enabled feature declares its controls,
+  observations, affected anatomy, dependencies and validation checks.
+  Assign visible edges to their physical source. A beard edge constrains
+  beard volume. A hidden jaw remains uncertain. Skip disabled features
+  and their scoring terms. Recheck adjacent anatomy when features change.
+- **Acceptance test.** Fit the base without extras, reuse the same pointed
+  ear controls with and without tusks, and vary beard coverage independently
+  of both. Verify that disabling a feature removes its effects and scores,
+  preserves unrelated edits and leaves an editable model. Demonstrate the
+  combinations through configuration without a species-specific solver.
 
 ### Regional muscle definition
 
@@ -121,7 +167,8 @@ corrective is a character-specific example.
 
 ### Reference consistency and staged head fitting
 
-- **Check the reference set before fitting.** When multiple images are supplied, compare their shared landmarks across head close-ups, unarmored views and equipped views. Account for viewing angle, perspective, pose and occlusion. Flag remaining conflicts by region, such as head proportions that differ between a close-up and a full-body view. Record which image governs each region and which observations need reduced weight or exclusion. Resolve identity-critical conflicts before optimizing.
+- **Check the reference set before fitting.** Retain separate camera calibration for body views and close-ups. For each landmark or contour segment, record what it represents, the governing reference, supporting views, visibility, uncertainty and conflicting evidence. Allow different sources for scale and local shape. Resolve identity-critical conflicts before optimizing.
+- **Test transitions and visual agreement.** Compare a locked boundary with a bounded transition at the skull and neck using the same cameras and reference choices. Check silhouette continuity, local distortion and drift in previously accepted anatomy alongside landmark error. Record cases where the preferred shape scores worse and why.
 - **Test a staged head fit.** Calibrate the head comparison cameras on stable landmarks. Fit the overall skull shape, then the ears, nose, eyes and eyelids, mouth and jaw, and facial hair. Open the relevant parameter group for each pass and record effects on regions already fitted. Finish with a bounded joint refinement over selected head parameters to reconcile their interactions. Review the result against the canonical close-ups and save an accepted head with cameras, parameters and per-region evidence.
 - **Test the body-to-head handoff.** Repeat stages 1-4 with the second character's unarmored views. Verify that stage 5 preserves the accepted body and record any character-specific code changes or manual intervention.
 

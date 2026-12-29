@@ -179,3 +179,6 @@ to discuss with the author. No integration or partnership is assumed.
 See [BACKLOG.md](BACKLOG.md) for current implementation priorities, deferred
 work and acceptance criteria. It is scoped by Zoth's needs and the next
 reproducible character study, rather than a commitment to every future feature.
+
+Use [Release 1 priorities](RELEASE_1.md) for Zoth's next steps and
+[Release 2 priorities](RELEASE_2.md) for testing reuse across characters.
