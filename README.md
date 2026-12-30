@@ -9,14 +9,15 @@
 | [1. Zoth Trueblood](RELEASE_1.md) | Functionally complete | Produce an editable character and unarmed print prototypes. |
 | [1.5. Character website](RELEASE_1_5.md) | Next | Create a character, organize artwork, start a fit and save equipment sets and poses. |
 | [2. Reuse across characters](RELEASE_2.md) | Planned | Fit custom equipment and test the workflow on a second character. |
-| 3. Workflow accessibility | Planned | Test setup, Inspector, assisted editing and posing with artists. |
-| 4. Automated annotation | Planned | Compare automated observations with manual fits. |
+| [3. Workflow accessibility](RELEASE_3.md) | Planned | Test setup, Inspector, assisted editing and posing with artists. |
+| [4. Automated annotation](RELEASE_4.md) | Planned | Compare automated observations with manual fits. |
 
-Follow [Zoth from illustrations to the approved model](RELEASE_1.md#7-document-the-repeatable-workflow)
-for the Release 1 replay and handoff. The [fitting stages](PROJECT_DIRECTION.md#canonical-fitting-workflow)
-describe the general method. The [study audit](BACKLOG.md#zoth-workflow-audit)
-tracks the evidence and remaining work. The head studies below document
-earlier likeness experiments.
+Follow the [Zoth replay](RELEASE_1.md#7-document-the-repeatable-workflow)
+to reproduce the fit. See the [canonical workflow](PROJECT_DIRECTION.md#canonical-fitting-workflow)
+for the method, the [study audit](ZOTH_AUDIT.md) for evidence and the
+[backlog](BACKLOG.md) for supporting work.
+
+## How it works
 
 How much of a character's likeness can we recover from illustrations?
 Trueform ID projects a parametric model into each reference view and

@@ -1,7 +1,6 @@
 """Fit regional texture gains to matched reference patches with a renderer callback."""
 import numpy as np
 from PIL import Image
-from scipy.optimize import least_squares
 
 def lab(rgb):
     x=np.clip(np.asarray(rgb,dtype=float)/255,0,1)
@@ -26,6 +25,7 @@ def loss(errors,scale=6):
     return float(np.mean(np.sqrt(scale**2+np.sum(errors**2,axis=1))-scale))
 
 def fit(target,initial,render,max_steps=4,tolerance=.015):
+    from scipy.optimize import least_squares
     """Optimize shared gain per region. Always select on measured render error."""
     groups=sorted(target)
     gains={k:np.ones(3) for k in groups}

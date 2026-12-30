@@ -2,8 +2,11 @@
 from pathlib import Path
 import bpy
 import bmesh
+import sys
 from mathutils import Vector
 folder = Path(__file__).resolve().parent
+if "--unarmored" in sys.argv:
+    folder = folder / "Unarmored"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.wm.stl_import(filepath=str(folder/"Zoth prototype.stl"))
 obj = bpy.context.object

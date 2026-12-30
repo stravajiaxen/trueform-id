@@ -130,3 +130,14 @@ inspector/__pycache__/
 Blender/_verification-*/
 !/BACKLOG.md
 !/RELEASE_1_5.md
+!/studio/
+studio/*
+!studio/*.py
+!studio/*.js
+!studio/*.css
+!studio/*.html
+!studio/mark.svg
+!studio/*.md
+!/Start Trueform.cmd
+!/RELEASE_[1-4].md
+!/ZOTH_AUDIT.md

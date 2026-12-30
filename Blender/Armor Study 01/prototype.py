@@ -4,9 +4,15 @@ import bpy
 import bmesh
 from mathutils import Vector
 import numpy as np
+import sys
 
 folder = Path(__file__).resolve().parent
+unarmored = "--unarmored" in sys.argv
+if unarmored:
+    folder = folder / "Unarmored"
+    folder.mkdir(exist_ok=True)
 scene = bpy.context.scene
+assert any(".matcreator" in o.name for o in scene.objects) != unarmored
 body = scene.objects["Body-first MPFB base"]
 for m in body.modifiers:
     if m.name.startswith("Delete."):
@@ -26,6 +32,22 @@ for o in list(scene.objects):
         continue
     mesh = bpy.data.meshes.new_from_object(o.evaluated_get(graph))
     mesh.transform(o.matrix_world)
+    if unarmored and o == body:
+        # The atlas shorts have no physical edge. Emboss only the print copy.
+        mesh.update()
+        coords = np.empty((len(mesh.vertices), 3), "f")
+        normals = np.empty_like(coords)
+        mesh.vertices.foreach_get("co", coords.ravel())
+        mesh.vertices.foreach_get("normal", normals.ravel())
+        x, y, z = coords.T
+        top = 1.046 - .024 * np.clip(-y/.12, 0, 1) - z
+        hem = z - (.692 + .012*np.cos(x*29))
+        edge = np.minimum(top, hem)
+        amount = np.clip(edge/.009, 0, 1) * (.010 + .007*np.clip((.032-edge)/.008, 0, 1))
+        amount *= np.clip((.241-np.abs(x))/.012, 0, 1)
+        coords += normals * amount[:, None]
+        mesh.vertices.foreach_set("co", coords.ravel())
+        mesh.update()
     part = bpy.data.objects.new("Print " + o.name, mesh)
     scene.collection.objects.link(part)
     parts.append(part)

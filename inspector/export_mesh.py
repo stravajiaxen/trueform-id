@@ -22,6 +22,7 @@ dg=bpy.context.evaluated_depsgraph_get()
 buf=array.array("f")
 lo=[float("inf")]*3; hi=[-float("inf")]*3
 components=[]
+texture_ranges=[]
 def preview_curves(obj, matrix):
     """Thin dense grooms and draw tapered, two-sided ribbons for orbit review."""
     hair=obj.data
@@ -78,6 +79,20 @@ for item in dg.object_instances:
     mesh=obj.to_mesh()
     if not mesh: continue
     mesh.calc_loop_triangles()
+    skin_colors=mesh.color_attributes.get("Trueform skin")
+    atlas=None
+    if "--sample-atlas" in sys.argv and mesh.uv_layers.active and obj.active_material:
+        tree=obj.active_material.node_tree
+        images=[n.image for n in tree.nodes if n.type=="TEX_IMAGE" and n.image] if tree else []
+        if len(images)==1 and images[0].channels==4:
+            tex=images[0]
+            w,h=tex.size
+            pixels=np.empty(w*h*4,dtype="f")
+            tex.pixels.foreach_get(pixels)
+            uv=np.empty(len(mesh.loops)*2,dtype="f")
+            mesh.uv_layers.active.data.foreach_get("uv",uv)
+            xy=(uv.reshape(-1,2)*[w,h]).astype(int).clip([0,0],[w-1,h-1])
+            atlas=pixels.reshape(h,w,4)[xy[:,1],xy[:,0],:3]
     count=0
     for tri in mesh.loop_triangles:
         poly=mesh.polygons[tri.polygon_index]
@@ -90,6 +105,10 @@ for item in dg.object_instances:
                 if n: color=tuple(n.inputs["Base Color"].default_value[:3])
         for j,idx in enumerate(tri.vertices):
             v=mesh.vertices[idx]
+            if skin_colors and skin_colors.domain=="POINT":
+                color=skin_colors.data[idx].color[:3]
+            elif atlas is not None:
+                color=atlas[tri.loops[j]]
             p=mat@v.co
             n=norm@(mesh.corner_normals[tri.loops[j]].vector if poly.use_smooth else poly.normal)
             n.normalize()
@@ -97,6 +116,10 @@ for item in dg.object_instances:
             for k in range(3):
                 lo[k]=min(lo[k],p[k]);hi[k]=max(hi[k],p[k])
         count+=1
+    if atlas is not None and obj.active_material.name=="Projected reference color" and (out/"reference-color.png").is_file():
+        loop_ids=np.empty((len(mesh.loop_triangles),3),np.int32)
+        mesh.loop_triangles.foreach_get("loops",loop_ids.ravel())
+        texture_ranges.append((len(buf)//12-count*3,uv.reshape(-1,2)[loop_ids.ravel()]))
     components.append({"name":obj.name,"triangles":count})
     obj.to_mesh_clear()
 if not buf: raise RuntimeError("No render-visible mesh geometry")
@@ -110,6 +133,12 @@ out.mkdir(parents=True,exist_ok=True)
 with (out/"mesh.tmp").open("wb") as f: buf.tofile(f)
 os.replace(out/"mesh.tmp",out/"mesh.bin")
 meta={"vertices":len(buf)//12,"bounds":[lo,hi],"components":components,"cameras":cameras,"source":Path(bpy.data.filepath).name}
+if texture_ranges:
+    texcoords=np.full((meta["vertices"],2),-1,"<f4")
+    for start,coords in texture_ranges:
+        texcoords[start:start+len(coords)]=coords
+    texcoords.tofile(out/"mesh.uv")
+    meta["texture"]="reference-color.png"
 (out/"meta.tmp").write_text(json.dumps(meta))
 os.replace(out/"meta.tmp",out/"mesh.json")
 print("Inspector export:",meta["vertices"],"vertices",len(components),"components")

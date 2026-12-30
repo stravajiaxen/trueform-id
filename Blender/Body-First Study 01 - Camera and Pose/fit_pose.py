@@ -22,6 +22,12 @@ from pose_solver import solve
 ANNOTATIONS = json.loads((HERE / "landmarks.json").read_text())
 WIDTH, HEIGHT = ANNOTATIONS["image_size"]
 VIEWS = ANNOTATIONS["views"]
+
+def reference_path(view):
+    if ANNOTATIONS.get("local_references"):
+        return HERE / f"body-{view}.png"
+    return ROOT / "References" / f"Zoth Unarmored Body Study - {view.title()} 02.png"
+
 YAW = {"front": 0, "right": -90, "back": 180}
 AXES = tuple(Vector(v) for v in ((1, 0, 0), (0, 1, 0), (0, 0, 1)))
 scene = bpy.context.scene
@@ -285,7 +291,7 @@ def create_cameras(settings_by_view, stage):
         camera.data.ortho_scale = HEIGHT / scale
         camera.matrix_world = Matrix((h, v, normal)).transposed().to_4x4()
         camera.location = aim + normal * 6
-        image_path = ROOT / "References" / f"Zoth Unarmored Body Study - {view.title()} 02.png"
+        image_path = reference_path(view)
         image = bpy.data.images.load(str(image_path), check_existing=True)
         image.filepath = bpy.path.relpath(str(image_path))
         image.pack()
@@ -353,7 +359,7 @@ digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
 results = {
     "blender": bpy.app.version_string,
     "references_sha256": {
-        view: digest(ROOT / "References" / f"Zoth Unarmored Body Study - {view.title()} 02.png")
+        view: digest(reference_path(view))
         for view in VIEWS
     },
     "neutral_blend_sha256": digest(Path(bpy.data.filepath)),

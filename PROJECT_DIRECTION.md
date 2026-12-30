@@ -5,20 +5,22 @@ Zoth Trueblood's player recognizes as his character. The second is to let
 someone else bring their own character references and fit an editable
 humanoid character without rewriting the optimizer.
 
+## Character workflow
+
+1. Create a 2D concept that establishes the character's identity, role and equipment.
+2. Iterate on the artwork until the defining features feel right.
+3. Use the approved references to generate an editable 3D starting point. Automate as much of the fit as practical and record where an artist intervened.
+4. Refine the result in Blender. Test whether additional tools make specific edits easier.
+
 Release 1 tackles step 3 for Zoth. [Release 1.5](RELEASE_1_5.md) gives
 creators a website to manage characters and start the workflow. Release 2
 tests how much of the fit transfers to another character. Release 3 tests
 the workflow with artists and expands editing and review. Release 4 tests
 automated annotation.
 
-Zoth comes first. We'll build reusable pieces as we need them, then test
-our assumptions on a second character. The milestones below describe intended
-work. The [study notes](README.md#zoth-trueblood-head-studies) document
-what has actually been tried.
-
 ## Canonical fitting workflow
 
-Follow this order for full characters. See the [backlog and Zoth audit](BACKLOG.md#zoth-workflow-audit)
+Follow this order for full characters. See the [Release 1 handoff](RELEASE_1.md#current-checkpoint)
 for the current checkpoint. A focused experiment can branch from any saved
 stage. Record its parent and review it before promoting it to the main fit.
 
@@ -30,6 +32,14 @@ stage. Record its parent and review it before promoting it to the main fit.
 | 4. Body | Establish segment lengths, then fit torso and shoulders, waist and pelvis, arms, legs, hands, feet and transitions. | Preserve the macro baseline. Reconcile interacting regions within bounds. Check the latest complete body in rest and posed states, including three-quarter inspection, contact and earlier regional fits. Save the accepted editable body. |
 | 5. Head | Calibrate separate close-up cameras. Fit skull proportions, facial regions and attachments, then reconcile them together. | Use headshots for likeness and body views for overall scale. Preserve the accepted body, pose and body cameras. Measure protected geometry and review the neck boundary explicitly. |
 | 6. Equipment | Release 1 equips a licensed default kit on accepted anatomy via MPFB. Release 2 optimizes bespoke armor from equipped views. | Check coverage, pose, contacts and print clearance. Keep the rigged kit, approved anatomy and print derivative separate. |
+
+For MPFB bodies with unarmored masks, review the neck-to-deltoid transition
+after reconciling the regional muscles and shared pose. Use the rest
+shoulder pivots to place the slope and cap controls. Fit vertical contour
+and inner shoulder angle in the calibrated front and back views, then check
+profile overlap, protected geometry, and rest and posed contacts. Save the
+editable strengths and a comparison with the pre-shoulder body before
+fitting the head. See the [website fitting guide](studio/README.md).
 
 For **every pass**, name the question, input checkpoint, references, uncertain
 observations, active controls, bounds and locks. Save an editable candidate,
@@ -77,7 +87,7 @@ of changing camera weights, balancing facial regions and refining individual
 features. Rebuilding some studies still requires local Blender scenes and
 assets outside this repository.
 
-## What we'll try next
+## How we evaluate progress
 
 ### 1. Make improvement visible
 
@@ -99,7 +109,7 @@ zero weight during that refinement, so we can inspect how the changes
 carried over. Earlier work used the same portrait, which limits what this
 comparison tells us about performance on unseen images.
 
-### 2. Review Zoth's body and head
+### 2. Preserve the approved Zoth baseline
 
 Study 08 C and Texture Study 02 trial 2 are approved for Release 1.
 Use the [default armor workflow](Blender/Armor%20Study%2001/README.md) for the prototype.
@@ -188,11 +198,8 @@ If the comparison proves useful, a small adapter for exchanging masks,
 camera conventions and per-view results would be a concrete contribution
 to discuss with the author. No integration or partnership is assumed.
 
-## Working backlog
+## Planning
 
-See [BACKLOG.md](BACKLOG.md) for current implementation priorities, deferred
-work and acceptance criteria. It is scoped by Zoth's needs and the next
-reproducible character study, rather than a commitment to every future feature.
-
-Use [Release 1 priorities](RELEASE_1.md) for Zoth's next steps and
-[Release 2 priorities](RELEASE_2.md) for testing reuse across characters.
+Use the [release roadmap](README.md#release-roadmap) for priorities and
+acceptance criteria, the [Zoth audit](ZOTH_AUDIT.md) for study evidence
+and the [engineering backlog](BACKLOG.md) for supporting and deferred work.

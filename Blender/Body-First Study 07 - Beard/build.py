@@ -66,6 +66,14 @@ for name in recipe['obstacles']:
             if d<recipe['clearance'] or (Vector(pt)-hit).dot(n)<0:
                 keep[i]=False
                 break
+if '--export-groom' in sys.argv:
+    # Capture the population before trimming. The growth RNG consumes one
+    # row per candidate, even for a strand later removed at an obstacle.
+    target=Path(sys.argv[sys.argv.index('--export-groom')+1])
+    with target.open('xb') as stream:
+        np.savez(stream,roots=roots,norm=norm,chin=chin,keep=keep)
+    print('Exported groom recipe',len(roots),int(keep.sum()),flush=True)
+    sys.exit(0)
 points7,radii=points7[keep],radii[keep]
 print('retained',len(points7),flush=True)
 hair=bpy.data.hair_curves.new('Beard | tapered strands')

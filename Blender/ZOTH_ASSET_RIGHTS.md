@@ -37,5 +37,5 @@ or imply affiliation with the game's publishers. Upstream geometry and assets
 retain their own terms; see [Third-party notices](../THIRD_PARTY_NOTICES.md).
 
 For an independently reusable demonstration character, see the planned
-[open example character](../BACKLOG.md). For the software and general anatomy
+[open example character](../RELEASE_2.md#3-run-the-independent-character-pilot). For the software and general anatomy
 targets, see [Licensing](../LICENSING.md).

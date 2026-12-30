@@ -5,21 +5,35 @@ foundation for Zoth's display miniature. An artist should be able to open
 the model in Blender and start refining it without first repairing the
 anatomy or separating the equipment.
 
-This is step 3 of the [character workflow](BACKLOG.md#character-workflow).
+This is step 3 of the [character workflow](PROJECT_DIRECTION.md#character-workflow).
 Use the [fitting stages](PROJECT_DIRECTION.md#canonical-fitting-workflow)
-to run each experiment and the [study audit](BACKLOG.md#zoth-workflow-audit)
+to run each experiment and the [study audit](ZOTH_AUDIT.md)
 to find the latest checkpoint. The numbers below give priority order.
 
 ## Current checkpoint
 
-Step 6 passed on 2026-12-29. The reviewer approved the fuller fingers
-of Study 08 C and the fitted coloration of Texture Study 02 trial 2.
-The [packed olive scene](Blender/Texture%20Study%2002/Fitted/Zoth%20-%20Olive.blend)
-is the approved unarmored parent. Preserve Study 07 and the shoulder baseline.
-The [Step 7 workflow](#7-document-the-repeatable-workflow) records the
-accepted route. The first Step 8 prototype preceded the write-up.
-Review [Armor Study 01](Blender/Armor%20Study%2001/README.md) next.
-The starting point below records the inputs to the skull experiment.
+**Functionally complete as of 2026-12-29.** The reviewer reported that
+Zoth is printing. The variant and physical outcome are still unknown.
+Record print feedback separately from approval of the editable character.
+
+| Steps | Outcome |
+| --- | --- |
+| 1–3. Anatomy | Selected the shoulder body and Study 05 vault and nape transition. |
+| 4–6. Unarmored character | Restored eyes, tusks and beard. The reviewer approved Study 08 C and Texture Study 02 trial 2 on 2026-12-29. |
+| 7. Replay | Documented the accepted route after building the first equipment prototype. |
+| 8. Equipment and print | Built the default kit. Both unarmed variants passed slicing at 0.12 and 0.20 mm. Armor appearance remains open for review. |
+
+Resume from the [packed olive scene](Blender/Texture%20Study%2002/Fitted/Zoth%20-%20Olive.blend)
+for [Release 2](RELEASE_2.md). Preserve Study 07, the shoulder baseline and
+the default kit. Steps 1–6 below record the original fitting criteria.
+
+### Zoth reference priorities
+
+Use only the front, right and back version 02 unarmored body studies for
+stages 1-4. Treat shorts, sandals and hidden joints as uncertain. Use the
+canonical head close-ups for stage 5. Reserve the upright armored front
+(Draft 02) and right side (01) for equipment and assembled silhouette review.
+Record conflicts. The prototypes use a nominal 100 mm figure height.
 
 ## Starting point
 
@@ -161,7 +175,7 @@ saved camera transforms for scoring. Yaw is relative to each nominal view.
    finished at muscle 0.778, weight 1.000, proportions 0.610 and height
    0.500. Weight reached its limit. Record profile gains and front losses.
 4. **Refine regions in dependency order.** Follow the
-   [body audit](BACKLOG.md#body-first-study-01---camera-and-pose) through
+   [body audit](ZOTH_AUDIT.md#body-first-study-01---camera-and-pose) through
    segment lengths, torso, waist, arms, legs, joint reconciliation and
    feet. The joint score predates the foot changes. Remeasure the complete
    body in all views and inspect rest, pose and three-quarter renders.
@@ -222,12 +236,17 @@ directory structure and archived donors.
 
 ## 8. Fit armor and equipment
 
-Equip the default MakeHuman kit with the approved body and pose fixed.
-Record source and license, check the wrists, upper arms and boots, and
-export a separate solid prototype for slicer review. Keep the Misty Step
-grip check separate. The prototype can be unarmed. Bespoke plate shapes,
-cape, tabard and insignia move to [Release 2](RELEASE_2.md).
+[Armor Study 01](Blender/Armor%20Study%2001/README.md) fitted a CC0
+MakeHuman kit with anatomy and pose fixed. Open the default armor scene
+to review the liner and armor. Disable the liner mask when hiding the kit.
+Compare both editable checkpoints against the approved views, especially
+at the wrists, upper arms and boots. Some fingers meet the thigh guards.
 
-**Release review.** Demonstrate both editable checkpoints, unarmored and
-equipped. Show the character against the approved views, disclose unresolved
-contacts and artistic choices, and explain how to resume from either state.
+The [slice checks](Blender/Armor%20Study%2001/README.md#bambu-studio-print-check)
+cover separate armored and unarmored STLs. Both use the unarmed stance.
+After printing, record the variant, settings, support removal around the
+hands and beard, and any damage or loss of detail at the ears and tusks.
+Keep fabrication changes separate from the editable parents.
+
+[Release 2](RELEASE_2.md) takes up bespoke plates, cape, tabard, insignia,
+the Misty Step greataxe and grip checks.

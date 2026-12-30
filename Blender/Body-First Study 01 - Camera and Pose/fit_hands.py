@@ -41,6 +41,8 @@ observations = {
         ("thumb_tip", "L", 237, 542, 7), ("thumb_tip", "R", 529, 542, 7),
     ],
 }
+if (HERE / "fingers.json").is_file():
+    observations = json.loads((HERE / "fingers.json").read_text())
 finger_names = ("index", "middle", "ring", "little")
 sites = {"thumb_tip": ("finger1-3", True)}
 for finger, name in enumerate(finger_names, 2):
