@@ -32,7 +32,9 @@ def detect_inputs(out,folder,slots):
                 draft.setdefault("suggestions",{})[slot]=p
         write(folder/"character.json",draft)
     for slot,p in report["marks"].items():
+        report.setdefault("manual",{})[slot]=list(snap["marks"].get(slot,{}))
         snap["marks"][slot]={**p,**snap["marks"].get(slot,{})}
+    write(out/"detection-results.json",report)
     write(out/"character.json",snap)
     for slot in slots:
         view=slot.split("-")[1]
@@ -100,7 +102,12 @@ def start(folder,doc):
                 status("Detecting reference features")
                 detect_inputs(out,folder,slots)
             run(out,status)
-            status("Review the unarmored candidate","Ready")
+            report=out/"pose-shape-results.json"
+            broad_pending=report.exists() and read(report).get("broad_locked") is False
+            regional_pending=report.exists() and read(report).get("regional_review")
+            status("Review the broad body · fine anatomy and portrait deferred" if broad_pending
+                   else "Review regional anatomy · portrait deferred" if regional_pending
+                   else "Review the unarmored candidate","Ready")
         except Exception as e:
             with (out/"run.log").open("a",encoding="utf8") as log:
                 print(str(e),file=log)
@@ -216,7 +223,7 @@ def lookup(path,body):
     if rid in doc["runs"] and (name in ("run.log","mesh.json","mesh.bin","Character.blend","character.json",
                                         "landmarks.json","appearance.json","mesh.uv","reference-color.png","inspection.json","inspection.bin") or
             re.fullmatch(r"(body|head)-(front|right|back)\.png",name) or
-            re.fullmatch(r"inspect-(body|head)-(front|right|back)-(segment|width|pose|muscle|reconciled|shoulders|headbase|outline|likeness|mask)\.png",name) or
+            re.fullmatch(r"inspect-(body|head)-(front|right|back)-(segment|width|pose|muscle|reconciled|shoulders|headbase|earpreview|outline|likeness|mask|edge|mirror|broad[1-4]|fine[1-3])\.png",name) or
             re.fullmatch(r"(body|head)-(front|right|back)-(before|after)\.png",name) or re.fullmatch("[a-z-]+results.json",name)):
         return folder/rid/name
     raise FileNotFoundError

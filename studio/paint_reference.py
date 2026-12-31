@@ -112,7 +112,42 @@ def eye_observations(rgb,slot,xy,detector):
     return cv2.inpaint(rgb,erased,3,cv2.INPAINT_TELEA),np.asarray(pairs)
 
 
-def source(folder,slot,data,mask,detector):
+def warp_rear(rgb, rear, front):
+    """Pull rear pixels into mirrored front coordinates with one smooth interior field."""
+    target=front[:,::-1].astype(bool)
+    h,w=target.shape
+    pairs=[]
+    for y in range(0,h,max(4,h//70)):
+        src,dst=intervals(rear[y]),intervals(target[y])
+        if len(src)!=len(dst):
+            continue
+        for (a,b),(l,r) in zip(src,dst):
+            if min(b-a,r-l)<4 or max(abs(a-l),abs(b-r))>.06*w:
+                continue
+            pairs.extend([(l,y,a-l),(r-1,y,b-r)])
+    yy,xx=np.indices((h,w),dtype="f")
+    field=np.zeros_like(xx)
+    if len(pairs)>=6:
+        pairs.extend([(x,y,0) for x in (0,w-1) for y in (0,h//2,h-1)])
+        p=np.array(pairs)
+        fit=RBFInterpolator(p[:,:2]/h,p[:,2],smoothing=.00004,kernel="thin_plate_spline")
+        gy,gx=np.mgrid[0:h-1:97j,0:w-1:73j]
+        field=cv2.resize(fit(np.column_stack((gx.ravel(),gy.ravel()))/h).reshape(gx.shape).astype("f"),(w,h),interpolation=cv2.INTER_CUBIC)
+        # Preserve ordering along each row and bound the local stretch.
+        field/=max(1.,float(np.abs(np.diff(field,axis=1)).max())/.65)
+    mx=xx+field
+    warped=cv2.remap(rear.astype("uint8"),mx,yy,cv2.INTER_NEAREST)
+    def iou(mask):
+        return np.count_nonzero(mask & target)/max(1,np.count_nonzero(mask | target))
+    before,after=iou(rear),iou(warped)
+    if after<before:
+        mx=xx
+        warped=rear
+    # Warp valid pixels along with the artwork so background stays excluded.
+    return cv2.remap(rgb,mx,yy,cv2.INTER_LINEAR),warped,mx,dict(before=before,after=iou(warped),min_horizontal_scale=float(np.diff(mx,axis=1).min()))
+
+
+def source(folder,slot,data,mask,detector,front=None):
     h,w=mask.shape
     with Image.open(folder/(slot+".png")) as image:
         size=image.size
@@ -127,6 +162,13 @@ def source(folder,slot,data,mask,detector):
     for y,x,k,b in raster(xy[faces]-.5,w,h):
         np.maximum.at(depth,(y,x),np.sum(b*zp[faces[k]],axis=1))
     pins=data[slot+"-pins"]*np.array([w/size[0],h/size[1]]*2)
+    if slot=="body-back" and front is not None and front.shape==mask.shape:
+        rgb,mask,mx,report=warp_rear(rgb,mask,front)
+        for pin in pins:
+            row=mx[int(np.clip(round(pin[3]),0,h-1))]
+            pin[2]=np.interp(pin[2],row,np.arange(w))
+        Image.fromarray(rgb).save(folder/"registered-rear.png")
+        write(folder/"rear-warp-results.json",report)
     if slot.startswith("head"):
         rgb,extra=eye_observations(rgb,slot,xy,detector)
         xx,yy=portrait_registration(depth>-1e3,mask.astype(bool),np.vstack((pins,extra)))
@@ -148,7 +190,7 @@ def main(folder):
         opts=mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_buffer=model.read_bytes()))
         eye_detector=mp.tasks.vision.FaceLandmarker.create_from_options(opts)
     with np.load(folder/"silhouettes.npz") as masks, eye_detector as detector:
-        views={s:source(folder,s,data,masks[s],detector) for s in masks if s in data}
+        views={s:source(folder,s,data,masks[s],detector,masks.get("body-front") if s=="body-back" else None) for s in masks if s in data}
     faces=data["f"]
     used=np.zeros((SIZE,SIZE),bool)
     weights=np.zeros((SIZE,SIZE),"f")

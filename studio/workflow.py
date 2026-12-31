@@ -48,6 +48,8 @@ def run(folder, status):
     hands="Shared pose - articulated hands.blend"
     if (folder/"fingers.json").exists():
         execute("Finger articulation","fit_hands.py","Shared pose.blend")
+    elif fresh:
+        execute("Relaxed hand preset","fit_hands.py","Shared pose.blend",["--relaxed"])
     else:
         shutil.copyfile(folder/"Shared pose.blend",folder/hands)
     execute("Global proportions","fit_macros.py",hands)
@@ -66,6 +68,8 @@ def run(folder, status):
         if fresh and (folder/"silhouettes.npz").exists():
             execute("Full body silhouette fit",SITE/"fit_silhouette.py",source)
             source="Silhouette fit.blend"
+        elif fresh:
+            write(folder/"pose-shape-results.json",dict(broad_locked=False,review=["No usable body masks"]))
         execute("Head proportions and color", SITE/"finish.py", source)
         if fresh and (folder/"projection-mesh.npz").exists():
             image_stage("Projecting reference color","paint_reference.py")

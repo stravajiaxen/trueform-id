@@ -43,6 +43,9 @@ observations = {
 }
 if (HERE / "fingers.json").is_file():
     observations = json.loads((HERE / "fingers.json").read_text())
+relaxed = "--relaxed" in sys.argv
+if relaxed:
+    observations = {}
 finger_names = ("index", "middle", "ring", "little")
 sites = {"thumb_tip": ("finger1-3", True)}
 for finger, name in enumerate(finger_names, 2):
@@ -183,7 +186,9 @@ def residual(values):
     return np.array(result)
 
 
-values, cost = solve(residual, start, low, high, [.12]*len(start), 36)
+if relaxed:
+    start = start * .45
+values, cost = (start, []) if relaxed else solve(residual, start, low, high, [.12]*len(start), 36)
 matrices = hands(values)
 for name, quat in rotations(values).items():
     bones[name].rotation_mode = "QUATERNION"
@@ -196,8 +201,13 @@ assert macro_keys == {k.name: k.value for k in bpy.data.objects["Body-first MPFB
 max_fk_error = max((rig.matrix_world @ bones[name].matrix.translation - m.translation).length
                    for name, m in matrices.items())
 assert max_fk_error < .0001, max_fk_error
-assert sum(v["mean_px"] for v in after.values()) < sum(v["mean_px"] for v in before.values())
+if not relaxed:
+    assert sum(v["mean_px"] for v in after.values()) < sum(v["mean_px"] for v in before.values())
 report = {
+    "method": "Relaxed hand preset" if relaxed else "Observed finger articulation",
+    "curl_axes": {name: list(direction) for key, entries in channels.items()
+                  if key[2] in ("knuckle flexion", "base flexion", "joint flexion")
+                  for name, direction, _ in entries},
     "before": before,
     "after": after,
     "solver_cost": cost,

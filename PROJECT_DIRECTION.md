@@ -35,9 +35,10 @@ stage. Record its parent and review it before promoting it to the main fit.
 
 For MPFB bodies with unarmored masks, review the neck-to-deltoid transition
 after reconciling the regional muscles and shared pose. Use the rest
-shoulder pivots to place the slope and cap controls. Fit vertical contour
-and inner shoulder angle in the calibrated front and back views, then check
-profile overlap, protected geometry, and rest and posed contacts. Save the
+shoulder pivots to place the slope and cap controls. For image-only fits,
+use the front for vertical contour and inner shoulder angle, with the back
+as a fallback. Review the rear projection separately when both are available.
+Check profile overlap, protected geometry, and rest and posed contacts. Save the
 editable strengths and a comparison with the pre-shoulder body before
 fitting the head. See the [website fitting guide](studio/README.md).
 

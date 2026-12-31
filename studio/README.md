@@ -17,22 +17,73 @@ a cheek sample, extracts outlines, and starts the Blender fit. A rear head
 view and three armored views can travel with the character for review.
 Use upright front, right-facing profile and back views on a simple background.
 
-Fresh basic fits use the entire foreground mask in each available fitting
-view. After joint and segment fitting, the studio adjusts widths and depths,
-then refines one shared pose against the front, profile and rear masks in fixed
-body cameras. It adjusts regional muscle and proportion controls, then rechecks
-the pose. The search measures whole-body and regional overlap and joint
-positions, and checks the feet and mesh for each improving move.
-After the pose recheck, the studio fits three editable shoulder shape keys
-for outer ridge drop, trapezius rise and deltoid cap. Their support follows
-the rest shoulder pivots. Front and back mask contours select the strength
+With local detection installed, **Start fitting** runs the shared regional
+fitter automatically on image-only imports. No preset or prior character
+is required. Prepared observations and saved refinement packs keep their
+existing replay paths.
+
+Fresh image-only fits initialize the digits in an editable relaxed pose. The
+body outline solver gives the front and profile equal weight. The rear outline
+is a diagnostic when a front mask is available. Camera and landmark initialization
+still use the captured views. For texture projection, a smooth horizontal warp
+registers rear artwork to the mirrored front outline in normalized body coordinates.
+Matched contour intervals constrain a thin-plate spline across each limb and
+its interior. Vertical coordinates stay fixed after height normalization.
+The sampler checks horizontal ordering and overlap, applies the same mapping
+to color and foreground, and saves the intermediate artwork in
+`registered-rear.png`. The UV bake registers that image to the rear mesh
+projection. `rear-warp-results.json` measures image-to-image registration.
+The original images remain available. The inspector shows observation sources
+and uncertainty, mirrored rear and reference outlines, hand crops, head axis
+and signed limb errors. Source-image limb errors use positive values for a
+model center displaced to image right or a model span wider than the reference.
+
+After the initial camera, macro and segment fits, up to four broad cycles
+revisit proportions, limb lengths, gross skull size, stance and regional volume
+in frozen cameras. Each joint refit is checked before it can move the
+starting skeleton for pose fitting. An unsuccessful refit restores the
+previous pivots and local pose. Each cycle checks geometry and floor contact.
+
+The arm fit uses MPFB vertical scale, depth, muscle and upper-arm circumference.
+Horizontal arm scale moves the hands substantially on this rig. Leg controls
+include thigh, knee and calf circumference. The solver tries combinations of
+size, depth and small counterrotations alongside single-control moves.
+Front and rear measurements sample each eligible scanline between 10% and 95%
+of each segment's projected height. Scoring distinguishes widths, centers,
+left and right edges, missing spans and the first persistent underarm gap.
+Profile arm width is excluded because the torso and arm usually overlap.
+Near-horizontal arms need different cross-sections. Use a relaxed or moderate
+A-pose and keep hands inside the frame.
+
+Broad lock starts up to three contour and digit cycles. When broad checks
+fail, a preview of limb and shoulder changes runs on the saved skeleton.
+Compare **Regional volume** to **Before shoulder contour** to see the inner
+upper-arm and thigh controls. Those use the rest bone axes and skin weights.
+Five shoulder keys adjust ridge drop, trapezius rise and fullness, deltoid
+cap width and outer cap height. Their support follows
+the rest shoulder pivots. The front contour selects the strength
 on each build, with the profile silhouette and rest and posed geometry
-checked before each move. Compare **Pose recheck** with **Trapezius and
+checked before each move. Compare **Before shoulder contour** with **Trapezius and
 deltoid contour** in the fit inspector. Shoulder errors use the 768 × 1024
 body camera grid. The search also compares the angle of each visible shoulder
 with its reference slope. Both measurements describe the outer contour.
 
-It calibrates the close-ups, tries an outline-only head pass, then combines
+Check the inspector's regional review list before choosing a body. At the
+384-pixel scoring resolution, eligible limbs need at least four rows, 80%
+matched coverage and at most two pixels of mean absolute width, center and
+edge error. A visible underarm opening must agree within four pixels.
+Review a body band below 80% overlap, a visible hand crop below 70%, or a
+shoulder contour above two scoring pixels or six degrees. These are initial
+review tolerances. Rear measurements are diagnostics when a front view exists.
+
+For human ears, mark **ear canal** in the profile close-up to constrain
+bilateral height and forward position. The front silhouette can constrain
+height alone. When body review is pending, the inspector can show an
+unapplied ear preview if the canal error improves. The prepared character
+pack and pointed-ear shape controls remain separate.
+
+Once both structural and regional checks pass, the studio calibrates the
+close-ups, tries an outline-only head pass, then combines
 silhouettes with visible facial landmarks. The scoring grid is at most 384
 pixels on its long edge. The rear portrait stays available for review.
 
@@ -227,3 +278,26 @@ Head Review 07 contributes only original reference annotations to the
 example. Its geometry remains a separate benchmark.
 
 Run `python -m unittest discover -s studio -v` for input and lifecycle checks.
+
+## Measuring control responses and pose sensitivity
+
+Run Blender in background mode with the trusted image-only `Character.blend`,
+then `-P studio/paths.py -P studio/audit_controls.py`. The audit writes
+`control-audit.json` and `control-deltas.npz` beside the scene. It records the
+peak change in millimeters, joint displacement, changed silhouette pixels,
+net occupied width change per row and rest and posed vertex deltas in meters.
+Structural controls use a separately measured zero-change rig refit baseline.
+The audit probes active shape controls, individual signed portrait targets
+and both retired horizontal arm scales. It leaves the scene file untouched.
+
+For a paired study, open the trusted body checkpoint in background Blender
+and use `-P studio/paths.py -P studio/pose_experiment.py -- SOURCE_RUN NEW_DIRECTORY`.
+Supply its matching studio run for the rig and camera definitions. Both
+synthetic studies render a known body with the same mask extraction and
+calibration. One adds 25 degrees of bilateral arm abduction. The script
+resets the limb controls and shoulder keys on each starting body. Run
+`-P studio/paths.py -P studio/fit_silhouette.py` on each generated
+`Segment fit.blend`. Compare `body-rest.npz` against the matching
+`truth.npz` in meters using the same vertex order. This isolates recovery
+with exact joint observations. Drawings, detector noise and camera estimation
+require separate validation.

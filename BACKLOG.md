@@ -24,6 +24,115 @@ covers the lighting model and the calf comparison.
 
 ### Image-only human fits
 
+**Collins regional fitting, 2026-12-31.** The user endorsed the visual
+improvement in the [latest fit](http://127.0.0.1:8766/#be62b470855a/inspect/4a544156ffb1)
+and requested the shared fitter as the default for image-only runs.
+The remaining refinements are deferred. This review leaves the body
+checks, portrait gate and selected character unchanged. See the local
+comparison at `.trueform/Collins-fit-comparison/Compare.html`.
+Starting from the same images,
+`ecc42874703c` ran from neutral. Three branches reused its segment checkpoint.
+`4cb6270c3908` isolated rig refits, `0dc9b0698824` delayed limb girths and
+added inner contours, and `4a544156ffb1` tapered the medial upper-arm control
+below the axilla. The last two meshes agree exactly before the inner contour
+pass. On the earlier trial even a 0.0625 increase caused two posed crossings.
+The revised control reached 0.625 with zero new rest or posed crossings or
+normal reversals. Sole height drift reached 3.31 mm.
+
+| Measure | Previous automatic fit | Manual trial | Updated automatic fit |
+| --- | ---: | ---: | ---: |
+| Front overlap | 91.21% | 91.36% | 92.57% |
+| Profile overlap | 91.41% | 91.48% | 91.22% |
+| Back overlap | 86.93% | 87.32% | 88.03% |
+| Upper arm width error | 10.00 | 3.55 | 2.73 |
+| Forearm width error | 4.04 | 2.00 | 1.32 |
+| Upper thigh width error | 6.90 | 4.22 | 3.51 |
+| Lower thigh width error | 0.71 | 1.28 | 1.29 |
+| Calf width error | 1.69 | 1.44 | 1.41 |
+| Shoulder contour error | 4.17 | 3.92 | 2.60 |
+
+Errors use the same dense bands in 768 × 1024 camera pixels as the manual
+trial. Shorts obscure the upper thigh. Compare the shoulders in three-quarter
+view, especially both cap controls at their upper limits. The front underarm
+opening remains 46 px high. Check the neck estimate, frontal head scale and
+both ankle landmarks before locking the body. A manual profile canal point
+at (562, 644) on the 1254-pixel portrait yielded a separate ear preview
+with 54.4 → 22.0 px error. Recheck framing, neck, contacts and projected
+color after the body is accepted. The portrait preview remains unapplied.
+
+**Reference pose experiment.** The paired synthetic tests in
+`.trueform/Collins-pose-test/final/` used the manual trial as ground truth.
+After resetting local controls, rest mesh RMS error was 0.727 mm relaxed
+and 0.748 mm with 25° additional arm abduction. Oblique rest overlap was
+99.23% and 99.22%. Both locked after one broad cycle and completed three
+fine cycles. Rechecking the fold taper produced identical geometry on
+both. Retain relaxed views and consider supplemental A-pose artwork for
+occlusions. This experiment used known cameras and joints on one topology.
+See [probe and replay instructions](studio/README.md#measuring-control-responses-and-pose-sensitivity).
+
+**Collins control audit, 2026-12-31.** The local manual branch in
+`.trueform/Collins-limb-review/Review/` reopens regional anatomy from
+`3f9c10b1a5c0/Silhouette fit.blend` with pose and cameras fixed. Open
+`Compare.html` alongside `measurements.json`. The editable muscle trial
+is for review only. No change to the website candidate or the shared fitter.
+
+At +0.30, the current upper-arm horizontal scale moved hand vertices by
+21.6 mm. Probe vertical scale and upper-arm circumference as width controls
+instead. Fit visible inner and outer edges densely and check the underarm
+gap separately. The manual combination reduced mean absolute frontal width
+errors on the 768 × 1024 grid from 10.00 to 3.55 px above the elbow, 4.04
+to 2.00 on the forearms and 6.90 to 4.22 on the shorts-covered upper thighs.
+Lower thigh error rose from 0.71 to 1.28 px. The shoulder contour improved
+but slope error rose from 2.90° to 5.13°. Review clavicle height and cap
+shape together. Rest and pose passed crossing and normal checks and sole
+heights held. Resolve front head scale, estimated neck and both ankles
+before full refinement. Check ear landmarks and translation controls at
+portrait fitting, then recheck the neck, attachments and texture projection.
+
+**Front-outline and rear-color trial.** New neutral-start candidates use the
+front silhouette for frontal anatomy and the profile for depth. Rear artwork
+is smoothly registered to the mirrored front for texture projection. Both
+remain broad-body review candidates. Compare the editable finger posture,
+the trapezius slope and the upper-arm and calf volumes in the inspector.
+
+| Candidate | Front body IoU, previous → trial | Front shoulder slope error, before → after local correction | Rear color mask IoU, before → after warp |
+| --- | ---: | ---: | ---: |
+| [Mercer](http://127.0.0.1:8766/#400e79c4d4aa/inspect/3aaac416a64c) | 86.30% → 89.00% | 17.6° → 5.2° | 91.29% → 97.43% |
+| [Collins](http://127.0.0.1:8766/#be62b470855a/inspect/3f9c10b1a5c0) | 89.35% → 91.21% | 18.0° → 2.9° | 91.51% → 97.49% |
+
+Across sampled frontal rows, mean absolute leg-width error fell from 4.05 to
+3.64 source pixels on Mercer and 4.73 to 3.38 on Collins. Mean arm-width error
+remained 4.86 px on Mercer and fell from 10.13 to 7.60 px on Collins. The
+arms still tend narrow. These measures describe outlines; inspect the shaded
+surface for muscle relief. Both runs used 45% of the previous relaxed-hand
+flexion and retained the earlier checkpoints.
+
+**Broad-body review, 2026-12-30.** The image-only workflow now starts with
+relaxed digits, weights front/back/profile silhouettes 25/25/50 and checks
+structural alignment before refining local contours. Both neutral-start
+candidates stopped for broad-body review. Earlier checkpoints retain their
+review decisions. See the [fitting sequence](BODY_FITTING_PLAN.md).
+
+| Candidate | Weighted body overlap, earlier shoulder fit → new broad fit | Mean overlap in visible hand crops | Absolute frontal head-axis error |
+| --- | ---: | ---: | ---: |
+| [Mercer](http://127.0.0.1:8766/#400e79c4d4aa/inspect/43dcddc1065d) | 87.06% → 87.32% | 71.60% → 80.92% | 6.45° → 1.48° |
+| [Collins](http://127.0.0.1:8766/#be62b470855a/inspect/f4e33b1d1038) | 89.34% → 89.14% | 77.54% → 86.05% | 3.34° → 1.91° |
+
+Both columns of each comparison use identical target masks. The hand measure
+averages observable wrist-to-finger crops; it includes the wrist and any
+overlapping body contour. The head-axis comparison uses the upper cranial
+outline at a common reference neck row. It measures projected outline tilt.
+The front and mirrored rear references themselves overlap by 90.67% for
+Mercer and 90.95% for Collins.
+
+Review ankle alignment and bilateral sole contact on both characters, profile
+head alignment on Mercer and frontal/rear head proportions on Collins. Mercer
+stopped after four cycles. Collins restored the first cycle after the second
+failed the contact check. Both report zero new cage crossings and normal
+reversals in rest and pose. Fine anatomy and portrait likeness are deferred
+on these candidates. An exact-projection Blender fixture exercised broad lock,
+fine convergence, shoulder verification and portrait reprojection separately.
+
 The local studio imported nine images apiece for Collins and Mercer.
 Each run started from the neutral rig with zero supplied marks and exported
 an editable unarmored model and viewer mesh. Collins used front and profile

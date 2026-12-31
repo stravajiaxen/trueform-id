@@ -6,6 +6,7 @@ from unittest.mock import patch
 from pathlib import Path
 from PIL import Image
 import server
+import workflow
 from inputs import validate,fields,unpack,TRAITS,traits
 from workflow import ROOT,read,write,VIEWS
 
@@ -17,6 +18,40 @@ class TestStudio(unittest.TestCase):
         home=patch.object(server,"HOME",self.directory)
         home.start()
         self.addCleanup(home.stop)
+
+    def test_default_image_fit_and_saved_recipe_routes(self):
+        # Exercise the production dispatcher without running Blender or
+        # depending on an installed vision environment or local artwork.
+        vision=self.directory/".trueform"/"vision-env"
+        for relative in ("Scripts/python.exe","bin/python"):
+            executable=vision/relative
+            executable.parent.mkdir(parents=True)
+            executable.touch()
+        for saved in (False,True):
+            with self.subTest(saved=saved):
+                folder=self.directory/("prepared" if saved else "images")
+                folder.mkdir()
+                if saved:
+                    write(folder/"recipe.json",{})
+                else:
+                    (folder/"silhouettes.npz").touch()
+                with patch.object(workflow,"ROOT",self.directory), patch.object(workflow.shutil,"copyfile"), \
+                        patch.object(workflow.subprocess,"run") as run:
+                    workflow.run(folder,lambda stage: None)
+                calls=[call.args[0] for call in run.call_args_list]
+                scripts=[Path(cmd[i+1]).name for cmd in calls for i,arg in enumerate(cmd) if arg=="-P"]
+                if saved:
+                    self.assertIn("assemble.py",scripts)
+                    self.assertNotIn("fit_silhouette.py",scripts)
+                    self.assertNotIn("finish.py",scripts)
+                else:
+                    self.assertTrue(any("--relaxed" in cmd for cmd in calls))
+                    self.assertIn("fit_segments.py",scripts)
+                    self.assertLess(scripts.index("fit_segments.py"),scripts.index("fit_silhouette.py"))
+                    self.assertLess(scripts.index("fit_silhouette.py"),scripts.index("finish.py"))
+                    for script,scene in [("fit_silhouette.py","Segment fit.blend"),("finish.py","Silhouette fit.blend")]:
+                        cmd=next(cmd for cmd in calls if str(workflow.SITE/script) in cmd)
+                        self.assertIn(str(folder/scene),cmd)
 
     def test_empty(self):
         folder=server.create("Other")

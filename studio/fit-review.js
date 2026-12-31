@@ -30,6 +30,10 @@ async function fitReview(token){
  '<div class="reviewscrub"><label id="isliderLabel"><span id="isliderName">Model opacity</span><input id="iamount" type="range" min="0" max="100" value="55"></label><label id="ipinLabel"><input type="checkbox" id="ipins"> Landmarks</label><label id="izoomLabel">Zoom<input type="range" id="izoom" min="1" max="4" step=".1" value="1"></label><button id="ireset">Reset view</button></div><p class="hint" id="ilegend"></p></div>'+
  '<aside><h3>Fitting stage</h3><div id="istages" class="reviewstages"></div><div id="imeasures" aria-live="polite"></div><div id="icontrols"></div></aside></div></section>');
  const q=id=>document.getElementById(id);
+ if(meta.observations){
+  q("ipinLabel").insertAdjacentHTML("afterend",'<label><input type="checkbox" id="iobserved"> Observations</label><label><input type="checkbox" id="iedge"> Reference outline</label><label id="imirrorLabel"><input type="checkbox" id="imirror"> Mirrored rear outline</label><label><input type="checkbox" id="isource" checked> Source layer</label>');
+ }
+ q("ireset").insertAdjacentHTML("beforebegin",'<label id="irestLabel" hidden><input type="checkbox" id="irest"> Rest pose</label>');
  q("irun").value=run.id;q("irun").onchange=()=>go("inspect",q("irun").value);
  const canvas=q("icompare"),ctx=canvas.getContext("2d"),orbit=q("iorbit");
  const cache=new Map();let geometryPromise,stage,slot,group,layer,baseline,reference,difference;
@@ -52,6 +56,32 @@ async function fitReview(token){
     ...Object.entries(stage.angles||{}).map(([k,v])=>[k,v.map(x=>x.toFixed(1)+"°").join(" / ")])];
   if(stage.shift?.some(x=>x))rows.push(["Root X / Y",stage.shift.map(x=>(100*x).toFixed(1)+" cm").join(" / ")]);
   q("icontrols").innerHTML=rows.length?'<details><summary>Control values ('+rows.length+')</summary><dl>'+rows.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join("")+'</dl></details>':'';
+  if(meta.body_review?.cycles && group==="body"){
+   const review=meta.body_review;
+   q("imeasures").insertAdjacentHTML("beforeend","<p>"+(review.broad_locked?"Broad fit locked":"Broad fit requires review · "+esc(review.review.join(", ")))+"</p>");
+   const d=m.directional||{};
+   if(review.regional_review?.length)q("imeasures").insertAdjacentHTML("beforeend","<p>Final regions to review · "+esc(review.regional_review.join(", "))+"</p>");
+   if(d.limbs && Object.keys(d.limbs).length){
+    const number=x=>x==null?"—":x.toFixed(1);
+    q("imeasures").insertAdjacentHTML("beforeend","<details open><summary>Mean errors in source pixels</summary><table><tr><th>Region</th><th>Rows</th><th>Center</th><th>Width</th></tr>"+Object.entries(d.limbs).map(([k,r])=>"<tr><td>"+esc(k)+"</td><td>"+r.visible+"/"+r.samples+"</td><td>"+number(r.center_mae)+"</td><td>"+number(r.width_mae)+"</td></tr>").join("")+"</table></details>");
+    for(const [side,g] of Object.entries(d.gaps||{}))q("imeasures").insertAdjacentHTML("beforeend","<p>Underarm gap "+esc(side)+" · "+(g.model_grid==null?"not visible":number(g.error_px)+" px "+(g.error_px<0?"(high)":g.error_px>0?"(low)":"(aligned)"))+"</p>");
+   }
+   for(const [side,crop] of Object.entries(d.hand_crops_grid||{})){
+    const button=document.createElement("button");button.textContent="Inspect "+side+" hand";
+    button.onclick=()=>{
+     q("imode").value="overlay";q("ibase").value="reference";q("izoom").value="4";
+     const box=canvas.getBoundingClientRect(),size=meta.views[slot];
+     const scale=4*Math.min(box.width/size[0],box.height/size[1]);
+     pan=[0,1].map(i=>(.5-(crop[i]+crop[i+2])/(2*d.grid[i]))*size[i]*scale);
+     update()
+    };
+    q("imeasures").append(button);
+   }
+   if(d.head_error)q("imeasures").insertAdjacentHTML("beforeend","<p>Head axis error · "+d.head_error.axis.toFixed(1)+"°</p>");
+   if(d.rows?.length)q("imeasures").insertAdjacentHTML("beforeend","<details><summary>Limb errors in original image pixels</summary><table><tr><th>Limb</th><th>Row</th><th>Left</th><th>Right</th><th>Center</th><th>Width</th></tr>"+d.rows.map(r=>"<tr><td>"+esc(r.limb)+"</td><td>"+r.y_grid+"</td><td>"+r.left_px.toFixed(1)+"</td><td>"+r.right_px.toFixed(1)+"</td><td>"+r.center_px.toFixed(1)+"</td><td>"+r.width_px.toFixed(1)+"</td></tr>").join("")+"</table></details>");
+   if(review.mirror?.iou!=null)q("imeasures").insertAdjacentHTML("beforeend","<p>Mirrored reference overlap · "+(100*review.mirror.iou).toFixed(1)+"%</p>");
+  }
+  if(meta.observations)q("imeasures").insertAdjacentHTML("beforeend","<details><summary>Observation sources</summary><dl>"+Object.entries(meta.observations[slot]||{}).map(([k,p])=>"<dt>"+esc(k)+"</dt><dd>"+esc(p.source)+(p.sigma?" · ±"+p.sigma.toFixed(1)+" px":"")+"</dd>").join("")+"</dl></details>");
  }
  const offscreen=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
  function oldLayer(img){
@@ -98,16 +128,34 @@ async function fitReview(token){
    pane(0,area,()=>{paint(baseline);if(q("ipins").checked)dots(baseStage?.views[slot].pins||pins,!!baseStage)});
    pane(area,area,()=>{paint(layer,area);if(q("ipins").checked)dots(pins,true,area)});
   }else{
-   paint(baseline);
+   if(q("isource")?.checked!==false)paint(baseline);
    if(mode()==="split"){
     pane(w*amount,w*(1-amount),()=>{ctx.fillStyle="#182026";ctx.fillRect(0,0,w,h);paint(layer)});
     ctx.fillStyle="#badbd8";ctx.fillRect(w*amount-1,0,2,h);
    }else{ctx.globalAlpha=amount;paint(layer);ctx.globalAlpha=1}
    if(q("ipins").checked){dots(baseStage?.views[slot].pins||pins,!!baseStage);dots(pins,true)}
+   if(mode()==="overlay" && meta.observations){
+    if(q("iedge").checked && edgeLayer)paint(edgeLayer);
+    if(q("imirror").checked && mirrorLayer)paint(mirrorLayer);
+    if(q("iobserved").checked){
+     ctx.strokeStyle="#ffb749";ctx.lineWidth=dpr;
+     for(const p of Object.values(meta.observations[slot]||{})){
+      if(!p.xy)continue;
+      ctx.beginPath();ctx.arc(x+scale*p.xy[0],y+scale*p.xy[1],scale*p.sigma,0,2*Math.PI);ctx.stroke();
+      ctx.fillStyle="#ffb749";ctx.fillRect(x+scale*p.xy[0]-1,y+scale*p.xy[1]-1,3,3);
+     }
+     const d=stage.views[slot].directional;
+     for(const crop of Object.values(d?.hand_crops_grid||{})){
+      const [l,t,r,b]=crop,sx=dw/d.grid[0],sy=dh/d.grid[1];
+      ctx.strokeRect(x+sx*l,y+sy*t,sx*(r-l),sy*(b-t));
+     }
+    }
+   }
   }
  }
  function refreshModes(){
   const orbiting=mode()==="orbit";
+  q("irestLabel").hidden=!orbiting||stage.rest_offset==null;
   canvas.hidden=orbiting;orbit.hidden=!orbiting;
   q("isliderLabel").hidden=!["overlay","split"].includes(mode());
   q("isliderName").textContent=mode()==="split"?"Wipe position":"Model opacity";
@@ -117,13 +165,15 @@ async function fitReview(token){
   q("ilegend").textContent=mode()==="overlay"&&q("ibase").value!=="reference"?"Drag to pan. Adjust opacity to compare the two stages.":desc[mode()];
  }
  function stopOrbit(){if(orbitViewer){orbitViewer.destroy();orbitViewer=null}}
+ let edgeLayer,mirrorLayer;
  async function display(){
   const load=++currentLoad;layer=null;difference=null;stopOrbit();updateMeasures();refreshModes();
   if(mode()==="orbit"){
    geometryPromise??=fetch(path+"inspection.bin").then(r=>{if(!r.ok)throw Error("Stage mesh unavailable");return r.arrayBuffer()});
    const binary=await geometryPromise;
    if(load!==currentLoad||seq!==token)return;
-   const pos=new Float32Array(binary,stage.offset,meta.vertices*3),faces=new Uint32Array(binary,0,meta.faces*3);
+   const offset=q("irest").checked && stage.rest_offset!=null?stage.rest_offset:stage.offset;
+   const pos=new Float32Array(binary,offset,meta.vertices*3),faces=new Uint32Array(binary,0,meta.faces*3);
    const faceNormals=new Float32Array(pos.length),bounds=[[Infinity,Infinity,Infinity],[-Infinity,-Infinity,-Infinity]];
    for(let i=0;i<pos.length;i++){const k=i%3;bounds[0][k]=Math.min(bounds[0][k],pos[i]);bounds[1][k]=Math.max(bounds[1][k],pos[i])}
    for(let i=0;i<faces.length;i+=3){
@@ -142,6 +192,13 @@ async function fitReview(token){
   }
   const baseId=q("ibase").value;
   const selectedSlot=slot;
+  if(meta.observations){
+   const hasMirror=slot==="body-front" && !!meta.views["body-back"];
+   q("imirrorLabel").hidden=!hasMirror;
+   const layers=await Promise.all([imageFor("inspect-"+slot+"-edge.png"),hasMirror?imageFor("inspect-"+slot+"-mirror.png"):null]);
+   if(load!==currentLoad)return;
+   [edgeLayer,mirrorLayer]=layers;
+  }
   const raw=await imageFor(selectedSlot+".png");
   if(load!==currentLoad||seq!==token)return;
   const [a,b]=await Promise.all([baseId==="reference"?raw:stageImage(stages().find(s=>s.id===baseId)),stageImage(stage)]);
@@ -173,7 +230,9 @@ async function fitReview(token){
  }
  q("igroup").onchange=region;q("iview").onchange=()=>{slot=q("iview").value;pan=[0,0];update()};
  q("ibase").onchange=q("imode").onchange=update;
+ q("irest").onchange=update;
  q("iamount").oninput=q("ipins").onchange=q("izoom").oninput=draw;
+ if(meta.observations)for(const id of ["isource","iedge","imirror","iobserved"])q(id).onchange=draw;
  q("ireset").onclick=()=>{pan=[0,0];q("izoom").value=1;if(mode()==="orbit")update();else draw()};
  canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
  canvas.onpointermove=e=>{if(drag){pan[0]+=e.clientX-drag[0];pan[1]+=e.clientY-drag[1];drag=[e.clientX,e.clientY];draw()}};
